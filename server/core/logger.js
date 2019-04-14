@@ -7,16 +7,28 @@ const mkdirp = require('mkdirp');
 
 const config = require('../config');
 
-const	transports = [];
+const transports = [];
+
+const alignColorsAndTime = winston.format.combine(
+/*  winston.format.colorize({
+    all: true,
+  }),*/
+/*  winston.format.label({
+    label: '[LOGGER]',
+  }),*/
+  winston.format.timestamp({
+    format: 'HH:MM:ss:SS DD.MM.YY',
+  }),
+  winston.format.printf(
+    info => `${info.timestamp} ${info.level}:${info.message}`,
+  ),
+);
 
 /**
  * Console transporter
  */
 transports.push(new winston.transports.Console({
   level: config.logging.console.level,
-  colorize: true,
-  prettyPrint: true,
-  handleExceptions: process.env.NODE_ENV === 'production',
 }));
 
 /**
@@ -62,6 +74,7 @@ transports.push(new winston.transports.Console({
 if (config.logging.file.enabled) {
   // Create logs directory
   const logDir = config.logging.file.path;
+  console.log(logDir);
   if (!fs.existsSync(logDir)) {
     mkdirp(logDir);
   }
@@ -90,6 +103,7 @@ if (config.logging.file.enabled) {
 const logger = winston.createLogger({
   level: 'debug',
   transports,
+  format: winston.format.combine(winston.format.colorize(), alignColorsAndTime),
   exitOnError: false,
 });
 

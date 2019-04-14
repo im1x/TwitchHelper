@@ -1,10 +1,10 @@
 'use strict';
 
-const logger 		= require('../../../core/logger');
-const C 	 		= require('../../../core/constants');
-const  twitchHelper = require('../../../core/twitch-api-helper');
+const logger = require('../../../core/logger');
+const C = require('../../../core/constants');
+const twitchHelper = require('../../../core/twitch-api-helper');
 
-const store 		= require('./memstore');
+const store = require('./memstore');
 
 module.exports = {
   settings: {
@@ -62,7 +62,7 @@ module.exports = {
      * @return {Promise}  Promise with the hlsUrl string
      */
     async getHlsUrl(ctx, channel, quality) {
-      return Promise.resolve({hlsUrl: await twitchHelper.getHlsUrlByChanтel(channel, quality) });
+      return Promise.resolve({hlsUrl: await twitchHelper.getHlsUrlByChannel(channel, quality) });
     },
   },
 

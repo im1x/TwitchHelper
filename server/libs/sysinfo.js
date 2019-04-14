@@ -3,6 +3,7 @@
 const os = require('os');
 const clui = require('clui');
 const pretty = require('pretty-bytes');
+const chalk = require('chalk');
 const logger = require('../core/logger');
 
 module.exports = function () {

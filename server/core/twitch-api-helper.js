@@ -7,7 +7,7 @@ const apiLimiter = require('./api-limiter');
 const twitchConfig = require('../config/twitch');
 
 module.exports = {
-  async getHlsUrlByChanтel(channel, quality) {
+  async getHlsUrlByChannel(channel, quality) {
     const responseToken = await apiLimiter.twi30(() => {
       return axios.get(`https://api.twitch.tv/api/channels/${channel}/access_token`, {
         params: {

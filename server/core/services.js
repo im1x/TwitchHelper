@@ -80,7 +80,7 @@ class Services extends EventEmitter {
       const modules = require.context('../applogic/modules', true, /service\.js$/);
       if (modules) {
         modules.keys().map((module) => {
-          logger.info('  Load', path.relative(path.join(__dirname, '..', 'applogic', 'modules'), module), 'service...');
+          logger.info(`  Load ${path.relative(path.join(__dirname, '..', 'applogic', 'modules'), module)}`);
           addService(modules(module));
         });
       }
