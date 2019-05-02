@@ -13,3 +13,7 @@ export function messages(state) {
 export function searchText(state) {
 	return state.searchText;
 }
+
+export function obsStatus(state) {
+  return state.obsStatus;
+}

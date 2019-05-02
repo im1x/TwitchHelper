@@ -6,6 +6,17 @@ const logger = require('./../logger');
 const socket =  require('../../core/sockets');
 
 const obs = new OBSWebSocket();
-obs.connect({ address: obsConfig.connect.address, password: obsConfig.connect.password });
 
-obs.is
+if (obsConfig.connect.autoconnect) {
+  this.connect();
+}
+
+module.exports = {
+  connect() {
+    obs.connect({address: obsConfig.connect.address}).then(() => {
+      console.log('connected');
+    }).catch((error) => {
+      console.error(error);
+    });
+  },
+};

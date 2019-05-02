@@ -14,7 +14,7 @@
 
 <script>
 	import Logo from "./logo";
-	import SearchBox from "./search-box";
+	import SearchBox from "./status-box";
 	import UserBox from "./user-box";
 
 	export default {
@@ -29,7 +29,7 @@
 		]
 
 	};
-	
+
 </script>
 
 <style lang="scss">

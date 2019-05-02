@@ -1,6 +1,6 @@
 <template lang="pug">
 	.container
-		h2.title {{ "Demo" | i18n }}
+		h2.title {
 
 		h3 {{ count }}
 		button.button.success(@click="inc")

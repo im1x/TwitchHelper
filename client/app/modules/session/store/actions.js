@@ -1,6 +1,6 @@
 import Vue from "vue";
 import axios from "axios";
-import { ADD_MESSAGE, ADD_NOTIFICATION, SET_USER, SEARCH } from "./types";
+import { ADD_MESSAGE, ADD_NOTIFICATION, SET_USER, SEARCH, OBS_STATUS } from "./types";
 
 let NAMESPACE= "/api/session";
 
@@ -27,4 +27,8 @@ export const addNotification = ({ commit }, item) => {
 
 export const searching = ({ commit }, text) => {
 	commit(SEARCH, text);
+};
+
+export const updateObsStatus = ({ commit }, status) => {
+  commit(OBS_STATUS, status);
 };

@@ -1,7 +1,7 @@
 'use strict';
 
 const _ 				= require('lodash');
-const hash			= require('object-hash');
+// const hash			= require('object-hash');
 const logger 			= require('./logger');
 const config 			= require('../config');
 const response		= require('./response');

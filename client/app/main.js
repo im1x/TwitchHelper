@@ -28,8 +28,6 @@ Vue.use(new VueSocketIO({
   }
 }));
 
-Vue.config.productionTip = false;
-
 Vue.use(VueI18Next, (i18next) => {
   let router = require("./core/router").default; // Load only after i18next initialized
 

@@ -37,6 +37,8 @@ app.listen(config.port, config.ip, () => {
 
   const Service = require('./core/services');
   if (config.isDevMode) Service.printServicesInfo();
+
+  require('./core/obs/obs-control');
 });
 
 
