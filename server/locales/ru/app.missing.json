@@ -1,2 +1,22 @@
 {
+    "ConnectObs": "ConnectObs",
+    "_t": "Sun May 19 2019 23:07:42 GMT+0300 (Москва, стандартное время)",
+    "ObsStatus": "ObsStatus",
+    "Search3dots": "Search3dots",
+    "General": "General",
+    "Home": "Home",
+    "Demo": "Demo",
+    "Devices": "Devices",
+    "Posts": "Posts",
+    "Profile": "Profile",
+    "Logout": "Logout",
+    "MyAccount": "MyAccount",
+    "Settings": "Settings",
+    "Notifications": "Notifications",
+    "MarkAllAsRead": "MarkAllAsRead",
+    "SeeAllNotifications": "SeeAllNotifications",
+    "Messages": "Messages",
+    "SeeAllMessages": "SeeAllMessages",
+    "ObsControl": "ObsControl",
+    "DisconnectObs": "DisconnectObs"
 }

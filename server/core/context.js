@@ -41,7 +41,6 @@ class Context {
     this.provider = 'internal'; // `internal`, `rest`, `socket` or `graphql`
 
     this.validationErrors = [];
-
     if (!Services) Services = require('./services');
   }
 

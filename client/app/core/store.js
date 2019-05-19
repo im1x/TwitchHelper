@@ -7,6 +7,7 @@ import session from "../modules/session/store";
 //import counter from "../modules/counter/store";
 import profile from "../modules/profile/store";
 import qwe from "../modules/qwe/store";
+import obs from "../modules/obs/store";
 
 Vue.use(Vuex);
 
@@ -17,6 +18,7 @@ export default new Vuex.Store({
 		devices,
 		posts,*/
 		profile,
-    qwe
+    qwe,
+    obs
 	}
 });

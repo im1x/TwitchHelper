@@ -3,6 +3,8 @@
 const logger = require('../../../core/logger');
 const C = require('../../../core/constants');
 const store = require('./memstore');
+const obs = require('../../../core/obs/obs-control');
+//let obs;
 
 module.exports = {
   settings: {
@@ -22,37 +24,66 @@ module.exports = {
     ws: true,
 
     // Required permission for actions
-    permission: C.PERM_PUBLIC,
+    permission: C.PERM_LOGGEDIN,
   },
 
   // Actions of service
   actions: {
     /**
-     * 	Get the value of the obs.
+     * 	Connect obs.
      *
      *	via REST:
      *		GET /obs
-     *		GET /obs/hlsurl?channel=text
+     *		GET /obs/connectObs?channel=text
      *
      *	via Websocket:
-     *		/obs/hlsurl
+     *		/obs/connectObs
      *
      *	via GraphQL:
      *		query { obs }
      */
-    hlsurl: {
-      cache: true,
+    connectObs: {
+      permission: C.PERM_OWNER,
       handler(ctx) {
-        if (ctx.params.channel) {
-          return this.getHlsUrl(ctx, ctx.params.channel, ctx.params.quality);
-        } else {
-          throw new Error("Missing channel from request!");
-        }
+        this.obsConnect();
+      },
+    },
+
+    /**
+     * 	Disconnect obs.
+     *
+     *	via REST:
+     *		GET /obs
+     *		GET /obs/disconnectObs?channel=text
+     *
+     *	via Websocket:
+     *		/obs/disconnectObs
+     *
+     *	via GraphQL:
+     *		query { obs }
+     */
+    disconnectObs: {
+      permission: C.PERM_OWNER,
+      handler(ctx) {
+        this.obsDisconnect();
       },
     },
   },
 
   methods: {
+    /**
+     * Connect obs.
+     */
+    obsConnect() {
+      obs.connect();
+    },
+
+    /**
+     * Disconnect obs.
+     */
+    obsDisconnect() {
+      obs.disconnect();
+    },
   },
 
   /**
@@ -63,6 +94,7 @@ module.exports = {
   init(ctx) {
     // Call when start the service
     // logger.info("Initialize counter service!");
+    obs.setContext(ctx);
   },
 
   /**

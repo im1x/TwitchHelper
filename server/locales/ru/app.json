@@ -1,5 +1,6 @@
 {
 	"Home": "Home",
+	"ObsControl": "Управление OBS",
 	"Devices": "Devices",
 	"Posts": "Posts",
 	"Increment": "Increment",
@@ -95,5 +96,8 @@
 	"SeeAllNotifications": "See all notifications",
 	"SeeAllMessages": "See all messages",
 
-	"ObsStatus": "OBS Статус"
+	"ObsStatus": "OBS Статус",
+	"ConnectObs": "Подключиться к OBS",
+	"DisconnectObs": "Отключиться от OBS"
+
 }

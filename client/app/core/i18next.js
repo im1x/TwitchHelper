@@ -13,7 +13,7 @@ function install(Vue, callback, options = {}) {
     .use(i18NextLanguageDetector)
     .init(defaultsDeep({}, {
       //lng: "en",
-      debug: true,
+      debug: false,
       fallbackLng: 'ru',
       whitelist: ['en', 'ru'],
       ns: ['app'],

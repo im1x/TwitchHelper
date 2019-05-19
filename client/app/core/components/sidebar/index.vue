@@ -9,11 +9,11 @@
 							i.fa.fa-home
 						span.label {{ "Home" | i18n }}
 
-				router-link(tag="li", to="/counter")
-					a(:title="_('Demo')")
+				router-link(tag="li", to="/obs")
+					a(:title="_('ObsControl')")
 						span.icon
 							i.fa.fa-tasks
-						span.label {{ "Demo" | i18n }}
+						span.label {{ "ObsControl" | i18n }}
 
 				router-link(tag="li", to="/devices")
 					a(:title="_('Devices')")
@@ -53,7 +53,7 @@
 			"minimized"
 		]
 	};
-	
+
 </script>
 
 <style lang="scss">

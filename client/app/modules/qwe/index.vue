@@ -76,7 +76,6 @@
         this.changedValue(res.data);
       });
     }
-
 	};
 </script>
 

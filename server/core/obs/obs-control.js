@@ -3,9 +3,9 @@
 const OBSWebSocket = require('obs-websocket-js');
 const obsConfig = require('../../config/obs');
 const logger = require('./../logger');
-const socket =  require('../../core/sockets');
-
 const obs = new OBSWebSocket();
+
+let ctx;
 
 if (obsConfig.connect.autoconnect) {
   this.connect();
@@ -14,9 +14,21 @@ if (obsConfig.connect.autoconnect) {
 module.exports = {
   connect() {
     obs.connect({address: obsConfig.connect.address}).then(() => {
-      console.log('connected');
+      logger.info('OBS connected');
+      ctx.broadcast('setStatus', true);
     }).catch((error) => {
       console.error(error);
     });
+  },
+
+  disconnect() {
+    obs.disconnect();
+    logger.info('OBS disconnected');
+    ctx.broadcast('setStatus', false);
+  },
+
+  setContext(context) {
+    const Context = require('../../core/context');
+    ctx = new Context(context.service);
   },
 };

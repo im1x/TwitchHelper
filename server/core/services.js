@@ -87,7 +87,16 @@ class Services extends EventEmitter {
     }
 
     // Call `init` of services
-    _.forIn(self.services, (service) => {
+/*    _.forIn(self.services, (service) => {
+      if (_.isFunction(service.$schema.init)) {
+        service.$schema.init.call(service, Context.CreateToServiceInit(service));
+      }
+    });*/
+  }
+
+  // Call `init` of services
+  callInit() {
+    _.forIn(this.services, (service) => {
       if (_.isFunction(service.$schema.init)) {
         service.$schema.init.call(service, Context.CreateToServiceInit(service));
       }
@@ -265,7 +274,6 @@ class Services extends EventEmitter {
         if (service.socket.nsp && service.socket.nsp !== '/') {
           io = socketHandler.addNameSpace(service.socket.nsp, service.role);
         } else io = IO;
-
         service.io = io;
 
         io.on('connection', (socket) => {
@@ -329,6 +337,7 @@ class Services extends EventEmitter {
         });
       }
     });
+    this.callInit();
   }
 
   /**

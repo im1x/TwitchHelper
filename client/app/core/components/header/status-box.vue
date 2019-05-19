@@ -30,8 +30,16 @@
         "searching",
         "updateObsStatus"
       ])
+    },
+
+    mounted() {
+      this.sockets.subscribe(`/obs/setStatus`, (res) => {
+        this.updateObsStatus(res);
+      });
     }
   };
+
+
 
 </script>
 
