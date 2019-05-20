@@ -1,7 +1,7 @@
 $dropDownBgColor: $menuBgColor;
 $dropDownTextColor: $headerTextColor;
 
-.dropdown-menu {
+.dropdown-menu-nat {
 	// Default collapsed (hidden)
 	visibility: hidden;
 	opacity: 0;
@@ -45,7 +45,7 @@ $dropDownTextColor: $headerTextColor;
 			a {
 				color: $secondColor;
 			}
-		}				
+		}
 
 		&.separator {
 			border-bottom: 1px solid $color2-dark;
