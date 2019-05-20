@@ -68,6 +68,7 @@ module.exports = {
         this.obsDisconnect();
       },
     },
+
   },
 
   methods: {

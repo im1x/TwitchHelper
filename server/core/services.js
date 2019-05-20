@@ -166,19 +166,26 @@ class Services extends EventEmitter {
               });
           };
 
-          // Register handler to GET and POST method types
-          // So you can call the /api/namespace/action with these request methods.
-          //
-          // 		GET  /api/namespace/vote?id=123
-          // 		POST /api/namespace/vote?id=123
-          router.get(`/${name}`, handler);
-          router.post(`/${name}`, handler);
+          if (action.method) {
+            _.forIn(action.method, (mtd) => {
+              lastRoutes.push({ method: mtd, path: `/${name}`, handler });
+              lastRoutes.push({ method: mtd, path: `/:${idParamName}/${name}`, handler });
+            });
+          } else {
+            // Register handler to GET and POST method types
+            // So you can call the /api/namespace/action with these request methods.
+            //
+            // 		GET  /api/namespace/vote?id=123
+            // 		POST /api/namespace/vote?id=123
+            router.get(`/${name}`, handler);
+            router.post(`/${name}`, handler);
 
-          // You can call with ID in the path
-          // 		GET  /api/namespace/123/vote
-          // 		POST /api/namespace/123/vote
-          router.get(`/:${idParamName}/${name}`, handler);
-          router.post(`/:${idParamName}/${name}`, handler);
+            // You can call with ID in the path
+            // 		GET  /api/namespace/123/vote
+            // 		POST /api/namespace/123/vote
+            router.get(`/:${idParamName}/${name}`, handler);
+            router.post(`/:${idParamName}/${name}`, handler);
+          }
 
           // Create default RESTful handlers
           switch (name) {
