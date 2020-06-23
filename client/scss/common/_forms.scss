@@ -1,3 +1,41 @@
+/*input {
+	display: block;
+	padding: 6px 12px;
+	position: relative;
+	margin-bottom: 1.0em;
+
+	color: $textColor;
+	border: 1px solid $color2-light;
+	border-radius: 5px;
+	outline: 0;
+
+	background-color: $color2-dark;
+	@if $glassTheme {
+		background-color: rgba(0,0,0,.15);
+	}
+
+	font-size: 1.0em;
+	font-family: $fontFamily;
+	line-height: 1.2em;
+
+	box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+	transition: border-color ease-in-out .2s, box-shadow ease-in-out .2s;
+
+	@include placeholderStyle {
+		color: $textColor;
+		font-family: $fontFamily;
+		opacity: 0.4;
+	}
+
+	&[disabled] {
+		cursor: not-allowed;
+	}
+
+	@include setFocusHighLight($secondColor);
+
+} // input*/
+
+
 .form-group {
 	position: relative;
 	margin-bottom: 1.0em;
@@ -24,10 +62,10 @@
 		border-radius: 5px;
 		outline: 0;
 
-		background-color: $color2-dark;		
+		background-color: $color2-dark;
 		@if $glassTheme {
-			background-color: rgba(0,0,0,.15);		
-		}		
+			background-color: rgba(0,0,0,.15);
+		}
 
 		font-size: 1.0em;
 		font-family: $fontFamily;
@@ -43,7 +81,7 @@
 		}
 
 		&[disabled] {
-			cursor: not-allowed;	
+			cursor: not-allowed;
 		}
 
 		@include setFocusHighLight($secondColor);
@@ -56,7 +94,7 @@
 		option {
 			background: $color2;
 		}
-		
+
 	}
 
 	&.has-icon {
@@ -76,7 +114,7 @@
 
 	.hint {
 		font-style: italic;
-		font-size: 0.8em;	
+		font-size: 0.8em;
 		color: rgba($textColor, 0.8);
 	}
 
@@ -132,13 +170,13 @@
 .form-option {
 	position: relative;
 	width: 100%;
-	
+
 	input {
 		display: none;
 	}
-	
+
 	label {
-		width: 100%;			
+		width: 100%;
 		display: block;
 		font-family: $fontFamily;
 		font-size: 1rem;
@@ -147,7 +185,7 @@
 		padding-left: 2.4rem;
 		user-select: none;
 		cursor: pointer;
-		
+
 		&:before {
 			background-color: $color2-dark;
 			border: 1px solid $color2-light;
@@ -162,9 +200,9 @@
 			border-radius: 2px;
 
 		} // &:before
-		
+
 	} // label
-	
+
 	input:checked + label:after {
 		background-color: $secondColor;
 		content: '';
@@ -180,7 +218,7 @@
 	input[type="radio"] + label:before {
 		border-radius: 9px;
 	}
-	
+
 	input[type="radio"]:checked + label:after {
 		border-radius: 6px;
 	}

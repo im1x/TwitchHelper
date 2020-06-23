@@ -2,6 +2,7 @@
 @import "themes/blurred/variables";
 @import "common/mixins";
 @import "common/base";
+@import "additional";
 
 //@import "../../node_modules/vue-form-generator/dist/vue-form-generator.css";
 
@@ -304,7 +305,7 @@ body {
 
 } // .page-header
 
-.nav {
+.nav-panel {
 	position: fixed;
 	width: $menuWidth;
 	z-index: 1023;
@@ -452,9 +453,9 @@ body {
 			display: none;
 		}
 
-	} // .nav.mini
+	} // .nav-panel.mini
 
-} // .nav
+} // .nav-panel
 
 .app-main {
 	min-height: 100vh;

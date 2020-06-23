@@ -12,7 +12,7 @@ const favicon 		= require('serve-favicon');
 const morgan 			= require('morgan');
 const bodyParser 		= require('body-parser');
 const cookieParser	= require('cookie-parser');
-const validator 		= require('express-validator');
+// const validator 		= require('express-validator');
 const csrf 			= require('csurf');
 const netjet			= require('netjet');
 
@@ -20,6 +20,7 @@ const session 		= require('express-session');
 const compress 		= require('compression');
 const methodOverride 	= require('method-override');
 const helmet 			= require('helmet');
+const noCache = require('nocache');
 // let crossdomain 	= require("helmet-crossdomain");
 const MongoStore 		= require('connect-mongo')(session);
 
@@ -74,7 +75,7 @@ function initMiddleware(app) {
     extended: true,
     limit: config.contentMaxLength * 2,
   }));
-  app.use(validator());
+  //app.use(validator());
   app.use(bodyParser.json());
   app.use(methodOverride());
 
@@ -197,7 +198,8 @@ function initViewEngine(app) {
 
     // Disable views cache
     app.set('view cache', false);
-    app.use(helmet.noCache());
+    //app.use(helmet.noCache());
+    app.use(noCache());
 
     // Jade options: Don't minify html, debug intrumentation
     app.locals.pretty = true;

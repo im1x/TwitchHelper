@@ -1,0 +1,129 @@
+@import 'vxe-table/styles/variable.scss';
+//@import '~element-ui/lib/theme-chalk/index.css';
+
+// ---------------------- vxe-table ----------------------
+
+$vxe-font-color: #ffffff;
+$vxe-table-font-color: #ffffff;
+
+/*primary color*/
+$vxe-primary-color: #2fc4fd;
+$table-border-color: #00a8e8;
+$table-background-color: #104357;
+$table-background-color-transparent: rgba(0, 150, 207, 0.7);
+
+
+
+/*table color*/
+$vxe-table-header-background-color: $table-background-color;
+$vxe-table-border-color: #d5d5d5;
+$vxe-table-background-color: none;
+
+$vxe-table-row-hover-background-color: none;
+
+/*popup*/
+$vxe-table-popup-border-color: $table-border-color;
+
+/*input/radio/checkbox color*/
+$vxe-input-border-color: $table-border-color;
+
+/*select hover background*/
+$vxe-select-option-hover-background-color: $table-background-color-transparent;
+
+@import 'vxe-table/styles/default.scss';
+
+.vxe-table--context-menu-wrapper {
+  background-color: $table-background-color;
+}
+
+.vxe-table--filter-wrapper {
+  background-color: $table-background-color;
+}
+
+.vxe-table--context-menu-wrapper {
+  .vxe-context-menu--option-wrapper {
+    border-bottom: 1px solid $table-border-color;
+    li {
+      &.link--active {
+        background-color: $table-background-color-transparent;
+        border-color: $table-background-color-transparent;
+        .vxe-context-menu--link {
+          color: #ffffff;
+        }
+      }
+    }
+  }
+}
+
+.vxe-checkbox {
+  > input {
+    &+.vxe-checkbox--icon {
+      background-color: $table-background-color;
+    }
+  }
+}
+
+/*pager size select*/
+.vxe-input--inner {
+  background-color: transparent;
+}
+
+.vxe-select-option--wrapper {
+  background-color: $table-background-color;
+}
+
+.vxe-pager {
+  .vxe-pager--jump {
+    .vxe-pager--goto {
+      background-color: transparent;
+    }
+  }
+}
+.vxe-table {
+  .vxe-table--expanded {
+    .vxe-table--expand-icon {
+      width: 10px;
+      height: 10px;
+      border: 1px solid #fff;
+      border-width: 1px 1px 0 0;
+    }
+  }
+}
+.vxe-table {
+  &.vxe-editable {
+    .vxe-body--column {
+      padding: 12px 0;
+    }
+  }
+}
+
+
+// ---------------------- element-ui ----------------------
+
+$--color-text-regular: #ffffff !default;
+
+$--switch-on-color: #3acf00 !default;
+$--switch-off-color: #c2001e !default;
+
+$--input-background-color: transparent !default;
+
+$--border-color-base: $table-border-color !default;
+$--select-border-color-hover: $table-border-color !default;
+$--select-input-focus-border-color: $table-border-color !default;
+
+$--select-dropdown-background: $table-background-color !default;
+$--select-dropdown-border: solid 1px $table-border-color !default;
+
+$--select-option-hover-background: $table-background-color-transparent !default;
+$--select-option-selected-font-color: $vxe-primary-color !default;
+
+$--scrollbar-background-color: #0096cf !default;
+$--scrollbar-hover-background-color: #0096cf !default;
+
+
+/* icon font path, required */
+$--font-path: '~element-ui/lib/theme-chalk/fonts';
+
+@import "~element-ui/packages/theme-chalk/src/index";
+
+@import '~vxe-table-plugin-element/dist/style.css';

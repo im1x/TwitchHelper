@@ -197,14 +197,14 @@ UserSchema.virtual("avatar").get(function() {
  * Encode `_id` to `code`
  */
 UserSchema.methods.encodeID = function() {
-	return hashids.encodeHex(this._id);
+  return hashids.encodeHex('' + this._id);
 };
 
 /**
  * Decode `code` to `_id`
  */
 UserSchema.methods.decodeID = function(code) {
-	return hashids.decodeHex(code);
+  return hashids.decodeHex('' + code);
 };
 
 /**

@@ -360,6 +360,23 @@ class Service {
   }
 
   /**
+   * Notificate all the connected users if the model changed
+   *
+   * @param {any} ctx		Request context
+   * @param {any} type	Type of changes (created, updated, deleted...etc)
+   * @param {any} json	JSON payload
+   *
+   * @memberOf Service
+   */
+  notifyToAllModelChanges(ctx, type, json) {
+    // Send notification via socket
+    ctx.notifyChangesBroadcast(type, json);
+
+    // Clear cached values
+    this.clearCache();
+  }
+
+  /**
    * Get a service by name of service
    *
    * @param {any} serviceName

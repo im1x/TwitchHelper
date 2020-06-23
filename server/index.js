@@ -7,9 +7,9 @@ const chalk 		= require('chalk');
 const config		= require('./config');
 const logger 		= require('./core/logger');
 
-logger.info({});
-logger.info(chalk.bold('---------------------[ Server starting at %s ]---------------------------'), moment().format('YYYY-MM-DD HH:mm:ss.SSS'));
-logger.info({});
+logger.info('');
+logger.info(chalk.bold(`---------------------[ Server starting at ${moment().format('YYYY-MM-DD HH:mm:ss.SSS')} ]---------------------------`));
+logger.info('');
 
 logger.info(chalk.bold('Application root path: ') + global.rootPath);
 
@@ -17,6 +17,7 @@ const init		= require('./core/init');
 const db 			= require('./core/mongo')();
 const app 		= require('./core/express')(db);
 const agenda 		= require('./core/agenda');
+const twitchApiHelper 		= require('./core/twitch-api-helper');
 
 require('./libs/gracefulExit');
 
@@ -39,7 +40,8 @@ app.listen(config.port, config.ip, () => {
   if (config.isDevMode) Service.printServicesInfo();
 
   //require('./core/obs/obs-control');
-});
+  twitchApiHelper.initTokens();
 
+});
 
 exports = module.exports = app;

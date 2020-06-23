@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Styles for Video -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .full-size-page {
+            height: 100vh;
+        }
+
+        /* Background video */
+        .background-video {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .foreground-video,
+        .background-video iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        @media (min-aspect-ratio: 16/9) {
+            /* .foreground-video { height: 300%; top: -100%; } */
+            .foreground-video { height: 300%; top: -100%; }
+        }
+        /* @media (max-aspect-ratio: 16/9) {
+            .foreground-video { width: 300%; left: -50%; }
+        } */
+
+    </style>
+</head>
+
+<body>
+
+<section class="full-size-page">
+<div class="background-video">
+    <div class="foreground-video">
+        <div id="player"></div>
+    </div>
+</div>
+</section>
+
+
+<script type="text/javascript" src="https://www.youtube.com/iframe_api"></script>
+<script type="text/javascript">
+    var player;
+
+    function GetURLParameter(sParam) {
+        var sPageURL = window.location.search.substring(1);
+        var sURLVariables = sPageURL.split('&');
+        for (var i = 0; i < sURLVariables.length; i++) 
+        {
+            var sParameterName = sURLVariables[i].split('=');
+            if (sParameterName[0] == sParam) 
+            {
+                return sParameterName[1];
+            }
+        }
+    }
+
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+            videoId: GetURLParameter('videoId'),
+            playerVars: {
+                autoplay: 1,
+                controls: 0,
+                showinfo: 0,
+                autohide: 0,
+                rel: 0,
+                enablejsapi: 1,
+                modestbranding: 1,
+                vq: 'hd720'
+            },
+            allowfullscreen: 1,
+        });
+    }
+
+</script>
+
+</body>
+
+</html>

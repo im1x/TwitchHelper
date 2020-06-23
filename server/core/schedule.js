@@ -1,0 +1,182 @@
+'use strict';
+
+const moment = require('moment');
+const SettingsCol = require('./model/settings.js');
+const dbQuery = require('./dbQuery');
+const _ = require('lodash');
+const logger = require('./logger');
+const obsControl = require('./obs/obs-control');
+const twitchApiHelper = require('./twitch-api-helper');
+
+/*const serviceSchedule = require('./services').get('schedule');
+const Context = require('./context');
+
+const ctxSchedule = new Context(serviceSchedule);*/
+
+let serviceQueue = null;
+let ctxQueue = null;
+
+
+//let scheduleCtx;
+
+let tasks = [];
+moment.locale('ru');
+
+const self = module.exports = {
+
+  async init() {
+
+    serviceQueue = require('./services').get('queue');
+    const Context = require('./context');
+    ctxQueue = new Context(serviceQueue);
+
+    tasks = await dbQuery.getSchedule();
+
+    //const self = this;
+    setInterval(() => {
+      console.time('ticker');
+      self.scheduleTick();
+      console.timeEnd('ticker');
+    }, 1000);
+  },
+
+  scheduleTick() {
+    //console.time('ticker');
+
+    if (tasks.length) {
+      const task = tasks[0];
+      if (task.status === 'wait') {
+        task.status = 'run';
+        switch (task.type) {
+          case 'stream':
+            //task._id =
+            if (task.duration) {
+              task.timeEnd = moment().add(moment.duration(task.time)).toISOString();
+            } else {
+              task.timeEnd = moment(task.time, 'LTS').toISOString();
+            }
+
+            this.saveAndSend();
+            break;
+
+          case 'clip':
+            task.timeEnd = moment().add(moment.duration(task.time)).toISOString();
+            this.saveAndSend();
+            break;
+
+          default:
+            break;
+        }
+        console.log(task.timeEnd);
+        this.changeVideoContent();
+
+
+      } else if (task.status === 'run') {
+        if (moment().isAfter(task.timeEnd)) {
+          console.log('++++++++++++++++++++++');
+          tasks.shift();
+          this.saveAndSend();
+        } else {
+          console.log('----------------------');
+        }
+      }
+    }
+
+
+
+    console.log('TICK');
+    //console.timeEnd('ticker');
+  },
+
+  async addTask(task) {
+    /*  type: 'stream',
+        duration: 'true',
+        time: '00:15:00',
+        videoQuality: '',
+        position: 0,
+        startTime: 1577043662949
+    */
+    const resTask = task;
+    resTask.status = 'wait';
+    resTask._id = moment()
+      .valueOf();
+
+
+    switch (resTask.type) {
+      case 'stream':
+        resTask.title = resTask.stream;
+        break;
+
+      case 'clip': {
+        console.log('---------------CLIP--------------');
+        console.log(resTask);
+        console.log('---------------------------------');
+        const clipInfo = await twitchApiHelper.getClipInfo(resTask.clip, resTask.videoQuality);
+        resTask.time = `00:00:${clipInfo.duration}`;
+        resTask.title = `${clipInfo.streamer} - ${clipInfo.title}`;
+        resTask.url = clipInfo.url;
+        break;
+      }
+
+      default:
+        break;
+    }
+
+
+    if (resTask.position === 1) {
+      tasks.push(resTask);
+    } else {
+      tasks.splice(resTask.position - 1, 0, resTask);
+    }
+
+    this.saveAndSend();
+  },
+
+  changeVideoContent() {
+    const task = tasks[0];
+    switch (task.type) {
+      case 'stream':
+        twitchApiHelper.getHlsUrlByChannel(task.stream, task.videoQuality).then((url) => {
+          obsControl.setHlsSource(url);
+        }).catch(() => {
+          this.skipTask();
+        });
+        break;
+
+      case 'clip':
+        obsControl.setHlsSource(task.url);
+        break;
+
+      default:
+        break;
+    }
+  },
+
+  getList() {
+    return tasks;
+  },
+
+  setTasks(newSortedTasks) {
+    tasks = newSortedTasks;
+    this.saveAndSend();
+  },
+
+  removeTask(id) {
+    tasks.splice(id, 1);
+    this.saveAndSend();
+  },
+
+  skipTask() {
+    this.removeTask(0);
+  },
+
+  saveAndSend() {
+/*    for (let i = 1; i < tasks.length; i += 1) {
+      delete tasks[i].timeEnd;
+    }*/
+    dbQuery.rewriteSchedule(tasks);
+    serviceQueue.notifyModelChanges(ctxQueue, 'changed', tasks);
+  },
+
+
+};

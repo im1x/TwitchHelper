@@ -5,14 +5,29 @@ const config 	= require('../config');
 const logger 	= require('../core/logger');
 
 module.exports = function (app, db) {
-  // Index page
+
+/*  app.get('/qwe', (req, res) => {
+    console.log(('____AGAAAAAAAAAAA'));
+  });*/
+
+/*  app.get('/pub', (req, res) => {
+    console.log(req);
+    res.render('pub');
+  });*/
+
   app.get('/', (req, res) => {
+    res.render('main');
+  });
+
+
+  // Index page
+/*  app.get('/', (req, res) => {
     if (req.user != null) {
       res.render('main', {
         user: req.user,
       });
     } else res.redirect('/login');
-  });
+  });*/
 
   // Handle health check routes
   require('./health')(app, db);

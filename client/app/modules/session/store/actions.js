@@ -10,10 +10,10 @@ export const getSessionUser = ({ commit }) => {
 		if (res.status == 200)
 			commit(SET_USER, res.data);
 		else
-			console.error("Request error!", res.error);
+			console.info("Request error!", res.error);
 
 	}).catch((response) => {
-		console.error("Request error!", response.statusText);
+		console.info("Request error!", response.statusText);
 	});
 };
 

@@ -13,6 +13,8 @@ let express 	= require("express");
 let User 		= require("../models/user");
 let Response 	= require("../core/response");
 
+const { check, validationResult } = require('express-validator');
+
 /**
  * Generate JSON or HTML response to client,
  * If browser accept JSON and not HTML, we send
@@ -59,15 +61,16 @@ module.exports = function(app, db) {
 
 	let authRouter = express.Router();
 
-	authRouter.post("/local", function(req, res, next) {
-
-		req.assert("username", req.t("UsernameCannotBeEmpty")).notEmpty();
-
-		let errors = req.validationErrors();
-		if (errors) {
-			req.flash("error", errors);
-			return respond(req, res, "/login", Response.BAD_REQUEST);
-		}
+	authRouter.post("/local", [
+    check('username', (value, { req}) => {
+      return req.t("UsernameCannotBeEmpty");
+    }).not().isEmpty(),
+  ], function(req, res, next) {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      req.flash("error", errors.array());
+      return respond(req, res, "/login", Response.BAD_REQUEST);
+    }
 
 		if (req.body.password) {
 			// Login with password

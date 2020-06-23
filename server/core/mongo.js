@@ -10,7 +10,7 @@ const mongoose 		= require('../core/mongoose');
 module.exports = function () {
   let db;
 
-  logger.info({});
+  logger.info('');
 
   mongoose.Promise = global.Promise;
 

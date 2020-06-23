@@ -13,6 +13,7 @@ const baseWpConfig = require('./webpack.base.config');
 
 module.exports = merge(baseWpConfig, {
   mode: 'production',
+  //devtool: '(none)',
   module: {
     rules: [
       {
@@ -64,8 +65,11 @@ module.exports = merge(baseWpConfig, {
         },
       },
     },
+    minimize: true,
     minimizer: [
-      new TerserPlugin()
+      new TerserPlugin({
+        extractComments: false,
+      }),
 /*      new UglifyJsPlugin({
         warningsFilter: src => true,
       }),*/

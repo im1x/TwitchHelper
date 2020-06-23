@@ -33,7 +33,7 @@ module.exports = {
     path: path.resolve(__dirname, '..', 'server', 'public', 'app'),
     publicPath: '/app/',
     filename: '[name].js',
-    chunkFilename: '[chunkhash].js',
+    chunkFilename: '[name].chunk.js',
   },
 
   module: {
@@ -78,6 +78,8 @@ module.exports = {
         loader: 'url-loader',
         options: {
           limit: 10000,
+          name: '[name].[ext]',
+          outputPath: 'fonts/',
           prefix: 'font/',
         },
       },
@@ -85,6 +87,8 @@ module.exports = {
         test: /\.(ttf|eot)$/,
         loader: 'file-loader',
         options: {
+          name: '[name].[ext]',
+          outputPath: 'fonts/',
           prefix: 'font/',
         },
       },

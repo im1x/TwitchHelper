@@ -1,0 +1,15 @@
+extends layout
+
+block styles
+	// Site stylesheet
+	link(rel='stylesheet', href='/app/styles/app.css')
+
+block content
+	#app
+
+block scripts
+	// Site scripts
+	script(src='/app/vendor.js')
+	script(src='/app/vendors~public.chunk.js')
+	script(src='/app/public.chunk.js')
+	//link(rel='prefetch', href='/app/public.chunk.js')

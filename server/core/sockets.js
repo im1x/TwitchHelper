@@ -143,8 +143,8 @@ const self = {
                   }
                 } else next(null, true);
               } else {
-                logger.warn('Websocket user is not authenticated!');
-                next(new Error('User is not authenticated! Please login first!'), false);
+                // public webSocket
+                next(null, true);
               }
             });
           });
@@ -156,13 +156,24 @@ const self = {
     io.on('connection', (socket) => {
       if (!Services) Services = require('./services');
 
+      console.log('connection______________________');
+      console.log(_.map(self.userSockets, 'request.user._id'));
+      //console.log(self.userSockets);
+
       Services.emit('socket:connect', socket);
-      self.addOnlineUser(socket);
-      logger.debug(`WS client connected to namespace ${io.name || 'root'}! User: ${socket.request.user.username}`);
+      if (socket.request.user) {
+        console.log('addOnlineUser______________________');
+        self.addOnlineUser(socket);
+        logger.debug(`WS client connected to namespace ${io.name || 'root'}! User: ${socket.request.user.username}`);
+      } else {
+        logger.debug(`WS client connected to namespace ${io.name || 'root'}! User: not authorized`);
+      }
 
       socket.on('disconnect', () => {
         Services.emit('socket:connect', socket);
-        self.removeSocket(socket);
+        if (socket.request.user) {
+          self.removeSocket(socket);
+        }
         logger.debug(`WS client disconnected from namespace ${io.name || 'root'}!`);
       });
     });
@@ -191,8 +202,12 @@ const self = {
 	 * @param {any} socket
 	 */
   addOnlineUser(socket) {
-    self.removeOnlineUser(socket);
+    //if (!_.includes(_.map(self.userSockets, 'request.user._id'), socket.request.user._id)) {
+    //self.removeOnlineUser(socket);
+    //console.log(_.map(self.userSockets, 'request.user._id'));
     self.userSockets.push(socket);
+    console.log(_.map(self.userSockets, 'request.user._id'));
+    console.log(_.map(self.userSockets, 'id'));
   },
 
   /**

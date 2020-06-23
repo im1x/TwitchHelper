@@ -2,6 +2,7 @@
 
 const fs		= require('fs');
 const mkdirp 	= require('mkdirp');
+const util = require('util');
 const logger 	= require('../core/logger');
 const config	= require('../config');
 
@@ -11,8 +12,8 @@ if (!fs.existsSync(config.dataFolder)) {
 }
 
 // Print to console the full config in dev mode
-if (!config.isProductionMode()) {
+/*if (!config.isProductionMode()) {
   logger.info('Loaded configuration:');
   logger.info(config);
-  logger.info({});
-}
+  logger.info('');
+}*/

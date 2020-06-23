@@ -11,16 +11,26 @@ axios.defaults.headers.post["Content-Type"] = "application/json";
 
 import Filters from "./core/filters";
 import VueI18Next from "./core/i18next.js";
-import VueSocketIO from 'vue-socket.io'
+import VueSocketIO from 'vue-socket.io';
 
 import 'bootstrap';
 
+import XEUtils from 'xe-utils'
+import VXETable from 'vxe-table';
+import EnLocat from 'vxe-table/lib/locale/lang/en.min';
+import VXETablePluginElement from 'vxe-table-plugin-element';
+
 Vue.use(Filters);
+
+Vue.use(VXETable);
+VXETable.setup({
+  i18n: (key, value) => XEUtils.get(EnLocat, key)
+});
+VXETable.use(VXETablePluginElement);
 
 Vue.use(new VueSocketIO({
   debug: false,
-  //connection: `//${window.location.host}`,
-  connection: 'http://localhost:4000',
+  connection: `http://${window.location.host}`,
   vuex: {
     store,
     //actionPrefix: 'SOCKET_',

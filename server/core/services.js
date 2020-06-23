@@ -131,8 +131,9 @@ class Services extends EventEmitter {
           // Make the request handler for action
           const handler = (req, res) => {
             const ctx = Context.CreateFromREST(service, action, app, req, res);
-            logger.debug(`Request via REST '${service.namespace}/${action.name}' (ID: ${ctx.id})`, ctx.params);
-            console.time('REST request');
+            logger.debug(`Request via REST '${service.namespace}/${action.name}' (ID: ${ctx.id}) ${util.inspect(ctx.params, false, null, true) }`);
+            // eslint-disable-next-line no-template-curly-in-string
+            console.time(`REST request ${action.name}`);
             self.emit('request', ctx);
 
             const cacheKey = service.getCacheKey(action.name, ctx.params);
@@ -161,15 +162,59 @@ class Services extends EventEmitter {
 
               .then(() => {
                 self.emit('response', ctx);
-                console.timeEnd('REST request');
+                console.timeEnd(`REST request ${action.name}`);
                 // logger.debug("Response time:", ctx.responseTime(), "ms");
               });
           };
 
+          if (action.han) {
+            if (action.han === 'simple') {
+              router.get(`/${name}`, (req, res) => {
+                const ctx = Context.CreateFromREST(service, action, app, req, res);
+                logger.debug(`Request via REST '${service.namespace}/${action.name}' (ID: ${ctx.id}) ${util.inspect(ctx.params, false, null, true) }`);
+                // eslint-disable-next-line no-template-curly-in-string
+                console.time(`REST request ${action.name}`);
+                self.emit('request', ctx);
+
+                Promise.resolve()
+
+                  // Resolve model if ID provided
+                  .then(() => ctx.resolveModel())
+
+                  // Check permission
+                  .then(() => ctx.checkPermission())
+
+                  // Call the action handler
+                  .then(() => action.handler(ctx))
+
+                  // Response the result
+  /*                .then((json) => {
+                    res.append('Request-Id', ctx.id);
+                    //response.json(res, json);
+                  })*/
+
+                  // Response the error
+                  .catch((err) => {
+                    logger.error(err);
+                    response.json(res, null, err);
+                  })
+
+                  .then(() => {
+                    self.emit('response', ctx);
+                    console.timeEnd(`REST request ${action.name}`);
+                    // logger.debug("Response time:", ctx.responseTime(), "ms");
+                  });
+              },
+              );
+            }
+          } else
+
           if (action.method) {
             _.forIn(action.method, (mtd) => {
-              lastRoutes.push({ method: mtd, path: `/${name}`, handler });
-              lastRoutes.push({ method: mtd, path: `/:${idParamName}/${name}`, handler });
+              //lastRoutes.push({ method: mtd, path: `/${name}`, handler });
+              //lastRoutes.push({ method: mtd, path: `/:${idParamName}/${name}`, handler });
+              router[mtd](`/${name}`, handler);
+              router[mtd](`/:${idParamName}/${name}`, handler);
             });
           } else {
             // Register handler to GET and POST method types
@@ -244,6 +289,7 @@ class Services extends EventEmitter {
               router.delete('/', handler);
               break;
             }
+
           }
         });
 

@@ -2,7 +2,7 @@ import Vue from "vue";
 
 import Service from "../../../core/service";
 
-let service = new Service("qwe", this);
+//let service = new Service("qwe", this);
 
 export const getValue = function (ctx) {
 	service.emit("find").then( (data) => {

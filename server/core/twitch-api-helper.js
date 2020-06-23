@@ -3,47 +3,78 @@
 const axios = require('axios');
 const m3u8Parser = require('m3u8-parser');
 const _ = require('lodash');
+const { performance } = require('perf_hooks');
 const apiLimiter = require('./api-limiter');
-const twitchConfig = require('../config/twitch');
+//const twitchConfig = require('../config/twitch');
+const dbQuery = require('./dbQuery');
+const util = require('util');
+
+const logger = require('./logger');
+
+let twitchConfig = null;
+
+let headersCfg = {};
 
 module.exports = {
+
+  async initTokens() {
+    logger.info('============================== TOKENS LOADING ==============================');
+    if (!twitchConfig) {
+      twitchConfig = await dbQuery.getTokensTwitch();
+      headersCfg = {
+        'Client-ID': twitchConfig.clientId,
+        'Authorization': `Bearer ${twitchConfig.accessToken}`,
+      };
+    }
+  },
+
+  async isTokenValid() {
+    const validation = await axios.get('https://id.twitch.tv/oauth2/validate', {
+      headers: {
+        'Authorization': `OAuth ${twitchConfig.accessToken}`,
+      },
+    }).catch((error) => {
+      logger.error(error);
+      throw error;
+    });
+
+    return validation.data.expires_in;
+  },
+
+  async refreshToken() {
+
+  },
+
   async getHlsUrlByChannel(channel, quality) {
-    const responseToken = await apiLimiter.twi30(() => {
-      return axios.get(`https://api.twitch.tv/api/channels/${channel}/access_token`, {
-        params: {
-          client_id: twitchConfig.api.clientId,
+    const responseToken = await apiLimiter.twi800(() => {
+      return axios.get(`https://api.twitch.tv/api/channels/${channel.toLowerCase()}/access_token`, {
+        headers: {
+          'Client-ID': twitchConfig.twitchPrivateClientId,
         },
+      }).catch((error) => {
+        logger.error(error);
+        throw error;
       });
     });
-/*    const responseToken = await axios.get(`https://api.twitch.tv/api/channels/${channel}/access_token`, {
-      params: {
-        client_id: twitchConfig.api.clientId,
-      },
-    });*/
-    const responseM3u8 = await apiLimiter.twi30(() => {
-      return axios.get(`http://usher.twitch.tv/api/channel/hls/${channel}.m3u8`, {
+
+    const responseM3u8 = await apiLimiter.twi800(() => {
+      return axios.get(`http://usher.twitch.tv/api/channel/hls/${channel.toLowerCase()}.m3u8`, {
         params: {
           token: responseToken.data.token,
           sig: responseToken.data.sig,
           allow_source: true,
         },
+      }).catch((error) => {
+        logger.error(error);
+        throw error;
       });
     });
-
-/*    const responseM3u8 = await axios.get(`http://usher.twitch.tv/api/channel/hls/${channel}.m3u8`, {
-      params: {
-        token: responseToken.data.token,
-        sig: responseToken.data.sig,
-        allow_source: true,
-      },
-    });*/
-
 
     const parser = new m3u8Parser.Parser();
     parser.push(responseM3u8.data);
     parser.end();
     const parsedM3u8 = parser.manifest;
-    if (quality == null) {
+    if (quality == null || quality === '') {
       this.quality = '1080';
     }
     const videosQuality = parsedM3u8.mediaGroups.VIDEO;
@@ -63,5 +94,224 @@ module.exports = {
       videoIndex = 0;
     }
     return parsedM3u8.playlists[videoIndex].uri;
+  },
+
+  async getUsersByName(namesList) {
+    const params = {};
+    params.login = namesList;
+    const res = await this.getUsers(params);
+    return res;
+  },
+
+  async getUsersById(idsList) {
+    const params = {};
+    params.id = idsList;
+    const res = await this.getUsers(params);
+    return res;
+  },
+
+  async getUsers(parameters) {
+    const responseUsers = await apiLimiter.twi800(() => {
+      return axios.get('https://api.twitch.tv/helix/users', {
+        headers: headersCfg,
+        params: parameters,
+      }).catch((error) => {
+        logger.error('getUsers');
+        logger.error(error);
+      });
+    });
+
+    if (responseUsers) {
+      return responseUsers.data.data;
+    }
+    return '';
+  },
+
+  async getStreamsByName(namesList) {
+    const params = {};
+    params.user_login = namesList;
+    const res = await this.getStreams(params);
+    return res;
+  },
+
+  async getStreamsById(idsList) {
+    const params = {};
+    params.user_id = idsList;
+    const res = await this.getStreams(params);
+    return res;
+  },
+
+  async getStreams(parameters) {
+    const responseStreams = await apiLimiter.twi800(() => {
+      return axios.get('https://api.twitch.tv/helix/streams', {
+        headers: headersCfg,
+        params: parameters,
+      }).catch((error) => {
+        logger.error(error);
+      });
+    });
+    if (responseStreams) {
+      return responseStreams.data.data;
+    }
+    return '';
+  },
+
+  async getStreamsStatusById(ids) {
+    return this.getStreamsById(ids).then((streams) => {
+      const streamsResult = [];
+      _.forEach(ids, (id) => {
+        let current;
+        current = _.find(streams, { user_id: id + '' });
+        if (current) {
+          current.isOnline = true;
+          current.last_stream = new Date();
+        } else {
+          current = {};
+          current.isOnline = false;
+          current.viewer_count = 0;
+        }
+        current._id = id;
+        streamsResult.push(current);
+      });
+      return streamsResult;
+    });
+  },
+
+  async getFollowersCountById(userId) {
+    const responseFollowers = await apiLimiter.twi800(() => {
+      return axios.get('https://api.twitch.tv/helix/users/follows', {
+        headers: headersCfg,
+        params: {
+          to_id: userId,
+          first: 1,
+        },
+      }).catch((error) => {
+        logger.error(error);
+      });
+    });
+    if (responseFollowers) {
+      return responseFollowers.data.total;
+    }
+    return '';
+  },
+
+  async getUsersAndFollowsCountByName(nameList) {
+    let users = await this.getUsersByName(nameList);
+
+/*    for (const item of users) {
+      const followers = await this.getFollowersCountById(item.id);
+      item.followers_count = followers;
+      item._id = item.id;
+      delete item.id;
+    }*/
+
+    const promisesFollowers = [];
+    for (const item of users) {
+      promisesFollowers.push(this.getFollowersCountById(item.id).then((followers) => {
+        item.followers_count = followers;
+        item._id = item.id;
+        delete item.id;
+      }));
+    }
+    await Promise.all(promisesFollowers);
+
+    return users;
+  },
+
+  async getUsersAndFollowsCountAndOnlineStatustById(ids) {
+/*    const users = ['lasqa', 'lirik', 'honeymad', 'unuasha', 'segall', 'xqcow', 'rootyasha'];
+    const res = await this.splitterDelayer(this.getUsersByName.bind(this), users, 2, 15000);*/
+
+    //const ids = [26301881, 40298003, 46983278, 35856714, 71092938];
+
+    const [ usersRes, streamsRes, followersRes ] = await Promise.all([
+
+      this.getUsersById(ids).then((users) => {
+        _.forEach(users, (user) => {
+          user._id = user.id;
+        });
+        return users;
+      }),
+
+      this.getStreamsStatusById(ids),
+
+      new Promise((resolve) => {
+        const promisesFollowers = [];
+        for (const id of ids) {
+          promisesFollowers.push(this.getFollowersCountById(id).then((followers) => {
+            const current = {};
+            current._id = id;
+            current.followers_count = followers;
+            return current;
+          }));
+        }
+        Promise.all(promisesFollowers).then((res) => {
+          resolve(res);
+        });
+      }),
+
+    ]);
+
+    const result = _(usersRes).concat(streamsRes, followersRes).groupBy('_id').map(_.spread(_.assign)).value();
+
+    return result;
+  },
+
+
+  async getClipInfo(id, quality) {
+    const response = await apiLimiter.twi800(() => {
+      return axios.get(`https://api.twitch.tv/kraken/clips/${id}`, {
+        headers: {
+          'Client-ID': twitchConfig.clientId,
+          'Accept': 'application/vnd.twitchtv.v5+json',
+        },
+      })
+        .catch((error) => {
+          logger.error(error);
+          throw error;
+        });
+    });
+
+    const result = {};
+    result.streamer = response.data.broadcaster.display_name;
+    result.duration = response.data.duration;
+    result.title = response.data.title;
+
+    let url = response.data.thumbnails.medium;
+    url = url.substring(0, url.indexOf('-preview'));
+
+    if (quality == null || quality === '') {
+      url += '.mp4';
+    } else {
+      const position = url.indexOf('twitch.tv/') + 10;
+      url = url.substring(0, position) + 'AT-cm%7C' + url.substring(position);
+      url += `-${quality}.mp4`;
+    }
+    result.url = url;
+
+    return result;
+  },
+
+  async splitterDelayer(func, param, size, delay) {
+    let timeoutPromise;
+    if (delay) {
+      timeoutPromise = timeout => new Promise(resolve => setTimeout(resolve, timeout));
+    }
+
+    const splitParameters = _.chunk(param, size);
+    const promises = splitParameters.map(async (item, index) => {
+      let result;
+      if (delay) {
+        result = await timeoutPromise(delay * index).then(async () => {
+          result = await func(item);
+          return result;
+        });
+      } else {
+        result = await func(item);
+      }
+      return result;
+    });
+    const results = await Promise.all(promises);
+    return results.flat();
   },
 };

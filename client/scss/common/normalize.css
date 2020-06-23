@@ -40,7 +40,7 @@ article,
 aside,
 footer,
 header,
-nav,
+nav-panel,
 section {
     display: block;
 }
@@ -434,10 +434,10 @@ textarea {
  * Remove the inner padding and cancel buttons in Chrome and Safari on OS X.
  */
 
-[type="search"]::-webkit-search-cancel-button,
+/*[type="search"]::-webkit-search-cancel-button,
 [type="search"]::-webkit-search-decoration {
     -webkit-appearance: none;
-}
+}*/
 
 /**
  * 1. Correct the inability to style clickable types in iOS and Safari.
@@ -501,4 +501,3 @@ template {
 [hidden] {
     display: none;
 }
- 

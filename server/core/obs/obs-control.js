@@ -27,6 +27,35 @@ module.exports = {
     ctx.broadcast('setStatus', false);
   },
 
+  setHlsSource(url) {
+
+    obs.sendCallback('GetSourceSettings', {
+      sourceName: obsConfig.scenes.main.elements.twitchHls,
+    }, (error, data) => {
+      console.log('+++++++++++++++++++++');
+      console.log(error);
+      console.log(data);
+      console.log('+++++++++++++++++++++');
+    });
+
+
+    obs.sendCallback('SetSourceSettings',{
+      sourceName: obsConfig.scenes.main.elements.twitchHls,
+      sourceSettings: {input: url},
+    }, (error, data) => {
+      console.log('+++++++++++++++++++++');
+      console.log(error);
+      console.log(data);
+      console.log('+++++++++++++++++++++');
+    });
+    //console.log(temp);
+
+  },
+
+
+
+
+
   setContext(context) {
     const Context = require('../../core/context');
     ctx = new Context(context.service);

@@ -49,16 +49,24 @@ export default class Service {
 	 *
 	 * @param {any} action	name of action
 	 * @param {any} params	parameters to request
+	 * @param {any} method	type of request
 	 * @returns	{Promise}
 	 *
 	 * @memberOf Service
 	 */
-	rest(action, params) {
+	rest(action, params, method) {
 		return new Promise((resolve, reject) => {
-			this.axios.request(action, {
-				method: "post",
-				data: params
-			}).then((response) => {
+		  if (!method) {
+		    method = 'post';
+      }
+		  let config = {method: method};
+		  if (_.includes(['get', 'delete'], method)) {
+		    config.params = params;
+      } else {
+		    config.data = params;
+      }
+
+			this.axios.request(action, config).then((response) => {
 				if (response.data && response.data.data)
 					resolve(response.data.data);
 				else

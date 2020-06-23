@@ -423,6 +423,11 @@ class Context {
       // We don't check if it is not null
       return true;
     };
+/*    validator.isNumber = function (errorMessage) {
+      if (validator.value != null && !_.isNumber(validator.value)) validator.addError(errorMessage || `Parameter '${name}' not number!`);
+
+      return validator;
+    };*/
 
     /**
      * Trim the content of parameter
@@ -530,6 +535,28 @@ class Context {
   }
 
   /**
+   * Send broadcast notification from data changes via websocket
+   *
+   * @param {any} type	type of changes
+   * @param {any} json	Changed JSON object
+   *
+   * @memberOf Context
+   */
+  notifyChangesBroadcast(type, json) {
+    const response = {
+      status: 200,
+      event: type,
+      data: json,
+    };
+
+    //this.broadcast(type, response);
+    const path = `/${this.service.namespace}/${type}`;
+    logger.debug(`Send WS broadcast message to '${path}':`, response);
+    if (this.socket) this.socket.broadcast.emit(path, response);
+    else this.io.emit(path, response);
+  }
+
+  /**
    * Process limit, offset and sort params from request
    * and use them in the query
    *
@@ -553,7 +580,9 @@ class Context {
         query.skip(offset);
       }
 
-      if (this.params.sort) query.sort(this.params.sort.replace(/,/, ' '));
+      if (this.params.sort) {
+        query.sort(JSON.parse(this.params.sort));
+      }
     }
     return query;
   }

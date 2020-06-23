@@ -52,6 +52,13 @@ module.exports = {
         }
       },
     },
+
+    test: {
+      handler(ctx) {
+        return twitchHelper.getUsersAndFollowsCountByName(["Lasqa", "Lirik", "sodapoppin"]);
+      },
+    },
+
   },
 
   methods: {

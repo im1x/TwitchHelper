@@ -1,6 +1,6 @@
 <template lang="pug">
 	.user-box(v-if="me")
-	
+
 		.user-info.right(@click="toggleUserMenu()")
 			img.avatar(:src='me.avatar')
 			.username {{ me.fullName }}
@@ -11,15 +11,15 @@
 		.notification-box.right
 			ul.icons
 				li(@click="toggleNotifications()", :class=" { active: notifications.length > 0 }")
-					i.fa.fa-bell-o
+					i.far.fa-bell
 					span {{ notifications.length }}
 					.ring
 
 				li(@click="toggleMessages()", :class=" { active: messages.length > 0 }")
-					i.fa.fa-envelope-o
+					i.far.fa-envelope
 					span {{ messages.length }}
 					.ring
-			
+
 			notifications-dropdown(:visible="expandedNotifications")
 			messages-dropdown(:visible="expandedMessages")
 
@@ -83,7 +83,7 @@
 		}
 
 	};
-	
+
 </script>
 
 <style lang="scss">

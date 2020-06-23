@@ -1,0 +1,11 @@
+.container {
+  //background-color: white;
+  color: black;
+  min-width: 100%;
+  min-height: 100vh;
+  position: absolute;
+  padding-right: 0px;
+  padding-left: 0px;
+}
+
+body::before {background-image: none; background: none;}

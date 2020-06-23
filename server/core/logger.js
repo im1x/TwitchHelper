@@ -17,7 +17,7 @@ const alignColorsAndTime = winston.format.combine(
     label: '[LOGGER]',
   }),*/
   winston.format.timestamp({
-    format: 'HH:MM:ss:SS DD.MM.YY',
+    format: 'HH:mm:ss:SSS DD.MM.YY',
   }),
   winston.format.printf(
     info => `${info.timestamp} ${info.level}:${info.message}`,
@@ -100,12 +100,22 @@ if (config.logging.file.enabled) {
   }
 }
 
-const logger = winston.createLogger({
+const loggerWinston = winston.createLogger({
   level: 'debug',
   transports,
   format: winston.format.combine(winston.format.colorize(), alignColorsAndTime),
   exitOnError: false,
 });
+
+
+const logger = {
+  log: loggerWinston.log.bind(loggerWinston),
+  info: loggerWinston.info.bind(loggerWinston),
+  debug: loggerWinston.debug.bind(loggerWinston),
+  error: loggerWinston.error.bind(loggerWinston),
+  warn: loggerWinston.warn.bind(loggerWinston),
+  verbose: loggerWinston.verbose.bind(loggerWinston),
+};
 
 /**
  * Loggly transporter

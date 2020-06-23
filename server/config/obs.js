@@ -7,4 +7,20 @@ module.exports = {
     password: '123456',
     autoconnect: false,
   },
+
+  scenes: {
+    main: {
+      name: 'main',
+      elements: {
+        twitchHls: 'twitchHls',
+        marquee: 'marquee',
+      },
+    },
+    technical: {
+      elements: {
+
+      },
+    },
+
+  },
 };

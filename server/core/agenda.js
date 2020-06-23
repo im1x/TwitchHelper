@@ -1,13 +1,17 @@
 'use strict';
 
-
 const moment = require('moment');
 const chalk = require('chalk');
 const Agenda = require('agenda');
 const config = require('../config');
 const logger = require('./logger');
+const dbQuery = require('./dbQuery');
+const twitchHelper = require('./twitch-api-helper');
+const serviceStreamers = require('./services').get('streamers');
+const Context = require('./context');
 
-const User = require('../models/user');
+const ctxStreamers = new Context(serviceStreamers);
+
 
 const agenda = new Agenda({
   db: {
@@ -20,27 +24,64 @@ const agenda = new Agenda({
 agenda.on('fail', (err, job) => logger.error(`Job failed with error: ${err.message}`));
 
 /**
- * Remove unverified account after 24 hours
+ * Refresh all streamers status
  */
-agenda.define('removeUnverifiedAccounts', (job, done) => {
-  logger.debug("Running 'removeUnverifiedAccounts' process...");
+agenda.define('refreshAllStreamersStatus', async (job) => {
+  logger.debug("Running 'refreshAllStreamersStatus' process...");
   try {
-    User.remove({
-      createdAt: {
-        $lte: moment().subtract(1, 'day').toDate(),
-      },
-      verified: false,
-    }, (err, count) => {
-      if (count > 0) logger.warn(chalk.bold.red(`${count} unverified and expired account removed!`));
-
-      done();
-    });
+    console.time('refreshAllStreamersStatus');
+    const streamersIds = await dbQuery.getAllStreamersIds();
+    const streamers = await twitchHelper.splitterDelayer(
+      twitchHelper.getStreamsStatusById.bind(twitchHelper), streamersIds, 100,
+    );
+    await dbQuery.updateStreamers(streamers);
+    serviceStreamers.notifyModelChanges(ctxStreamers, 'refreshAllStreamersStatus');
+    console.timeEnd('refreshAllStreamersStatus');
   } catch (error) {
     logger.error('Job running exception!');
     logger.error(error);
-    return done(error);
+    return error;
   }
 });
+
+/**
+ * Refresh all streamers data
+ */
+agenda.define('refreshAllStreamers', async (job) => {
+  logger.debug("Running 'refreshAllStreamers' process...");
+  try {
+    console.time('refreshAllStreamers');
+    const streamersIds = await dbQuery.getAllStreamersIds();
+    const streamers = await twitchHelper.splitterDelayer(
+      twitchHelper.getUsersAndFollowsCountAndOnlineStatustById.bind(twitchHelper),
+      streamersIds,
+      100,
+    );
+    await dbQuery.updateStreamers(streamers);
+    console.timeEnd('refreshAllStreamers');
+  } catch (error) {
+    logger.error('Job running exception!');
+    logger.error(error);
+    return error;
+  }
+});
+
+/**
+ * Calculation streamers ratings
+ */
+agenda.define('calculationStreamersRatings', async (job) => {
+  logger.debug("Running 'calculationStreamersRatings' process...");
+  try {
+    console.time('calculationStreamersRatings');
+    await dbQuery.streamerRatingCalculation();
+    console.timeEnd('calculationStreamersRatings');
+  } catch (error) {
+    logger.error('Job running exception!');
+    logger.error(error);
+    return error;
+  }
+});
+
 
 /**
  * Starting agenda
@@ -48,7 +89,10 @@ agenda.define('removeUnverifiedAccounts', (job, done) => {
 agenda.on('ready', () => {
   if (config.isTestMode()) return;
 
-  agenda.every('8 hours', 'removeUnverifiedAccounts');
+  agenda.every('1 minute', 'refreshAllStreamersStatus', null, {skipImmediate: true});
+  agenda.every('1 hour', 'refreshAllStreamers');
+  agenda.every('1 hour and 1 minutes', 'calculationStreamersRatings');
+
   agenda.start();
   logger.info(chalk.yellow('Agenda started!'));
 });
