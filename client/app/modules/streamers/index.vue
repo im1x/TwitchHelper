@@ -163,6 +163,7 @@
 
   const urlPrefix = 'streamers';
 
+  // text formats
   VXETable.formats.mixin({
     formatNumberGroup ({ cellValue }) {
       return XEUtils.commafy(cellValue, { spaceNumber: 3, separator: ' ' })
