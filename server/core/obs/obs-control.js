@@ -1,8 +1,11 @@
 'use strict';
 
 const OBSWebSocket = require('obs-websocket-js');
+const _ = require('lodash');
 const obsConfig = require('../../config/obs');
-const logger = require('./../logger');
+const baseConfig = require('../../config/base');
+const logger = require('../logger');
+
 const obs = new OBSWebSocket();
 
 let ctx;
@@ -28,15 +31,14 @@ module.exports = {
   },
 
   setHlsSource(url) {
-
-    obs.sendCallback('GetSourceSettings', {
+/*    obs.sendCallback('GetSourceSettings', {
       sourceName: obsConfig.scenes.main.elements.twitchHls,
     }, (error, data) => {
       console.log('+++++++++++++++++++++');
       console.log(error);
       console.log(data);
       console.log('+++++++++++++++++++++');
-    });
+    });*/
 
 
     obs.sendCallback('SetSourceSettings',{
@@ -48,8 +50,44 @@ module.exports = {
       console.log(data);
       console.log('+++++++++++++++++++++');
     });
+
+    this.disableAllVideoSourcesExceptOne(obsConfig.scenes.main.elements.twitchHls);
     //console.log(temp);
 
+  },
+
+  setYouTubeSource(id) {
+    obs.sendCallback('SetSourceSettings',{
+      sourceName: obsConfig.scenes.main.elements.youTube,
+      sourceSettings: {url: `${baseConfig.app.url}app/static/youtubeplayer/?videoId=${id}`},
+    }, (error, data) => {
+      console.log('+++++++++++++++++++++');
+      console.log(error);
+      console.log(data);
+      console.log('+++++++++++++++++++++');
+    });
+    this.disableAllVideoSourcesExceptOne(obsConfig.scenes.main.elements.youTube);
+  },
+
+  disableAllVideoSourcesExceptOne(videoSource) {
+    const videoSourcesList = [
+      obsConfig.scenes.main.elements.twitchHls,
+      obsConfig.scenes.main.elements.youTube,
+    ];
+    //_.pull(videoSourcesList, videoSource);
+    _.forEach(videoSourcesList, (currentVideoSource) => {
+      const isVisible = currentVideoSource === videoSource;
+
+      obs.sendCallback('SetSceneItemProperties',{
+        item: currentVideoSource,
+        visible: isVisible,
+      }, (error, data) => {
+        console.log('+++++++++++++++++++++');
+        console.log(error);
+        console.log(data);
+        console.log('+++++++++++++++++++++');
+      });
+    });
   },
 
 

@@ -38,12 +38,8 @@
         }
 
         @media (min-aspect-ratio: 16/9) {
-            /* .foreground-video { height: 300%; top: -100%; } */
             .foreground-video { height: 300%; top: -100%; }
         }
-        /* @media (max-aspect-ratio: 16/9) {
-            .foreground-video { width: 300%; left: -50%; }
-        } */
 
     </style>
 </head>
@@ -61,15 +57,15 @@
 
 <script type="text/javascript" src="https://www.youtube.com/iframe_api"></script>
 <script type="text/javascript">
-    var player;
+    let player;
 
     function GetURLParameter(sParam) {
-        var sPageURL = window.location.search.substring(1);
-        var sURLVariables = sPageURL.split('&');
-        for (var i = 0; i < sURLVariables.length; i++) 
+      const sPageURL = window.location.search.substring(1);
+      const sURLVariables = sPageURL.split('&');
+      for (var i = 0; i < sURLVariables.length; i++)
         {
-            var sParameterName = sURLVariables[i].split('=');
-            if (sParameterName[0] == sParam) 
+          const sParameterName = sURLVariables[i].split('=');
+          if (sParameterName[0] == sParam)
             {
                 return sParameterName[1];
             }

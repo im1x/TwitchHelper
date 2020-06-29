@@ -13,6 +13,7 @@ module.exports = {
       name: 'main',
       elements: {
         twitchHls: 'twitchHls',
+        youTube: 'youTube',
         marquee: 'marquee',
       },
     },

@@ -7,6 +7,7 @@ const _ = require('lodash');
 const logger = require('./logger');
 const obsControl = require('./obs/obs-control');
 const twitchApiHelper = require('./twitch-api-helper');
+const youTubeApiHelper = require('./youtube-api-helper');
 
 /*const serviceSchedule = require('./services').get('schedule');
 const Context = require('./context');
@@ -64,12 +65,17 @@ const self = module.exports = {
             this.saveAndSend();
             break;
 
+          case 'youtube':
+            task.timeEnd = moment().add(moment.duration(task.time)).toISOString();
+            this.saveAndSend();
+            break;
+
           default:
             break;
         }
+
         console.log(task.timeEnd);
         this.changeVideoContent();
-
 
       } else if (task.status === 'run') {
         if (moment().isAfter(task.timeEnd)) {
@@ -82,10 +88,7 @@ const self = module.exports = {
       }
     }
 
-
-
     console.log('TICK');
-    //console.timeEnd('ticker');
   },
 
   async addTask(task) {
@@ -98,9 +101,7 @@ const self = module.exports = {
     */
     const resTask = task;
     resTask.status = 'wait';
-    resTask._id = moment()
-      .valueOf();
-
+    resTask._id = moment().valueOf();
 
     switch (resTask.type) {
       case 'stream':
@@ -108,13 +109,17 @@ const self = module.exports = {
         break;
 
       case 'clip': {
-        console.log('---------------CLIP--------------');
-        console.log(resTask);
-        console.log('---------------------------------');
         const clipInfo = await twitchApiHelper.getClipInfo(resTask.clip, resTask.videoQuality);
         resTask.time = `00:00:${clipInfo.duration}`;
         resTask.title = `${clipInfo.streamer} - ${clipInfo.title}`;
         resTask.url = clipInfo.url;
+        break;
+      }
+
+      case 'youtube': {
+        const videoInfo = await youTubeApiHelper.getVideoInfo(resTask.url);
+        resTask.time = videoInfo.duration;
+        resTask.title = `${videoInfo.channel} - ${videoInfo.title}`;
         break;
       }
 
@@ -145,6 +150,10 @@ const self = module.exports = {
 
       case 'clip':
         obsControl.setHlsSource(task.url);
+        break;
+
+      case 'youtube':
+        obsControl.setYouTubeSource(task.url);
         break;
 
       default:

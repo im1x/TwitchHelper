@@ -39,7 +39,7 @@
               img(src="app/images/links/twitch-clip.png")
               |  {{ 'Clip' | i18n }}
           li.nav-item
-            a#youtube-tab.nav-link(data-toggle='tab' href='#youtube' role='tab' aria-controls='youtube' aria-selected='false')
+            a#youtube-tab.nav-link(data-toggle='tab' href='#youtube' role='tab' aria-controls='youtube' aria-selected='false' @click="prepareTask('youtube')")
               img(src="app/images/links/youtube.png")
               |  YouTube
           li.nav-item
@@ -110,7 +110,14 @@
                 input.form-control.d-inline(type='number' v-model='task.position' min=1 max=999 style='width: 60px')
 
           #youtube.tab-pane.fade(role='tabpanel' aria-labelledby='youtube-tab')
-            | 33333
+            .form-group
+              span YouTube:
+              input.form-control.d-inline(v-model='task.url' style='width: 195px')
+
+              div
+                span {{ 'InsertInPosition' | i18n }}
+                input.form-control.d-inline(type='number' v-model='task.position' min=1 max=999 style='width: 60px')
+
           #videofile.tab-pane.fade(role='tabpanel' aria-labelledby='youtube-tab')
             | 44444
           #picture.tab-pane.fade(role='tabpanel' aria-labelledby='youtube-tab')
@@ -233,7 +240,11 @@
             };
             break;
           case 'youtube':
-
+            this.task = {
+              type: 'youtube',
+              duration: true,
+              position: 1
+            };
             break;
           case 'videofile':
 
@@ -415,6 +426,11 @@
   .clip {
     @extend %listIcon;
     content:url("../../../../server/public/app/images/links/twitch-clip.png");
+  }
+
+  .youtube {
+    @extend %listIcon;
+    content:url("../../../../server/public/app/images/links/youtube.png");
   }
 
 </style>
