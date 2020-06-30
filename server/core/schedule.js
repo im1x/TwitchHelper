@@ -142,14 +142,14 @@ const self = module.exports = {
     switch (task.type) {
       case 'stream':
         twitchApiHelper.getHlsUrlByChannel(task.stream, task.videoQuality).then((url) => {
-          obsControl.setHlsSource(url);
+          obsControl.setVideoSource(url);
         }).catch(() => {
           this.skipTask();
         });
         break;
 
       case 'clip':
-        obsControl.setHlsSource(task.url);
+        obsControl.setVideoSource(task.url);
         break;
 
       case 'youtube':

@@ -12,9 +12,9 @@ module.exports = {
     main: {
       name: 'main',
       elements: {
-        twitchHls: 'twitchHls',
-        youTube: 'youTube',
-        marquee: 'marquee',
+        videoPlayer: 'VideoPlayer',
+        youTube: 'YouTube',
+        marquee: 'Marquee',
       },
     },
     technical: {

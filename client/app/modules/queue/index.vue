@@ -119,10 +119,11 @@
                 input.form-control.d-inline(type='number' v-model='task.position' min=1 max=999 style='width: 60px')
 
           #videofile.tab-pane.fade(role='tabpanel' aria-labelledby='youtube-tab')
-            | 44444
+
+
           #picture.tab-pane.fade(role='tabpanel' aria-labelledby='youtube-tab')
             | 55555
-          button.btn.btn-success(type="button"  @click='addTask') {{ 'Add' | i18n }}
+          button.btn.btn-success(type="button" @click='addTask') {{ 'Add' | i18n }}
 
 </template>
 

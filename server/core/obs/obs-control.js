@@ -16,7 +16,7 @@ if (obsConfig.connect.autoconnect) {
 
 module.exports = {
   connect() {
-    obs.connect({address: obsConfig.connect.address}).then(() => {
+    obs.connect({ address: obsConfig.connect.address }).then(() => {
       logger.info('OBS connected');
       ctx.broadcast('setStatus', true);
     }).catch((error) => {
@@ -30,9 +30,9 @@ module.exports = {
     ctx.broadcast('setStatus', false);
   },
 
-  setHlsSource(url) {
+  setVideoSource(url) {
 /*    obs.sendCallback('GetSourceSettings', {
-      sourceName: obsConfig.scenes.main.elements.twitchHls,
+      sourceName: obsConfig.scenes.main.elements.videoPlayer,
     }, (error, data) => {
       console.log('+++++++++++++++++++++');
       console.log(error);
@@ -41,8 +41,8 @@ module.exports = {
     });*/
 
 
-    obs.sendCallback('SetSourceSettings',{
-      sourceName: obsConfig.scenes.main.elements.twitchHls,
+    obs.sendCallback('SetSourceSettings', {
+      sourceName: obsConfig.scenes.main.elements.videoPlayer,
       sourceSettings: {input: url},
     }, (error, data) => {
       console.log('+++++++++++++++++++++');
@@ -51,13 +51,13 @@ module.exports = {
       console.log('+++++++++++++++++++++');
     });
 
-    this.disableAllVideoSourcesExceptOne(obsConfig.scenes.main.elements.twitchHls);
+    this.disableAllVideoSourcesExceptOne(obsConfig.scenes.main.elements.videoPlayer);
     //console.log(temp);
 
   },
 
   setYouTubeSource(id) {
-    obs.sendCallback('SetSourceSettings',{
+    obs.sendCallback('SetSourceSettings', {
       sourceName: obsConfig.scenes.main.elements.youTube,
       sourceSettings: {url: `${baseConfig.app.url}app/static/youtubeplayer/?videoId=${id}`},
     }, (error, data) => {
@@ -71,7 +71,7 @@ module.exports = {
 
   disableAllVideoSourcesExceptOne(videoSource) {
     const videoSourcesList = [
-      obsConfig.scenes.main.elements.twitchHls,
+      obsConfig.scenes.main.elements.videoPlayer,
       obsConfig.scenes.main.elements.youTube,
     ];
     //_.pull(videoSourcesList, videoSource);
