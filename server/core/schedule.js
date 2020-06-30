@@ -1,13 +1,14 @@
 'use strict';
 
 const moment = require('moment');
+const _ = require('lodash');
 const SettingsCol = require('./model/settings.js');
 const dbQuery = require('./dbQuery');
-const _ = require('lodash');
 const logger = require('./logger');
 const obsControl = require('./obs/obs-control');
 const twitchApiHelper = require('./twitch-api-helper');
 const youTubeApiHelper = require('./youtube-api-helper');
+const ffmpegHelper = require('./ffmpeg-helper');
 
 /*const serviceSchedule = require('./services').get('schedule');
 const Context = require('./context');
@@ -61,6 +62,7 @@ const self = module.exports = {
             break;
 
           case 'clip':
+          case 'videofile':
             task.timeEnd = moment().add(moment.duration(task.time)).toISOString();
             this.saveAndSend();
             break;
@@ -69,6 +71,7 @@ const self = module.exports = {
             task.timeEnd = moment().add(moment.duration(task.time)).toISOString();
             this.saveAndSend();
             break;
+
 
           default:
             break;
@@ -110,7 +113,7 @@ const self = module.exports = {
 
       case 'clip': {
         const clipInfo = await twitchApiHelper.getClipInfo(resTask.clip, resTask.videoQuality);
-        resTask.time = `00:00:${clipInfo.duration}`;
+        resTask.time = clipInfo.duration * 1000;
         resTask.title = `${clipInfo.streamer} - ${clipInfo.title}`;
         resTask.url = clipInfo.url;
         break;
@@ -120,6 +123,12 @@ const self = module.exports = {
         const videoInfo = await youTubeApiHelper.getVideoInfo(resTask.url);
         resTask.time = videoInfo.duration;
         resTask.title = `${videoInfo.channel} - ${videoInfo.title}`;
+        break;
+      }
+
+      case 'videofile': {
+        const videoInfo = await ffmpegHelper.getFFprobeInfo(resTask.url);
+        resTask.time = videoInfo.format.duration * 1000;
         break;
       }
 
@@ -156,6 +165,10 @@ const self = module.exports = {
         obsControl.setYouTubeSource(task.url);
         break;
 
+      case 'videofile':
+        obsControl.setVideoSource(task.url);
+        break;
+
       default:
         break;
     }
@@ -180,9 +193,9 @@ const self = module.exports = {
   },
 
   saveAndSend() {
-/*    for (let i = 1; i < tasks.length; i += 1) {
-      delete tasks[i].timeEnd;
-    }*/
+    /*    for (let i = 1; i < tasks.length; i += 1) {
+          delete tasks[i].timeEnd;
+        }*/
     dbQuery.rewriteSchedule(tasks);
     serviceQueue.notifyModelChanges(ctxQueue, 'changed', tasks);
   },

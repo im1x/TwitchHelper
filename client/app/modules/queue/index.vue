@@ -43,7 +43,7 @@
               img(src="app/images/links/youtube.png")
               |  YouTube
           li.nav-item
-              a#videofile-tab.nav-link(data-toggle='tab' href='#videofile' role='tab' aria-controls='videofile' aria-selected='false')
+              a#videofile-tab.nav-link(data-toggle='tab' href='#videofile' role='tab' aria-controls='videofile' aria-selected='false' @click="prepareTask('videofile')")
                 i.icon.fa.fa-video
                 |  {{ 'VideoFile' | i18n }}
           li.nav-item
@@ -118,8 +118,17 @@
                 span {{ 'InsertInPosition' | i18n }}
                 input.form-control.d-inline(type='number' v-model='task.position' min=1 max=999 style='width: 60px')
 
-          #videofile.tab-pane.fade(role='tabpanel' aria-labelledby='youtube-tab')
+          #videofile.tab-pane.fade(role='tabpanel' aria-labelledby='videofile-tab')
+            .form-group
+              span {{ 'Title' | i18n }}
+              input.form-control.inline-elem(v-model='task.title')
+            .form-group
+              span {{ 'UrlPath' | i18n }}
+              input.form-control.inline-elem(v-model='task.url')
 
+              div
+                span {{ 'InsertInPosition' | i18n }}
+                input.form-control.d-inline(type='number' v-model='task.position' min=1 max=999 style='width: 60px')
 
           #picture.tab-pane.fade(role='tabpanel' aria-labelledby='youtube-tab')
             | 55555
@@ -248,7 +257,11 @@
             };
             break;
           case 'videofile':
-
+            this.task = {
+              type: 'videofile',
+              duration: true,
+              position: 1
+            };
             break;
           case 'picture':
 
@@ -432,6 +445,11 @@
   .youtube {
     @extend %listIcon;
     content:url("../../../../server/public/app/images/links/youtube.png");
+  }
+
+  .videofile {
+    @extend %listIcon;
+    content:url("../../../../server/public/app/images/links/video.png");
   }
 
 </style>

@@ -160,6 +160,8 @@
 	"Until": "до ",
 	"Default": "по умолчанию",
 	"InsertInPosition": "Вставить в позицию: ",
+	"UrlPath": "URL/путь: ",
+	"Title": "Название: ",
 	"AutoAdd": "Автодобавление",
 	"DurationEachStream": "Продолжительность каждого стрима: ",
 	"AddStreamsToList": "Добавить стримов в список: "
