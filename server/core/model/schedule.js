@@ -35,6 +35,12 @@ const ScheduleSchema = new Schema({
   clip: {
     type: String,
   },
+  files: {
+    type: Array,
+  },
+  timeslide: {
+    type: Number,
+  },
   url: {
     type: String,
   },

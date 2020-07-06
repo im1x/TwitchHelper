@@ -155,14 +155,17 @@
 	"Clip": "Клип",
 	"ClipColon": "Клип: ",
 	"VideoFile": "Видео файл",
-	"Picture": "Картинка",
+	"Slideshow": "Слайд-шоу",
 	"During": "в течении ",
 	"Until": "до ",
 	"Default": "по умолчанию",
 	"InsertInPosition": "Вставить в позицию: ",
 	"UrlPath": "URL/путь: ",
+	"Path": "Путь: ",
 	"Title": "Название: ",
 	"AutoAdd": "Автодобавление",
 	"DurationEachStream": "Продолжительность каждого стрима: ",
+	"DurationSlide": "Время на слайд: ",
+	"Seconds": "сек.",
 	"AddStreamsToList": "Добавить стримов в список: "
 }

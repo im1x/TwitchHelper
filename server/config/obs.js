@@ -14,6 +14,7 @@ module.exports = {
       elements: {
         videoPlayer: 'VideoPlayer',
         youTube: 'YouTube',
+        slideshow: 'Slideshow',
         marquee: 'Marquee',
       },
     },
@@ -23,5 +24,8 @@ module.exports = {
       },
     },
 
+  },
+  parameters: {
+    slideshowAnimationDuration: 700,
   },
 };

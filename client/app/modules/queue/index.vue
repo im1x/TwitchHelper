@@ -47,9 +47,9 @@
                 i.icon.fa.fa-video
                 |  {{ 'VideoFile' | i18n }}
           li.nav-item
-              a#picture-tab.nav-link(data-toggle='tab' href='#picture' role='tab' aria-controls='picture' aria-selected='false')
+              a#slideshow-tab.nav-link(data-toggle='tab' href='#slideshow' role='tab' aria-controls='slideshow' aria-selected='false' @click="prepareTask('slideshow')")
                 i.icon.fa.fa-image
-                |  {{ 'Picture' | i18n }}
+                |  {{ 'Slideshow' | i18n }}
 
         #sourceContent.tab-content
           #stream.tab-pane.fade.show.active(role='tabpanel' aria-labelledby='stream-tab')
@@ -130,8 +130,30 @@
                 span {{ 'InsertInPosition' | i18n }}
                 input.form-control.d-inline(type='number' v-model='task.position' min=1 max=999 style='width: 60px')
 
-          #picture.tab-pane.fade(role='tabpanel' aria-labelledby='youtube-tab')
-            | 55555
+          #slideshow.tab-pane.fade(role='tabpanel' aria-labelledby='slideshow-tab')
+            .form-group
+              span {{ 'Title' | i18n }}
+              input.form-control.inline-elem(v-model='task.title')
+            .form-group
+              span {{ 'Path' | i18n }}
+              input.form-control.inline-elem(v-model='task.url')
+              transition(name="anim")
+                i.ml-3.plus-minus-button.icon.fa.fa-plus(v-if='task.url' @click='task.files.push({ value: task.url }); task.url=""')
+
+              transition-group.mt-3(name='anim', tag='ul')
+                li(v-for='(file, index) in task.files', :key='file.value' style='word-wrap: break-word')
+                  | {{ file.value }}
+                  i.ml-3.plus-minus-button.icon.fa.fa-minus(@click='task.files.splice(index, 1)')
+
+              div
+                span {{ 'DurationSlide' | i18n }}
+                input.form-control.d-inline(type='number' v-model='task.timeslide' min=1 max=999 style='width: 60px')
+                span.ml-1 {{ 'Seconds' | i18n }}
+
+              div
+                span {{ 'InsertInPosition' | i18n }}
+                input.form-control.d-inline(type='number' v-model='task.position' min=1 max=999 style='width: 60px')
+
           button.btn.btn-success(type="button" @click='addTask') {{ 'Add' | i18n }}
 
 </template>
@@ -263,7 +285,14 @@
               position: 1
             };
             break;
-          case 'picture':
+          case 'slideshow':
+            this.task = {
+              type: 'slideshow',
+              duration: true,
+              timeslide: 12,
+              position: 1,
+              files: []
+            };
 
             break;
         }
@@ -426,6 +455,12 @@
     width: auto;
   }
 
+  .plus-minus-button {
+    font-size: 25px;
+    vertical-align: middle;
+    cursor: pointer;
+  }
+
 
   %listIcon {
     width: 25px;
@@ -450,6 +485,18 @@
   .videofile {
     @extend %listIcon;
     content:url("../../../../server/public/app/images/links/video.png");
+  }
+
+  .slideshow {
+    @extend %listIcon;
+    content:url("../../../../server/public/app/images/links/image.png");
+  }
+
+  .anim-enter-active, .anim-leave-active {
+    transition: opacity .3s;
+  }
+  .anim-enter, .anim-leave-to {
+    opacity: 0;
   }
 
 </style>

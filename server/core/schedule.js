@@ -2,6 +2,7 @@
 
 const moment = require('moment');
 const _ = require('lodash');
+const util = require('util');
 const SettingsCol = require('./model/settings.js');
 const dbQuery = require('./dbQuery');
 const logger = require('./logger');
@@ -9,17 +10,18 @@ const obsControl = require('./obs/obs-control');
 const twitchApiHelper = require('./twitch-api-helper');
 const youTubeApiHelper = require('./youtube-api-helper');
 const ffmpegHelper = require('./ffmpeg-helper');
+const fsHelper = require('./fs-helper');
+const obsConfig = require('../config/obs');
 
-/*const serviceSchedule = require('./services').get('schedule');
+/* const serviceSchedule = require('./services').get('schedule');
 const Context = require('./context');
 
-const ctxSchedule = new Context(serviceSchedule);*/
+const ctxSchedule = new Context(serviceSchedule); */
 
 let serviceQueue = null;
 let ctxQueue = null;
 
-
-//let scheduleCtx;
+// let scheduleCtx;
 
 let tasks = [];
 moment.locale('ru');
@@ -27,14 +29,13 @@ moment.locale('ru');
 const self = module.exports = {
 
   async init() {
-
     serviceQueue = require('./services').get('queue');
     const Context = require('./context');
     ctxQueue = new Context(serviceQueue);
 
     tasks = await dbQuery.getSchedule();
 
-    //const self = this;
+    // const self = this;
     setInterval(() => {
       console.time('ticker');
       self.scheduleTick();
@@ -43,7 +44,7 @@ const self = module.exports = {
   },
 
   scheduleTick() {
-    //console.time('ticker');
+    // console.time('ticker');
 
     if (tasks.length) {
       const task = tasks[0];
@@ -51,7 +52,7 @@ const self = module.exports = {
         task.status = 'run';
         switch (task.type) {
           case 'stream':
-            //task._id =
+            // task._id =
             if (task.duration) {
               task.timeEnd = moment().add(moment.duration(task.time)).toISOString();
             } else {
@@ -62,16 +63,12 @@ const self = module.exports = {
             break;
 
           case 'clip':
-          case 'videofile':
-            task.timeEnd = moment().add(moment.duration(task.time)).toISOString();
-            this.saveAndSend();
-            break;
-
           case 'youtube':
+          case 'videofile':
+          case 'slideshow':
             task.timeEnd = moment().add(moment.duration(task.time)).toISOString();
             this.saveAndSend();
             break;
-
 
           default:
             break;
@@ -79,7 +76,6 @@ const self = module.exports = {
 
         console.log(task.timeEnd);
         this.changeVideoContent();
-
       } else if (task.status === 'run') {
         if (moment().isAfter(task.timeEnd)) {
           console.log('++++++++++++++++++++++');
@@ -132,10 +128,25 @@ const self = module.exports = {
         break;
       }
 
+      case 'slideshow': {
+        if (!_.isEmpty(resTask.url)) {
+          resTask.files.push({ value: resTask.url });
+        }
+        delete resTask.url;
+        resTask.timeslide *= 1000;
+        const picturesCount = await fsHelper.countPicturesInPathsObject(resTask.files);
+        resTask.title = `${resTask.title} (${picturesCount})`;
+        resTask.time = (resTask.timeslide + obsConfig.parameters.slideshowAnimationDuration) * picturesCount;
+        _.forEach(resTask.files, (element, index) => {
+          resTask.files[index].hidden = false;
+          resTask.files[index].selected = false;
+        });
+        break;
+      }
+
       default:
         break;
     }
-
 
     if (resTask.position === 1) {
       tasks.push(resTask);
@@ -169,6 +180,10 @@ const self = module.exports = {
         obsControl.setVideoSource(task.url);
         break;
 
+      case 'slideshow':
+        obsControl.setSlideshowSource(task.files, task.timeslide);
+        break;
+
       default:
         break;
     }
@@ -193,12 +208,8 @@ const self = module.exports = {
   },
 
   saveAndSend() {
-    /*    for (let i = 1; i < tasks.length; i += 1) {
-          delete tasks[i].timeEnd;
-        }*/
     dbQuery.rewriteSchedule(tasks);
     serviceQueue.notifyModelChanges(ctxQueue, 'changed', tasks);
   },
-
 
 };

@@ -2,6 +2,7 @@
 
 const OBSWebSocket = require('obs-websocket-js');
 const _ = require('lodash');
+const util = require('util');
 const obsConfig = require('../../config/obs');
 const baseConfig = require('../../config/base');
 const logger = require('../logger');
@@ -43,7 +44,7 @@ module.exports = {
 
     obs.sendCallback('SetSourceSettings', {
       sourceName: obsConfig.scenes.main.elements.videoPlayer,
-      sourceSettings: {input: url},
+      sourceSettings: { input: url },
     }, (error, data) => {
       console.log('+++++++++++++++++++++');
       console.log(error);
@@ -59,7 +60,7 @@ module.exports = {
   setYouTubeSource(id) {
     obs.sendCallback('SetSourceSettings', {
       sourceName: obsConfig.scenes.main.elements.youTube,
-      sourceSettings: {url: `${baseConfig.app.url}app/static/youtubeplayer/?videoId=${id}`},
+      sourceSettings: { url: `${baseConfig.app.url}app/static/youtubeplayer/?videoId=${id}` },
     }, (error, data) => {
       console.log('+++++++++++++++++++++');
       console.log(error);
@@ -69,10 +70,25 @@ module.exports = {
     this.disableAllVideoSourcesExceptOne(obsConfig.scenes.main.elements.youTube);
   },
 
+  setSlideshowSource(filesJson, slidetime) {
+    console.log(`+++++++++++ ${util.inspect(filesJson, true, 4, true)}`);
+    obs.sendCallback('SetSourceSettings', {
+      sourceName: obsConfig.scenes.main.elements.slideshow,
+      sourceSettings: { files: filesJson, slide_time: slidetime },
+    }, (error, data) => {
+      console.log('+++++++++++++++++++++');
+      console.log(error);
+      console.log(data);
+      console.log('+++++++++++++++++++++');
+    });
+    this.disableAllVideoSourcesExceptOne(obsConfig.scenes.main.elements.slideshow);
+  },
+
   disableAllVideoSourcesExceptOne(videoSource) {
     const videoSourcesList = [
       obsConfig.scenes.main.elements.videoPlayer,
       obsConfig.scenes.main.elements.youTube,
+      obsConfig.scenes.main.elements.slideshow,
     ];
     //_.pull(videoSourcesList, videoSource);
     _.forEach(videoSourcesList, (currentVideoSource) => {
