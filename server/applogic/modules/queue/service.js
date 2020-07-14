@@ -146,6 +146,21 @@ module.exports = {
       },
     },
 
+    /**
+     * 	Get autoAdd settings.
+     *
+     *	via REST:
+     *		GET /queue/streamsAutoAdd
+     *
+     */
+    streamsAutoAdd: {
+      //cache: true,
+      method: ['get'],
+      handler(ctx) {
+        return schedule.getAutoAdd();
+      },
+    },
+
 
 
 

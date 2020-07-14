@@ -198,6 +198,10 @@ const self = module.exports = {
     return tasks;
   },
 
+  getAutoAdd() {
+    return autoAddTask;
+  },
+
   setTasks(newSortedTasks) {
     tasks = newSortedTasks;
     this.saveAndSend();
@@ -214,7 +218,9 @@ const self = module.exports = {
   },
 
   setAutoAddTask(settings) {
-    autoAddTask = settings;
+    autoAddTask.enabled = settings.enabled;
+    autoAddTask.duration = moment.duration(settings.duration).valueOf();
+    this.sendAutoAddTask();
     this.addTaskIfNeed();
   },
 
@@ -250,11 +256,12 @@ const self = module.exports = {
     }
   },
 
-
-
   saveAndSend() {
     dbQuery.rewriteSchedule(tasks);
     serviceQueue.notifyModelChanges(ctxQueue, 'changed', tasks);
+  },
+  sendAutoAddTask() {
+    serviceQueue.notifyModelChanges(ctxQueue, 'changedAutoAdd', autoAddTask);
   },
 
 };

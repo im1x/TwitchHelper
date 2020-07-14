@@ -192,7 +192,7 @@
         currentTimeLeft: '',
 
         streamsAutoAddCheckbox: false,
-        streamsAutoAddTime: '00:15:00',
+        streamsAutoAddTime: '',
 
       };
     },
@@ -338,9 +338,24 @@
           });
       },
 
+      getStreamsAutoAdd() {
+        this.$service.rest("streamsAutoAdd", '', 'get')
+          .then((res) => {
+            this.applyAutoAdd(res);
+          });
+      },
+
       changeStreamsAutoAdd() {
         this.$service.rest("changeStreamsAutoAdd",
           { enabled: this.streamsAutoAddCheckbox, duration: this.streamsAutoAddTime });
+      },
+
+      applyAutoAdd(res) {
+        console.log(`========= res.enabled ${res.enabled}`);
+        this.streamsAutoAddCheckbox = res.enabled;
+        console.log(`========= res.duration ${res.duration}`);
+        this.streamsAutoAddTime = moment.utc(res.duration).format('HH:mm:ss');
+        console.log(`========= this.streamsAutoAddTime ${this.streamsAutoAddTime}`);
       },
 
 
@@ -371,12 +386,19 @@
         console.log(res);
         this.list = res.data;
       },
+      [`/${urlPrefix}/changedAutoAdd`](res) {
+        console.log(res);
+        this.applyAutoAdd(res.data);
+      },
     },
+
+
 
     created() {
       this.$service = new Service(urlPrefix, this);
       this.getSchedule();
       this.calculateTimeLeftCycle();
+      this.getStreamsAutoAdd();
     },
 
     mounted() {
