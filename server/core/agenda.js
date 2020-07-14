@@ -91,7 +91,7 @@ agenda.on('ready', () => {
 
   agenda.every('1 minute', 'refreshAllStreamersStatus', null, {skipImmediate: true});
   agenda.every('1 hour', 'refreshAllStreamers');
-  agenda.every('1 hour and 1 minutes', 'calculationStreamersRatings');
+  agenda.every('9 minute and 30 seconds', 'calculationStreamersRatings');
 
   agenda.start();
   logger.info(chalk.yellow('Agenda started!'));

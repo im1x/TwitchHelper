@@ -130,6 +130,35 @@ module.exports = {
     return streamersForAutocomplete;
   },
 
+  async getStreamersForAutoAdd(limit, exclude, isTimeFilter) {
+    const { autoadd } = await SettingsCol.findOne({}, { _id: 0, autoadd: 1 });
+    let timeFilter = new Date(new Date().setHours(new Date().getHours() - autoadd.delay));
+
+    if (!isTimeFilter) {
+      timeFilter = Date.now();
+    }
+    const streamersForAutoAdd = await StreamersCol.find({
+      isEnable: true,
+      isOnline: true,
+      display_name: { $nin: exclude },
+      last_show: {
+        $lt: timeFilter,
+      },
+    }, {
+      _id: 0,
+      display_name: 1,
+    }).sort({ score: -1 }).limit(limit);
+
+    return streamersForAutoAdd;
+  },
+
+  async lastShowUpdate(nickname) {
+    const updateStreamer = await StreamersCol.updateOne({ display_name: nickname },
+      { $set: { last_show: new Date() } });
+
+    return updateStreamer;
+  },
+
   // -------Tokens-------
   async getTokensTwitch() {
     const tokens = await TokensCol.findOne();

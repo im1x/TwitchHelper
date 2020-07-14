@@ -60,6 +60,17 @@ const SettingsSchema = new Schema({
     },
   },
 
+  autoadd: {
+    delay: {
+      type: Number,
+      default: 1,
+    },
+/*    minus_points: {
+      type: Number,
+      default: -25,
+    },*/
+  },
+
 }, schemaOptions);
 
 const Settings = mongoose.model('Settings', SettingsSchema);

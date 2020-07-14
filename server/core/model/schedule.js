@@ -37,6 +37,7 @@ const ScheduleSchema = new Schema({
   },
   files: {
     type: Array,
+    default: undefined,
   },
   timeslide: {
     type: Number,
@@ -58,6 +59,10 @@ const ScheduleSchema = new Schema({
   },
   timeEnd: {
     type: Date,
+  },
+  autoAdd: {
+    type: Boolean,
+    default: undefined,
   },
 
 }, schemaOptions);

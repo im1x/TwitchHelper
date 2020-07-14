@@ -70,6 +70,23 @@ module.exports = {
     },
 
     /**
+     * 	change streams auto add option.
+     *
+     *	via REST:
+     *		POST /streamers/changeStreamsAutoAdd
+     *
+     */
+    changeStreamsAutoAdd: {
+      handler(ctx) {
+        console.log('____________________________');
+        console.log(ctx.params);
+        schedule.setAutoAddTask(ctx.params);
+        console.log('____________________________');
+        return 'ok';
+      },
+    },
+
+    /**
      * 	Set tasks.
      *
      *	via REST:
@@ -128,6 +145,8 @@ module.exports = {
         return dbQuery.getStreamersForAutocomplete();
       },
     },
+
+
 
 
 

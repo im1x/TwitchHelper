@@ -24,6 +24,9 @@ let ctxQueue = null;
 // let scheduleCtx;
 
 let tasks = [];
+
+let autoAddTask = { enabled: false, duration: 900000 };
+
 moment.locale('ru');
 
 const self = module.exports = {
@@ -52,6 +55,7 @@ const self = module.exports = {
         task.status = 'run';
         switch (task.type) {
           case 'stream':
+            dbQuery.lastShowUpdate(task.stream);
             // task._id =
             if (task.duration) {
               task.timeEnd = moment().add(moment.duration(task.time)).toISOString();
@@ -80,6 +84,7 @@ const self = module.exports = {
         if (moment().isAfter(task.timeEnd)) {
           console.log('++++++++++++++++++++++');
           tasks.shift();
+          this.addTaskIfNeed();
           this.saveAndSend();
         } else {
           console.log('----------------------');
@@ -200,12 +205,52 @@ const self = module.exports = {
 
   removeTask(id) {
     tasks.splice(id, 1);
+    this.addTaskIfNeed();
     this.saveAndSend();
   },
 
   skipTask() {
     this.removeTask(0);
   },
+
+  setAutoAddTask(settings) {
+    autoAddTask = settings;
+    this.addTaskIfNeed();
+  },
+
+  async addTaskIfNeed() {
+    if (autoAddTask.enabled && tasks.length < 2) {
+      const countNeed = 2 - tasks.length;
+
+      const exclude = [];
+      tasks.forEach((task) => {
+        if (task.type === 'stream') {
+          exclude.push(task.stream);
+        }
+      });
+
+      let streamers = await dbQuery.getStreamersForAutoAdd(countNeed, exclude, true);
+
+      if (streamers.length === 0) {
+        console.log('++++++++++++ KONCHILIS ++++++++++++');
+        streamers = await dbQuery.getStreamersForAutoAdd(countNeed, exclude, false);
+      }
+
+      streamers.forEach((streamer) => {
+        const task = {
+          type: 'stream',
+          duration: true,
+          position: 1,
+          time: autoAddTask.duration,
+          stream: streamer.display_name,
+          autoAdd: true,
+        };
+        this.addTask(task);
+      });
+    }
+  },
+
+
 
   saveAndSend() {
     dbQuery.rewriteSchedule(tasks);

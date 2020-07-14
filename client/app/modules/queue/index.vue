@@ -5,14 +5,11 @@
       .float-left.w-50
 
         .form-check.form-check-inline.custom-checkbox.ml-4.mb-2
-          input.custom-control-input#autoAdd(type="checkbox")
+          input.custom-control-input#autoAdd(type="checkbox" v-model='streamsAutoAddCheckbox' @change='changeStreamsAutoAdd()')
           label.custom-control-label(for="autoAdd") {{ 'AutoAdd' | i18n }}
         .form-group
           span {{ 'DurationEachStream' | i18n }}
-          input.form-control.w-auto.d-inline(type="time" step='1')
-          div
-            span {{ 'AddStreamsToList' | i18n }}
-            input.form-control.d-inline(type='number' min=1 max=10 style='width: 60px')
+          input.form-control.w-auto.d-inline(type="time" step='1' :disabled='streamsAutoAddCheckbox' v-model='streamsAutoAddTime')
 
 
         draggable.list-group.w-auto(tag='ul' :list='list' v-bind='dragOptions' :move="onMove" @change='changeList()')
@@ -194,6 +191,9 @@
         },
         currentTimeLeft: '',
 
+        streamsAutoAddCheckbox: false,
+        streamsAutoAddTime: '00:15:00',
+
       };
     },
 
@@ -338,6 +338,11 @@
           });
       },
 
+      changeStreamsAutoAdd() {
+        this.$service.rest("changeStreamsAutoAdd",
+          { enabled: this.streamsAutoAddCheckbox, duration: this.streamsAutoAddTime });
+      },
+
 
       /**
        * Actions from store
@@ -445,9 +450,6 @@
     .custom-control-input:checked~.custom-control-label::before {
       background-color: #2fc4fd;
     }
-  }
-  .custom-control-label {
-    padding-top: 4px;
   }
 
   .time {
