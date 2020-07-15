@@ -2,8 +2,6 @@
 
 const moment = require('moment');
 const _ = require('lodash');
-const util = require('util');
-const SettingsCol = require('./model/settings.js');
 const dbQuery = require('./dbQuery');
 const logger = require('./logger');
 const obsControl = require('./obs/obs-control');
@@ -13,19 +11,12 @@ const ffmpegHelper = require('./ffmpeg-helper');
 const fsHelper = require('./fs-helper');
 const obsConfig = require('../config/obs');
 
-/* const serviceSchedule = require('./services').get('schedule');
-const Context = require('./context');
-
-const ctxSchedule = new Context(serviceSchedule); */
-
 let serviceQueue = null;
 let ctxQueue = null;
 
-// let scheduleCtx;
-
 let tasks = [];
 
-let autoAddTask = { enabled: false, duration: 900000 };
+const autoAddTask = { enabled: false, duration: 900000 };
 
 moment.locale('ru');
 
@@ -38,7 +29,6 @@ const self = module.exports = {
 
     tasks = await dbQuery.getSchedule();
 
-    // const self = this;
     setInterval(() => {
       console.time('ticker');
       self.scheduleTick();
@@ -47,62 +37,37 @@ const self = module.exports = {
   },
 
   scheduleTick() {
-    // console.time('ticker');
-
     if (tasks.length) {
       const task = tasks[0];
       if (task.status === 'wait') {
         task.status = 'run';
-        switch (task.type) {
-          case 'stream':
-            dbQuery.lastShowUpdate(task.stream);
-            // task._id =
-            if (task.duration) {
-              task.timeEnd = moment().add(moment.duration(task.time)).toISOString();
-            } else {
-              task.timeEnd = moment(task.time, 'LTS').toISOString();
-            }
+        logger.info(`Run new schedule task: ${task.title}`);
 
-            this.saveAndSend();
-            break;
-
-          case 'clip':
-          case 'youtube':
-          case 'videofile':
-          case 'slideshow':
+        if (task.type === 'stream') {
+          dbQuery.lastShowUpdate(task.stream);
+          if (task.duration) {
             task.timeEnd = moment().add(moment.duration(task.time)).toISOString();
-            this.saveAndSend();
-            break;
-
-          default:
-            break;
+          } else {
+            task.timeEnd = moment(task.time, 'LTS').toISOString();
+          }
+        } else { // clip, youtube, videofile, slideshow
+          task.timeEnd = moment().add(moment.duration(task.time)).toISOString();
         }
 
-        console.log(task.timeEnd);
+        this.saveAndSend();
         this.changeVideoContent();
       } else if (task.status === 'run') {
         if (moment().isAfter(task.timeEnd)) {
-          console.log('++++++++++++++++++++++');
+          logger.info(`Stop schedule task: ${task.title}`);
           tasks.shift();
           this.addTaskIfNeed();
           this.saveAndSend();
-        } else {
-          console.log('----------------------');
         }
       }
     }
-
-    console.log('TICK');
   },
 
   async addTask(task) {
-    /*  type: 'stream',
-        duration: 'true',
-        time: '00:15:00',
-        videoQuality: '',
-        position: 0,
-        startTime: 1577043662949
-    */
     const resTask = task;
     resTask.status = 'wait';
     resTask._id = moment().valueOf();
@@ -159,6 +124,7 @@ const self = module.exports = {
       tasks.splice(resTask.position - 1, 0, resTask);
     }
 
+    logger.info(`New task added in schedule: ${resTask.title}`);
     this.saveAndSend();
   },
 
@@ -168,24 +134,30 @@ const self = module.exports = {
       case 'stream':
         twitchApiHelper.getHlsUrlByChannel(task.stream, task.videoQuality).then((url) => {
           obsControl.setVideoSource(url);
+          logger.info(`Set video source (stream): ${task.title}`);
         }).catch(() => {
+          logger.warn(`Stream not available: ${task.title}. Skipping`);
           this.skipTask();
         });
         break;
 
       case 'clip':
+        logger.info(`Set video source (clip): ${task.title}`);
         obsControl.setVideoSource(task.url);
         break;
 
       case 'youtube':
+        logger.info(`Set video source (youtube): ${task.title}`);
         obsControl.setYouTubeSource(task.url);
         break;
 
       case 'videofile':
+        logger.info(`Set video source (videofile): ${task.title}`);
         obsControl.setVideoSource(task.url);
         break;
 
       case 'slideshow':
+        logger.info(`Set video source (slideshow): ${task.title}`);
         obsControl.setSlideshowSource(task.files, task.timeslide);
         break;
 
@@ -238,7 +210,7 @@ const self = module.exports = {
       let streamers = await dbQuery.getStreamersForAutoAdd(countNeed, exclude, true);
 
       if (streamers.length === 0) {
-        console.log('++++++++++++ KONCHILIS ++++++++++++');
+        logger.warn('Not found any streamers for auto add');
         streamers = await dbQuery.getStreamersForAutoAdd(countNeed, exclude, false);
       }
 

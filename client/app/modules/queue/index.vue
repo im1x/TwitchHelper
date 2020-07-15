@@ -11,7 +11,6 @@
           span {{ 'DurationEachStream' | i18n }}
           input.form-control.w-auto.d-inline(type="time" step='1' :disabled='streamsAutoAddCheckbox' v-model='streamsAutoAddTime')
 
-
         draggable.list-group.w-auto(tag='ul' :list='list' v-bind='dragOptions' :move="onMove" @change='changeList()')
           transition-group(type='transition' :name="!drag ? 'flip-list' : null")
             li.list-group-item(v-for='(element, idx) in preparedList' :key='element._id')
@@ -22,8 +21,6 @@
               .ml-4
                 div(v-if="idx != 0") {{ momentLTS(element.timeStart) }} - {{ momentLTS(element.timeEnd) }}
                 div(v-else) {{ currentTimeLeft }}
-
-
 
     .float-right.w-50
         ul#sourceTab.nav.nav-tabs(role='tablist')
@@ -182,15 +179,8 @@
         listAutocomplete: [],
         drag: false,
         value: '',
-        task: {
-/*          type: 'stream',
-          duration: true,
-          time: '00:15:00',
-          videoQuality: '',
-          position: 1*/
-        },
+        task: {},
         currentTimeLeft: '',
-
         streamsAutoAddCheckbox: false,
         streamsAutoAddTime: '',
 
@@ -206,17 +196,12 @@
       preparedList() {
         const tempList = this.list;
         for (let i = 1; i < tempList.length; i++) {
-          console.log('--------------------------');
-          console.log(i);
           tempList[i].timeStart = moment(tempList[i-1].timeEnd).toISOString();
-          console.log(tempList[i].timeStart);
           if (tempList[i].duration) {
             tempList[i].timeEnd = moment(tempList[i].timeStart).add(moment.duration(tempList[i].time)).toISOString();
-            console.log(tempList[i].timeEnd);
           } else {
             tempList[i].timeEnd = moment(tempList[i].time, 'LTS').toISOString();
           }
-          console.log('--------------------------');
         }
         return tempList;
       },
@@ -232,7 +217,6 @@
           ghostClass: "ghost"
         };
       }
-      //mapGetters(urlPrefix, ["count"]),
     },
 
     /**
@@ -244,7 +228,6 @@
       },
 
       changeTimeType() {
-        // if (this.task.duration === 'true') {
         if (this.task.duration) {
           this.task.time = '00:15:00'
         } else {
@@ -351,26 +334,8 @@
       },
 
       applyAutoAdd(res) {
-        console.log(`========= res.enabled ${res.enabled}`);
         this.streamsAutoAddCheckbox = res.enabled;
-        console.log(`========= res.duration ${res.duration}`);
         this.streamsAutoAddTime = moment.utc(res.duration).format('HH:mm:ss');
-        console.log(`========= this.streamsAutoAddTime ${this.streamsAutoAddTime}`);
-      },
-
-
-      /**
-       * Actions from store
-       */
-      ...mapActions(urlPrefix, [
-        "increment",
-      ]),
-
-      /**
-       * Increment counter
-       */
-      inc() {
-        this.increment();
       },
     },
 
@@ -378,21 +343,13 @@
      * Socket handlers. Every property is an event handler
      */
     sockets: {
-      connect: function () {
-
-      },
-
       [`/${urlPrefix}/changed`](res) {
-        console.log(res);
         this.list = res.data;
       },
       [`/${urlPrefix}/changedAutoAdd`](res) {
-        console.log(res);
         this.applyAutoAdd(res.data);
       },
     },
-
-
 
     created() {
       this.$service = new Service(urlPrefix, this);
@@ -402,10 +359,6 @@
     },
 
     mounted() {
-/*      this.sockets.subscribe(`/${urlPrefix}/changed`, (res) => {
-        console.log("Counter changed to " + res.data + (res.user ? " by " + res.user.fullName : ""));
-        this.changedValue(res.data);
-      });*/
       this.prepareTask('stream');
     }
   };
@@ -431,9 +384,6 @@
   .tab-content {
     margin-top: 15px;
   }
-
-
-
 
   .button {
     margin-top: 35px;
@@ -484,7 +434,6 @@
     vertical-align: middle;
     cursor: pointer;
   }
-
 
   %listIcon {
     width: 25px;
