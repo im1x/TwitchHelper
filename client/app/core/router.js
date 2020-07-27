@@ -10,6 +10,8 @@ import MarqueeLines from '../modules/public/marqueeLines';
 import StreamersCheck from '../modules/streamersCheck';
 import Streamers from '../modules/streamers';
 import Queue from '../modules/queue';
+import Recommendations from '../modules/recommendations';
+import RecommendationsList from '../modules/public/recommendationsList';
 import axios from 'axios';
 import store from './store';
 //const Qwe = () => import(/* webpackChunkName: "public" */ '../modules/qwe');
@@ -32,6 +34,7 @@ let router = new Router({
     { path: "/streamerscheck", component: StreamersCheck },
     { path: "/streamers", component: Streamers },
     { path: "/queue", component: Queue },
+    { path: "/recommendations", component: Recommendations },
     { path: '/login',
       redirect: to => {
         location.href = `http://${window.location.host}/login`;
@@ -41,6 +44,10 @@ let router = new Router({
       {
         path: '/marqueelines',
         component: MarqueeLines,
+      },
+      {
+        path: '/recommendationslist',
+        component: RecommendationsList,
       },
     ]),
 

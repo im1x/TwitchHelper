@@ -5,6 +5,7 @@ const StreamersForCheckCol = require('./model/streamersForCheck');
 const StreamersCol = require('./model/streamers.js');
 const SettingsCol = require('./model/settings.js');
 const ScheduleCol = require('./model/schedule.js');
+const RecommendationsCol = require('./model/recommendations.js');
 const TokensCol = require('./model/tokens.js');
 const _ = require('lodash');
 const logger = require('./logger');
@@ -157,6 +158,22 @@ module.exports = {
       { $set: { last_show: new Date() } });
 
     return updateStreamer;
+  },
+
+  // -------Recommendations-------
+  async getRecommendationsIcons() {
+    const settings = await SettingsCol.findOne();
+    return settings.recommendationsIcons;
+  },
+
+  async rewriteRecommendations(recommendations) {
+    await RecommendationsCol.deleteMany({});
+    const rewriteRecommendations = await this.insertDocuments(RecommendationsCol, recommendations);
+    return rewriteRecommendations;
+  },
+
+  getRecommendations() {
+    return RecommendationsCol.find();
   },
 
   // -------Tokens-------

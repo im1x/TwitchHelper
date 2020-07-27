@@ -6,9 +6,6 @@ const C 	 		= require('../../../core/constants');
 const schedule = require('../../../core/schedule');
 const dbQuery = require('../../../core/dbQuery');
 
-const store 		= require('./memstore');
-
-
 module.exports = {
   settings: {
     // Name of service

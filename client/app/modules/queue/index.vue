@@ -165,9 +165,6 @@
 
   export default {
 
-    name: "transition-example-2",
-    display: "Transitions",
-    order: 7,
     components: {
       draggable,
       VueSimpleSuggest
@@ -183,7 +180,12 @@
         currentTimeLeft: '',
         streamsAutoAddCheckbox: false,
         streamsAutoAddTime: '',
-
+        dragOptions: {
+          animation: 200,
+          group: "description",
+          disabled: false,
+          ghostClass: "ghost"
+        },
       };
     },
 
@@ -208,14 +210,6 @@
 
       draggingInfo() {
         return this.dragging ? "under drag" : "";
-      },
-      dragOptions() {
-        return {
-          animation: 200,
-          group: "description",
-          disabled: false,
-          ghostClass: "ghost"
-        };
       }
     },
 
@@ -295,41 +289,41 @@
       },
 
       addTask() {
-        this.$service.rest("addtask", { task: this.task });
+        this.$service.rest('addtask', { task: this.task });
         this.prepareTask(this.task.type);
       },
 
       removeFromList(id) {
-        this.$service.rest("/", { id: id }, 'delete');
+        this.$service.rest('/', { id: id }, 'delete');
       },
 
       changeList() {
-        this.$service.rest("/", { tasks: this.list }, 'put');
+        this.$service.rest('/', { tasks: this.list }, 'put');
       },
 
       getSchedule() {
-        this.$service.rest("/", '', 'get')
+        this.$service.rest('/', '', 'get')
           .then((res) => {
             this.list = res;
           });
       },
 
       getStreamersAutocomplete() {
-        this.$service.rest("streamersAutocomplete", '', 'get')
+        this.$service.rest('streamersAutocomplete', '', 'get')
           .then((res) => {
             this.listAutocomplete = res;
           });
       },
 
       getStreamsAutoAdd() {
-        this.$service.rest("streamsAutoAdd", '', 'get')
+        this.$service.rest('streamsAutoAdd', '', 'get')
           .then((res) => {
             this.applyAutoAdd(res);
           });
       },
 
       changeStreamsAutoAdd() {
-        this.$service.rest("changeStreamsAutoAdd",
+        this.$service.rest('changeStreamsAutoAdd',
           { enabled: this.streamsAutoAddCheckbox, duration: this.streamsAutoAddTime });
       },
 

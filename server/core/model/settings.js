@@ -71,6 +71,10 @@ const SettingsSchema = new Schema({
     },*/
   },
 
+  recommendationsIcons: [{
+    type: String,
+  }],
+
 }, schemaOptions);
 
 const Settings = mongoose.model('Settings', SettingsSchema);

@@ -21,6 +21,12 @@
               i.fa.fa-tasks
             span.label {{ "Queue" | i18n }}
 
+        router-link(tag="li", to="/recommendations")
+          a(:title="_('Recommendations')")
+            span.icon
+              i.fa.fa-tasks
+            span.label {{ "Recommendations" | i18n }}
+
         router-link(tag="li", to="/marquee")
           a(:title="_('MarqueeText')")
             span.icon
