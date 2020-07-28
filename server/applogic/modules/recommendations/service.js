@@ -36,6 +36,7 @@ module.exports = {
      */
     find: {
       //cache: true,
+      permission: C.PERM_PUBLIC,
       async handler(ctx) {
         const recommendations = await dbQuery.getRecommendations();
         return recommendations;

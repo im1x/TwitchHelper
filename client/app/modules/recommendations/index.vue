@@ -5,14 +5,14 @@
       button.btn.btn-success.mb-4(type="button" @click='save') {{ 'Save' | i18n }}
 
     .float-left.w-50
-      draggable.list-group.w-auto(tag='ul' :list='list' v-bind='dragOptions' @change='')
+      draggable.list-group.w-auto(tag='ul' :list='list' v-bind='dragOptions' @change='isChanged=true')
         transition-group(type='transition' :name="!drag ? 'flip-list' : null")
           li.list-group-item(v-for='(element, idx) in list' :key='element.stream' @click='setCurrent(idx)')
             span {{ idx + 1 }}
             span.font-weight-bold.mr-2  {{ element.stream }}
             span(v-for='fileName in element.icons')
               img(:src='getfullIconPath(fileName)' style='width: 20px')
-            i.fa.fa-trash.float-right.ml-3.mt-1(@click.stop='list.splice(idx, 1)')
+            i.fa.fa-trash.float-right.ml-3.mt-1(@click.stop='list.splice(idx, 1);isChanged=true')
             .ml-4
               span {{ element.title }}
 
@@ -181,12 +181,7 @@
      * Socket handlers. Every property is an event handler
      */
     sockets: {
-      connect: function () {
-        console.log("connect    +");
-      },
-
       [`/${urlPrefix}/changed`](res) {
-        console.log(res.data);
         this.list = res.data;
         toastr.success(this._("DataUpdatedSuccess"));
       },
