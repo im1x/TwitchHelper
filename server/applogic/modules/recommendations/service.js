@@ -3,6 +3,7 @@
 const logger 		= require('../../../core/logger');
 const C 	 		= require('../../../core/constants');
 const dbQuery = require('../../../core/dbQuery');
+const twitchHelper = require('../../../core/twitch-api-helper');
 
 module.exports = {
   settings: {
@@ -66,7 +67,6 @@ module.exports = {
      *
      *	via REST:
      *		GET /recommendations/icons
-     *		post /recommendations/icons
      *
      */
     icons: {
@@ -91,6 +91,24 @@ module.exports = {
       },
     },
 
+    /**
+     * 	Get the stream title by streamer.
+     *
+     *	via REST:
+     *		GET /recommendations/title
+     *
+     */
+    title: {
+      method: ['get'],
+      handler(ctx) {
+        if (ctx.params.streamer) {
+          return this.getTitleByStream(ctx, ctx.params.streamer);
+        } else {
+          throw new Error('Missing streamer from request!');
+        }
+      },
+    },
+
   },
 
   methods: {
@@ -104,6 +122,18 @@ module.exports = {
       this.notifyToAllModelChanges(ctx, 'changed', await dbQuery.getRecommendations());
       return recommendationsIds;
     },
+
+    /**
+     * Get stream title by streamer
+     * @param  {Context} ctx Context of request
+     * @param  {String} streamerIds Streamer id
+     * @return {Promise}       Promise with title of stream
+     */
+    async getTitleByStream(ctx, streamerId) {
+      return twitchHelper.getStreamsByName(streamerId)
+        .then((streamer) => streamer[0].title);
+    },
+
   },
 
   /**

@@ -16,7 +16,7 @@
             .ml-4
               span {{ element.title }}
 
-    .float-right.w-50
+    .float-right.w-50.pl-3
       .mt-1
         .btn-group
           button.btn.btn-success.dropdown-toggle(type='button', data-toggle='dropdown', aria-haspopup='true', aria-expanded='false')
@@ -51,6 +51,10 @@
       .form-group.mt-2
         span {{ 'Description' | i18n }}
         textarea.form-control.inline-elem(v-model="current.title" style="vertical-align: top")
+
+        button.btn.btn-success.ml-2(:disabled='titleProcessing || !current.stream' type="button"  @click='getTitle()')
+          span.spinner-border.spinner-border-sm(v-if='titleProcessing')
+          i(v-else).icon.fa.fa-download
 
       div(v-if='isEditRecommendation')
         button.btn.btn-success(type="button" @click='addOrUpdate') {{ 'Save' | i18n }}
@@ -96,6 +100,7 @@
         listAutocomplete: [],
         drag: false,
         isChanged: false,
+        titleProcessing: false,
       };
     },
 
@@ -139,6 +144,15 @@
         this.$service.rest('/','', 'get')
           .then((res) => {
             this.list = res;
+          });
+      },
+
+      getTitle() {
+        this.titleProcessing = true;
+        this.$service.rest('title',{ streamer: this.current.stream }, 'get')
+          .then((res) => {
+            this.current.title = res;
+            this.titleProcessing = false;
           });
       },
 
