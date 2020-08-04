@@ -409,7 +409,8 @@
   }
 
   .custom-control-label:before {
-    background-color: #104357;
+    background-color: transparent;
+    border: 2px solid #00a8e8;
   }
   .custom-radio,
   .custom-checkbox {

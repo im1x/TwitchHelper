@@ -72,7 +72,6 @@ module.exports = {
      */
     changeStreamsAutoAdd: {
       handler(ctx) {
-
         if (ctx.params.duration) {
           if (ctx.params.enabled) {
             logger.info(`User ${ctx.user.username} enabled streamers auto add`);
@@ -81,7 +80,7 @@ module.exports = {
           }
           schedule.setAutoAddTask(ctx.params);
         } else {
-          throw new Error('Missing task from request!');
+          throw new Error('Missing duration from request!');
         }
         return 'ok';
       },

@@ -1,10 +1,13 @@
 <template lang="pug">
   .container
     h2.title
-    .text-center(v-if='isChanged')
-      button.btn.btn-success.mb-4(type="button" @click='save') {{ 'Save' | i18n }}
 
     .float-left.w-50
+      .form-check.form-check-inline.custom-checkbox.mx-5.mb-4
+        input.custom-control-input#autoRecom(type="checkbox" v-model='autoRecommendations' @change='changeAutoRecommendations()')
+        label.custom-control-label.mr-5(for="autoRecom") {{ 'AutoRecommendations' | i18n }}
+      button.btn.btn-success.ml-5(:disabled='!isChanged' type="button" @click='save') {{ 'Save' | i18n }}
+
       draggable.list-group.w-auto(tag='ul' :list='list' v-bind='dragOptions' @change='isChanged=true')
         transition-group(type='transition' :name="!drag ? 'flip-list' : null")
           li.list-group-item(v-for='(element, idx) in list' :key='element.stream' @click='setCurrent(idx)')
@@ -75,6 +78,7 @@
   import VueSimpleSuggest from 'vue-simple-suggest';
   import '../../../scss/vue-simple-suggest.scss';
   import toastr from '../../core/toastr';
+  import moment from 'moment';
 
   const urlPrefix = 'recommendations';
 
@@ -101,6 +105,7 @@
         drag: false,
         isChanged: false,
         titleProcessing: false,
+        autoRecommendations: false,
       };
     },
 
@@ -116,7 +121,6 @@
       }
 
     },
-
 
     /**
      * Page methods
@@ -151,7 +155,7 @@
         this.titleProcessing = true;
         this.$service.rest('title',{ streamer: this.current.stream }, 'get')
           .then((res) => {
-            this.current.title = res;
+            this.current.title = res.title;
             this.titleProcessing = false;
           });
       },
@@ -187,7 +191,22 @@
       save() {
         this.$service.rest('/', { recommendations: this.list }, 'put');
         this.isChanged = false;
-      }
+      },
+
+      getAutoRecommendations() {
+        this.$service.rest('autoRecommendations', '', 'get')
+          .then((res) => {
+            this.applyAutoRecommendations(res.enabled);
+          });
+      },
+
+      applyAutoRecommendations(enabled) {
+        this.autoRecommendations = enabled;
+      },
+
+      changeAutoRecommendations() {
+        this.$service.rest('changeAutoRecommendations',{ enabled: this.autoRecommendations });
+      },
 
     },
 
@@ -199,6 +218,9 @@
         this.list = res.data;
         toastr.success(this._("DataUpdatedSuccess"));
       },
+      [`/${urlPrefix}/changedAutoRecommendations`](res) {
+        this.applyAutoRecommendations(res.data);
+      },
     },
 
     created() {
@@ -206,6 +228,7 @@
       this.getRecommendations();
       this.getIcons();
       this.getStreamersAutocomplete();
+      this.getAutoRecommendations();
     },
 
   };
@@ -243,4 +266,13 @@
     height: 258px;
     min-width: 202px;
   }
+
+  .custom-control-label:before {
+    background-color: transparent;
+    border: 2px solid #00a8e8;
+  }
+  .custom-checkbox .custom-control-input:checked~.custom-control-label::before{
+    background-color: #2fc4fd;
+  }
+
 </style>

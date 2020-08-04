@@ -131,7 +131,8 @@
 	"Tags": "Теги",
 	"Online": "Online",
 	"Offline": "Offline",
-	"Active": "Акт.",
+	"RecommendationsDot": "Рек.",
+	"QueueDot": "Оч.",
 	"Stream": "Стрим",
 	"StreamColon": "Стрим: ",
 	"Choose": "выберите",
@@ -168,5 +169,6 @@
 	"DurationSlide": "Время на слайд: ",
 	"Seconds": "сек.",
 	"Recommendations": "Рекомендации",
-	"Icons": "Иконки"
+	"Icons": "Иконки",
+	"AutoRecommendations": "Авторекомендации"
 }

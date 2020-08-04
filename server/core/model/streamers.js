@@ -24,9 +24,13 @@ const StreamersSchema = new Schema({
   _id: {
     type: String,
   },
-  isEnable: {
+  allowQueue: {
     type: Boolean,
     default: false,
+  },
+  allowRecommend: {
+    type: Boolean,
+    default: true,
   },
   display_name: {
     type: String,

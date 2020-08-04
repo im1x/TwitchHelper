@@ -3,6 +3,7 @@
 const logger 		= require('../../../core/logger');
 const C 	 		= require('../../../core/constants');
 const dbQuery = require('../../../core/dbQuery');
+const recommendations = require('../../../core/recommendations');
 const twitchHelper = require('../../../core/twitch-api-helper');
 
 module.exports = {
@@ -39,8 +40,7 @@ module.exports = {
       //cache: true,
       permission: C.PERM_PUBLIC,
       async handler(ctx) {
-        const recommendations = await dbQuery.getRecommendations();
-        return recommendations;
+        return recommendations.getRecommendations();
       },
     },
 
@@ -55,10 +55,11 @@ module.exports = {
     update: {
       handler(ctx) {
         if (ctx.params.recommendations) {
-          return this.saveRecommendations(ctx, ctx.params.recommendations);
+          recommendations.setRecommendations(ctx.params.recommendations);
         } else {
           throw new Error('Missing recommendations from request!');
         }
+        return 'ok';
       },
     },
 
@@ -102,36 +103,67 @@ module.exports = {
       method: ['get'],
       handler(ctx) {
         if (ctx.params.streamer) {
-          return this.getTitleByStream(ctx, ctx.params.streamer);
+          return this.getTitleByStream(ctx.params.streamer);
         } else {
           throw new Error('Missing streamer from request!');
         }
       },
     },
 
-  },
-
-  methods: {
     /**
-     * Save recommendations
-     * @param  {Context} ctx   Context of request
-     * @return {Array} Changed ids
+     * 	Get autoRecommendations settings.
+     *
+     *	via REST:
+     *		GET /queue/autoRecommendations
+     *
      */
-    async saveRecommendations(ctx) {
-      const recommendationsIds = await dbQuery.rewriteRecommendations(ctx.params.recommendations);
-      this.notifyToAllModelChanges(ctx, 'changed', await dbQuery.getRecommendations());
-      return recommendationsIds;
+    autoRecommendations: {
+      //cache: true,
+      method: ['get'],
+      handler(ctx) {
+        return { enabled: recommendations.getAutoRecommendations() };
+      },
     },
 
     /**
-     * Get stream title by streamer
-     * @param  {Context} ctx Context of request
-     * @param  {String} streamerIds Streamer id
-     * @return {Promise}       Promise with title of stream
+     * 	change auto recommendations option.
+     *
+     *	via REST:
+     *		POST /streamers/changeAutoRecommendations
+     *
      */
-    async getTitleByStream(ctx, streamerId) {
-      return twitchHelper.getStreamsByName(streamerId)
-        .then((streamer) => streamer[0].title);
+    changeAutoRecommendations: {
+      handler(ctx) {
+        if (typeof ctx.params.enabled !== 'undefined') {
+          if (ctx.params.enabled) {
+            logger.info(`User ${ctx.user.username} enabled auto recommendations`);
+          } else {
+            logger.info(`User ${ctx.user.username} disabled auto recommendations`);
+          }
+          recommendations.setAutoRecommendations(ctx.params.enabled);
+        } else {
+          throw new Error('Missing enabled from request!');
+        }
+        return 'ok';
+      },
+    },
+
+  },
+
+  methods: {
+
+    /**
+     * Get stream title by streamer
+     * @param  {String} streamerName Streamer name
+     * @return {String} Title of stream
+     */
+    async getTitleByStream(streamerName) {
+      const response = { title: '' };
+      const streamInfo = await twitchHelper.getStreamsByName(streamerName);
+      if (streamInfo[0]) {
+        response.title = streamInfo[0].title;
+      }
+      return response;
     },
 
   },
@@ -144,6 +176,7 @@ module.exports = {
   init(ctx) {
     // Call when start the service
     // logger.info("Initialize counter service!");
+    recommendations.init();
   },
 
   /**

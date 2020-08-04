@@ -6,6 +6,7 @@ const Agenda = require('agenda');
 const config = require('../config');
 const logger = require('./logger');
 const dbQuery = require('./dbQuery');
+const recommendations = require('./recommendations');
 const twitchHelper = require('./twitch-api-helper');
 const serviceStreamers = require('./services').get('streamers');
 const Context = require('./context');
@@ -82,6 +83,22 @@ agenda.define('calculationStreamersRatings', async (job) => {
   }
 });
 
+/**
+ * Clean or refresh recommendations
+ */
+agenda.define('cleanOrRefreshRecommendations', async (job) => {
+  logger.debug("Running 'cleanOrRefreshRecommendations' process...");
+  try {
+    console.time('cleanOrRefreshRecommendations');
+    await recommendations.cleanOrRefreshRecommendations();
+    console.timeEnd('cleanOrRefreshRecommendations');
+  } catch (error) {
+    logger.error('Job running exception!');
+    logger.error(error);
+    return error;
+  }
+});
+
 
 /**
  * Starting agenda
@@ -89,9 +106,10 @@ agenda.define('calculationStreamersRatings', async (job) => {
 agenda.on('ready', () => {
   if (config.isTestMode()) return;
 
-  agenda.every('1 minute', 'refreshAllStreamersStatus', null, {skipImmediate: true});
+  agenda.every('1 minute', 'refreshAllStreamersStatus', null, { skipImmediate: true });
   agenda.every('1 hour', 'refreshAllStreamers');
   agenda.every('9 minute and 30 seconds', 'calculationStreamersRatings');
+  agenda.every('3 minute and 10 seconds', 'cleanOrRefreshRecommendations');
 
   agenda.start();
   logger.info(chalk.yellow('Agenda started!'));

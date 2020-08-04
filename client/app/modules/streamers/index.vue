@@ -41,7 +41,7 @@
 
       vxe-table-column(type="checkbox" width="30")
 
-      vxe-table-column(type="expand" width="50")
+      vxe-table-column(type="expand" width="25")
         template(v-slot:content="{ row, rowIndex }")
           .form-group.description
             label(@dblclick="edit.description=true") {{ 'Description' | i18n }}
@@ -93,8 +93,6 @@
               span.readonly-span {{ 'CurrentScore' | i18n }}{{row.score}}
               span.readonly-span {{ 'LastShow' | i18n }}{{dateLocal(row.last_show)}}
 
-      vxe-table-column(field="isEnable" :title="_('Active')" width="65" :edit-render="{name: 'ElSwitch', type: 'visible'}")
-
       vxe-table-column(field="isOnline" :title="_('Status')" width="68" :filters="[{label: _('Online'), value: true}, {label: _('Offline'), value: false}]")
         template(v-slot="{ row }")
           img(:src="row.profile_image_url" style="height: 50px; display: block;" :class="{ online: row.isOnline }")
@@ -109,6 +107,10 @@
         template(v-slot="{ row }")
           i.icon.fa.fa-mars.man(v-if="row.sex === 'm'")
           i.icon.fa.fa-venus.woman(v-else)
+
+      vxe-table-column(field="allowRecommend" :title="_('RecommendationsDot')" width="65" :edit-render="{name: 'ElSwitch', type: 'visible'}")
+
+      vxe-table-column(field="allowQueue" :title="_('QueueDot')" width="65" :edit-render="{name: 'ElSwitch', type: 'visible'}")
 
       vxe-table-column(field="tags" :title="_('Tags')" min-width="115"
         :edit-render="{name: 'ElSelect', options: tagsList, props: {clearable: true, multiple: true, placeholder: _('Choose') }}"
@@ -545,13 +547,12 @@
   }
 
   .custom-control-label:before {
-    background-color: #104357;
+    background-color: transparent;
+    border-radius: 2px;
+    border: 2px solid #00a8e8;
   }
   .custom-checkbox .custom-control-input:checked~.custom-control-label::before{
     background-color: #2fc4fd;
-  }
-  .custom-control-label {
-    padding-top: 4px;
   }
 
   .outline {

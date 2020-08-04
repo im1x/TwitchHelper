@@ -87,8 +87,16 @@ module.exports = {
   },
 
   async getAllStreamersIds() {
-    const allStreamersIds = await StreamersCol.find({}, {_id: 1});
+    const allStreamersIds = await StreamersCol.find({}, { _id: 1 });
     return allStreamersIds.map(a => a._id);
+  },
+
+  async getStreamersIdsForRecommendations(limit) {
+    const streamersIds = await StreamersCol
+      .find({ isOnline: true, allowRecommend: true }, { _id: 1 })
+      .sort({ viewer_count: -1 })
+      .limit(limit);
+    return streamersIds.map(a => a._id);
   },
 
   async streamerRatingCalculation() {
@@ -139,7 +147,7 @@ module.exports = {
       timeFilter = Date.now();
     }
     const streamersForAutoAdd = await StreamersCol.find({
-      isEnable: true,
+      allowQueue: true,
       isOnline: true,
       display_name: { $nin: exclude },
       last_show: {

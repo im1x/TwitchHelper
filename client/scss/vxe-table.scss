@@ -55,12 +55,9 @@ $vxe-select-option-hover-background-color: $table-background-color-transparent;
   }
 }
 
-.vxe-checkbox {
-  > input {
-    &+.vxe-checkbox--icon {
-      background-color: $table-background-color;
-    }
-  }
+/*checkbox*/
+.vxe-checkbox--unchecked-icon:before {
+  background-color: transparent !important;
 }
 
 /*pager size select*/
