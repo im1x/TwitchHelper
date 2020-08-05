@@ -78,7 +78,6 @@
   import VueSimpleSuggest from 'vue-simple-suggest';
   import '../../../scss/vue-simple-suggest.scss';
   import toastr from '../../core/toastr';
-  import moment from 'moment';
 
   const urlPrefix = 'recommendations';
 
@@ -218,6 +217,7 @@
         this.list = res.data;
         toastr.success(this._("DataUpdatedSuccess"));
       },
+
       [`/${urlPrefix}/changedAutoRecommendations`](res) {
         this.applyAutoRecommendations(res.data);
       },

@@ -37,6 +37,7 @@ const self = module.exports = {
         newRecommendations.push({
           stream: curStream.user_name,
           title: `(${curStream.viewer_count.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')}) ${curStream.title}`,
+          icons: [],
         });
       });
     } else {
