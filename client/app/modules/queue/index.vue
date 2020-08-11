@@ -22,7 +22,7 @@
                 div(v-if="idx != 0") {{ momentLTS(element.timeStart) }} - {{ momentLTS(element.timeEnd) }}
                 div(v-else) {{ currentTimeLeft }}
 
-    .float-right.w-50
+    .float-right.w-50.pl-3
         ul#sourceTab.nav.nav-tabs(role='tablist')
           li.nav-item
             a#stream-tab.nav-link.active(data-toggle='tab' href='#stream' role='tab' aria-controls='stream' aria-selected='true' @click="prepareTask('stream')")
@@ -153,7 +153,6 @@
 </template>
 
 <script>
-  import { mapActions, mapGetters } from "vuex";
   import Service from "../../core/service";
   import draggable from 'vuedraggable'
   import moment from 'moment';

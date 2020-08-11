@@ -231,6 +231,7 @@ const self = module.exports = {
   saveAndSend() {
     dbQuery.rewriteSchedule(tasks);
     serviceQueue.notifyModelChanges(ctxQueue, 'changed', tasks);
+    serviceQueue.notifyToAllModelChanges(ctxQueue, 'changedShort', tasks.slice(0, 2));
   },
   sendAutoAddTask() {
     serviceQueue.notifyModelChanges(ctxQueue, 'changedAutoAdd', autoAddTask);

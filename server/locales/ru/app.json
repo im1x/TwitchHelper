@@ -170,5 +170,9 @@
 	"Seconds": "сек.",
 	"Recommendations": "Рекомендации",
 	"Icons": "Иконки",
-	"AutoRecommendations": "Авторекомендации"
+	"AutoRecommendations": "Авторекомендации",
+
+	"Now": "Сейчас:",
+	"Timer": "Таймер:",
+	"Next": "Далее:"
 }

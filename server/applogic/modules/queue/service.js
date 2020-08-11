@@ -45,6 +45,21 @@ module.exports = {
     },
 
     /**
+     * 	Get only 2 tasks
+     *
+     *	via REST:
+     *		GET /queue/getShort
+     *
+     */
+    getShort: {
+      //cache: true,
+      permission: C.PERM_PUBLIC,
+      handler(ctx) {
+        return schedule.getList().slice(0, 2);
+      },
+    },
+
+    /**
      * 	Add task.
      *
      *	via REST:

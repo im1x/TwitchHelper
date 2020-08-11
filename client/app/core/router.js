@@ -10,6 +10,7 @@ import MarqueeLines from '../modules/public/marqueeLines';
 import StreamersCheck from '../modules/streamersCheck';
 import Streamers from '../modules/streamers';
 import Queue from '../modules/queue';
+import Info from '../modules/public/info';
 import Recommendations from '../modules/recommendations';
 import RecommendationsList from '../modules/public/recommendationsList';
 import axios from 'axios';
@@ -48,6 +49,10 @@ let router = new Router({
       {
         path: '/recommendationslist',
         component: RecommendationsList,
+      },
+      {
+        path: '/info',
+        component: Info,
       },
     ]),
 
