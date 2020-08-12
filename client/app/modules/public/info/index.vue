@@ -4,7 +4,7 @@
       span {{ "Now" | i18n }}
       img(:class="list[0].type")
       span(v-if="list[0].title && list[0].title.length <= 45") {{ list[0].title }}
-      .marquee(v-else style="max-width: 920px")
+      .marquee(v-else style="max-width: 890px")
         span {{ list[0].title }}
       span.ml-3 {{ "Timer" | i18n }} {{ currentTimeLeft }}
 
@@ -92,7 +92,9 @@
   }
 
   .marquee {
-    display: inline-flex;
+    /*display: inline-flex;*/
+    display: inline-block;
+    vertical-align: bottom;
     margin: 0 auto;
     white-space: nowrap;
     overflow: hidden;
@@ -102,11 +104,16 @@
 
   .marquee span {
     z-index: -1;
+    position: relative;
     display: inline-block;
     padding-left: 100%;
     /* show the marquee just outside the paragraph */
     will-change: transform;
     animation: marquee 15s linear infinite;
+/*    -webkit-animation: marquee 15s linear infinite;
+    -moz-animation: marquee 15s linear infinite;
+    -o-animation: marquee 15s linear infinite;
+    -ms-transition: marquee 15s linear infinite;*/
   }
 
   @keyframes marquee {
