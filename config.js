@@ -28,7 +28,7 @@ module.exports = {
 
   // Features of application
   features: {
-    disableSignUp: false,
+    disableSignUp: true,
     verificationRequired: true
   },
 

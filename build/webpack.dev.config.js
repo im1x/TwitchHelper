@@ -34,9 +34,13 @@ module.exports = merge(baseWpConfig, {
     hints: false,
   },
 
+  optimization: {
+    noEmitOnErrors: true,
+  },
+
   plugins: [
     new webpack.HotModuleReplacementPlugin(),
-    new webpack.NoEmitOnErrorsPlugin(),
+    //new webpack.NoEmitOnErrorsPlugin(),
     //new BundleAnalyzerPlugin(),
   ],
 
