@@ -156,4 +156,8 @@
 </script>
 
 <style scoped>
+  span {
+    font-size: 34px;
+    font-family: 'Play', sans-serif;
+  }
 </style>

@@ -7,6 +7,7 @@ import Qwe from '../modules/qwe';
 import Obs from '../modules/obs';
 import Marquee from '../modules/marquee';
 import MarqueeLines from '../modules/public/marqueeLines';
+import MarqueeLinesGsap from '../modules/public/marqueeLinesGsap';
 import StreamersCheck from '../modules/streamersCheck';
 import Streamers from '../modules/streamers';
 import Queue from '../modules/queue';
@@ -45,6 +46,10 @@ let router = new Router({
       {
         path: '/marqueelines',
         component: MarqueeLines,
+      },
+      {
+        path: '/marqueelinesgsap',
+        component: MarqueeLinesGsap,
       },
       {
         path: '/recommendationslist',

@@ -33,7 +33,6 @@
 </template>
 
 <script>
-  import { mapActions } from "vuex";
   import Service from "../../core/service";
   import toastr from "../../core/toastr";
 
@@ -62,12 +61,6 @@
      * Page methods
      */
     methods: {
-      /**
-       * Actions from store
-       */
-      ...mapActions(urlPrefix, [
-        "createOrUpdate",
-      ]),
 
       /**
        * Create or update data in db
@@ -80,6 +73,13 @@
           this.downEditorProcessing = true;
           this.createOrUpdate(this.downEditor);
         }
+      },
+
+      createOrUpdate(model) {
+        this.$service.rest("/", model).then((data) => {
+        }).catch((err) => {
+          toastr.error(err.message);
+        });
       },
 
       updateAllData() {
