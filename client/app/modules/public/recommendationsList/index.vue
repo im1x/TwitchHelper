@@ -63,6 +63,7 @@
 
   %baseText {
     font-size: 24px;
+    color: white;
     font-family: 'Play', sans-serif;
   }
   .stream {

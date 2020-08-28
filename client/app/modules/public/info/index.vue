@@ -4,7 +4,7 @@
       span {{ "Now" | i18n }}
       img(:class="list[0].type")
       span(v-if="list[0].title && list[0].title.length <= 45") {{ list[0].title }}
-      .marquee(v-else style="max-width: 890px")
+      .marquee.gr-top(v-else style="max-width: 890px")
         span {{ list[0].title }}
       span.ml-3 {{ "Timer" | i18n }} {{ currentTimeLeft }}
 
@@ -12,7 +12,7 @@
       span {{ "Next" | i18n }}
       img(:class="list[1].type")
       span(v-if="list[1].title && list[1].title.length <= 62") {{ list[1].title }}
-      .marquee(v-else style="max-width: 1235px")
+      .marquee.gr-down(v-else style="max-width: 1235px")
         span {{ list[1].title }}
 
 </template>
@@ -68,7 +68,6 @@
      * Socket handlers. Every property is an event handler
      */
     sockets: {
-
       [`/${urlPrefix}/changedShort`](res) {
         this.list = res.data;
       },
@@ -86,20 +85,27 @@
 <style lang="scss" scoped>
   .main {
     font-size: 42px;
+    color: white;
     font-family: 'Play', sans-serif;
     white-space: nowrap;
     overflow: hidden;
   }
 
   .marquee {
-    /*display: inline-flex;*/
     display: inline-block;
     vertical-align: bottom;
     margin: 0 auto;
     white-space: nowrap;
     overflow: hidden;
     box-sizing: border-box;
-    background-image: linear-gradient(90deg, rgba(189,255,158,1) 0%, rgba(0,0,0,0) 5%, rgba(0,0,0,0) 95%, rgba(189,255,158,1) 100%);
+  }
+
+  .gr-top {
+    background-image: linear-gradient(90deg, rgba(17, 17, 17, 1) 0%, rgba(0,0,0,0) 5%, rgba(0,0,0,0) 95%, rgba(33, 33, 33, 1) 100%);
+  }
+
+  .gr-down {
+    background-image: linear-gradient(90deg, rgba(14, 14, 14, 1) 0%, rgba(0,0,0,0) 5%, rgba(0,0,0,0) 95%, rgba(20, 20, 20, 1) 100%);
   }
 
   .marquee span {
@@ -109,11 +115,7 @@
     padding-left: 100%;
     /* show the marquee just outside the paragraph */
     will-change: transform;
-    animation: marquee 15s linear infinite;
-/*    -webkit-animation: marquee 15s linear infinite;
-    -moz-animation: marquee 15s linear infinite;
-    -o-animation: marquee 15s linear infinite;
-    -ms-transition: marquee 15s linear infinite;*/
+    animation: marquee 25s linear infinite;
   }
 
   @keyframes marquee {
@@ -123,14 +125,13 @@
 
 
   /* Respect user preferences about animations */
-
   @media (prefers-reduced-motion: reduce) {
     .marquee {
-      white-space: normal
+      white-space: normal;
     }
     .marquee span {
       animation-iteration-count: 1;
-      animation-duration: 0.01;
+      animation-duration: 0.01s;
       /* instead of animation: none, so an animationend event is
        * still available, if previously attached.
        */

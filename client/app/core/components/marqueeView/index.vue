@@ -158,6 +158,7 @@
 <style scoped>
   span {
     font-size: 34px;
+    color: white;
     font-family: 'Play', sans-serif;
   }
 </style>
