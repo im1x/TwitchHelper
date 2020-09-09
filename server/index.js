@@ -6,6 +6,7 @@ const moment 		= require('moment');
 const chalk 		= require('chalk');
 const config		= require('./config');
 const logger 		= require('./core/logger');
+const chatBot 		= require('./core/chat-bot');
 
 logger.info('');
 logger.info(chalk.bold(`---------------------[ Server starting at ${moment().format('YYYY-MM-DD HH:mm:ss.SSS')} ]---------------------------`));
@@ -41,7 +42,7 @@ app.listen(config.port, config.ip, () => {
 
   //require('./core/obs/obs-control');
   twitchApiHelper.initTokens();
-
+  chatBot.runBot();
 });
 
 exports = module.exports = app;

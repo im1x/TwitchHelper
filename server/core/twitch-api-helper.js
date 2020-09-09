@@ -219,11 +219,6 @@ module.exports = {
   },
 
   async getUsersAndFollowsCountAndOnlineStatustById(ids) {
-/*    const users = ['lasqa', 'lirik', 'honeymad', 'unuasha', 'segall', 'xqcow', 'rootyasha'];
-    const res = await this.splitterDelayer(this.getUsersByName.bind(this), users, 2, 15000);*/
-
-    //const ids = [26301881, 40298003, 46983278, 35856714, 71092938];
-
     const [ usersRes, streamsRes, followersRes ] = await Promise.all([
 
       this.getUsersById(ids).then((users) => {

@@ -14,6 +14,8 @@ const obsConfig = require('../config/obs');
 let serviceQueue = null;
 let ctxQueue = null;
 
+let sayCurrentOrPreviousInfo = null;
+
 let tasks = [];
 
 const autoAddTask = { enabled: false, duration: 900000 };
@@ -26,6 +28,8 @@ const self = module.exports = {
     serviceQueue = require('./services').get('queue');
     const Context = require('./context');
     ctxQueue = new Context(serviceQueue);
+
+    sayCurrentOrPreviousInfo = require('./chat-bot').sayCurrentOrPreviousInfo;
 
     tasks = await dbQuery.getSchedule();
 
@@ -41,6 +45,7 @@ const self = module.exports = {
       const task = tasks[0];
       if (task.status === 'wait') {
         task.status = 'run';
+        sayCurrentOrPreviousInfo(tasks.slice(0, 2), true);
         logger.info(`Run new schedule task: ${task.title}`);
 
         if (task.type === 'stream') {
@@ -58,6 +63,7 @@ const self = module.exports = {
         this.changeVideoContent();
       } else if (task.status === 'run') {
         if (moment().isAfter(task.timeEnd)) {
+          sayCurrentOrPreviousInfo(tasks.slice(0, 2), false);
           logger.info(`Stop schedule task: ${task.title}`);
           tasks.shift();
           this.addTaskIfNeed();
@@ -186,6 +192,7 @@ const self = module.exports = {
   },
 
   skipTask() {
+    sayCurrentOrPreviousInfo(tasks.slice(0, 2), false);
     this.removeTask(0);
   },
 
