@@ -37,7 +37,7 @@
 
       vxe-table-column(field="profile_image_url" width="60")
         template(v-slot="{ row }")
-          img(:src="row.profile_image_url" style="width: 50px; padding: 12px 0")
+          img(:src="row.profile_image_url" style="width: 50px;")
 
       vxe-table-column(field="display_name" :title="_('Nickname')")
         template(v-slot="{ row }")
