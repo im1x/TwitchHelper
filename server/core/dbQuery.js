@@ -194,8 +194,6 @@ module.exports = {
   async moveDocuments(sourceSchema, targetSchema, filter) {
     const sourceDocs = await sourceSchema.collection.find(filter);
 
-    // console.log(`Moving ${await sourceDocs.count()} documents from ${sourceSchema.collection.collectionName} to ${targetSchema.collection.collectionName}`);
-
     const idsOfCopiedDocs = await this.insertDocuments(targetSchema, sourceDocs);
 
     const targetDocs = await targetSchema.find({_id: {$in: idsOfCopiedDocs}});
@@ -263,6 +261,5 @@ module.exports = {
 
     if (bulkWrites.length) await collection.bulkWrite(bulkWrites, {ordered: false});
   },
-
 
 };

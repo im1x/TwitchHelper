@@ -185,7 +185,6 @@ module.exports = {
   socket: {
     // Fired after a new socket connected
     afterConnection(socket, io) {
-      //socket.emit('/recommendations/changed', store.counter);
     },
   },
 

@@ -26,7 +26,6 @@ function install(Vue, callback, options = {}) {
         backendOption: {
           // path where resources get loaded from
           loadPath: '/locales/resources.json?lng={{lng}}&ns={{ns}}',
-          //loadPath: '/locales/{{lng}}/{{ns}}.json',
 
           // path to post missing resources
           addPath: '/locales/add/{{lng}}/{{ns}}',

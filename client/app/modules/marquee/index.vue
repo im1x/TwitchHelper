@@ -115,7 +115,6 @@
 
     created() {
       this.$service = new Service(urlPrefix, this);
-
       this.updateAllData();
     },
   };

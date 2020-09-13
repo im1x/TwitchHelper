@@ -42,5 +42,3 @@ C.append([
 
 
 module.exports = C;
-
-//console.log(C);

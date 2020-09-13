@@ -196,7 +196,6 @@ module.exports = {
    */
   init(ctx) {
     // Call when start the service
-    // logger.info("Initialize counter service!");
   },
 
 };

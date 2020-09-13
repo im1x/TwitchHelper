@@ -38,15 +38,15 @@ module.exports = {
 			}
 		},*/
 
-		// return a model by ID
-		get: {
-			cache: true,
-			handler(ctx) {
-				ctx.assertModelIsExist(ctx.t("app:UserNotFound"));
-				return Promise.resolve(ctx.model);
-			}
-		}
-	},
+    // return a model by ID
+    get: {
+      cache: true,
+      handler(ctx) {
+        ctx.assertModelIsExist(ctx.t("app:UserNotFound"));
+        return Promise.resolve(ctx.model);
+      },
+    },
+  },
 
 	methods: {
 	},

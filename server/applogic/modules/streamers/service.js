@@ -24,7 +24,7 @@ module.exports = {
     ws: false,
 
     // Required permission for actions
-    permission: C.PERM_PUBLIC,
+    permission: C.PERM_LOGGEDIN,
   },
 
   // Actions of service
@@ -244,7 +244,6 @@ module.exports = {
     },
   },
 
-
   /**
    * Initialize this service. It will be called when server load this service.
    * The `ctx` contains the references of `app` and `db`
@@ -252,7 +251,6 @@ module.exports = {
    */
   init(ctx) {
     // Call when start the service
-    // logger.info("Initialize counter service!");
   },
 
 };

@@ -9,7 +9,6 @@ const mongoose 		= require('../../../../core/mongoose');
 const Schema 			= mongoose.Schema;
 
 const schemaOptions = {
-  //timestamps: true,
   toObject: {
     virtuals: true,
   },

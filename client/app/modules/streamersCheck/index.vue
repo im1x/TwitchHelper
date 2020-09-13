@@ -335,14 +335,4 @@
     flex-wrap: nowrap;
   }
 
-/*  .reverse-table {
-    .vxe-body--row {
-      .vxe-body--column {
-        &:first-child {
-          background-color: #f8f8f9;
-        }
-      }
-    }
-  }*/
-
 </style>

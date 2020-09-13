@@ -1,8 +1,6 @@
 'use strict';
 
 const axios = require('axios');
-const moment = require('moment');
-const util = require('util');
 const youTubeConfig = require('../config/youTube');
 const logger = require('./logger');
 
@@ -24,8 +22,6 @@ module.exports = {
       const videoInfoFormated = {};
       videoInfoFormated.title = responseVideo.data.items[0].snippet.title;
       videoInfoFormated.channel = responseVideo.data.items[0].snippet.channelTitle;
-      //videoInfoFormated.duration = moment(responseVideo.data.items[0].contentDetails.duration, moment.ISO_8601).toISOString();
-      //videoInfoFormated.duration = moment.duration(responseVideo.data.items[0].contentDetails.duration);
       videoInfoFormated.duration = responseVideo.data.items[0].contentDetails.duration;
       console.log(videoInfoFormated);
       return videoInfoFormated;

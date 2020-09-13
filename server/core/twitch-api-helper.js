@@ -3,11 +3,8 @@
 const axios = require('axios');
 const m3u8Parser = require('m3u8-parser');
 const _ = require('lodash');
-const { performance } = require('perf_hooks');
 const apiLimiter = require('./api-limiter');
-//const twitchConfig = require('../config/twitch');
 const dbQuery = require('./dbQuery');
-const util = require('util');
 
 const logger = require('./logger');
 
@@ -18,7 +15,6 @@ let headersCfg = {};
 module.exports = {
 
   async initTokens() {
-    logger.info('============================== TOKENS LOADING ==============================');
     if (!twitchConfig) {
       twitchConfig = await dbQuery.getTokensTwitch();
       headersCfg = {
@@ -39,10 +35,6 @@ module.exports = {
     });
 
     return validation.data.expires_in;
-  },
-
-  async refreshToken() {
-
   },
 
   async getHlsUrlByChannel(channel, quality) {
@@ -219,7 +211,7 @@ module.exports = {
   },
 
   async getUsersAndFollowsCountAndOnlineStatustById(ids) {
-    const [ usersRes, streamsRes, followersRes ] = await Promise.all([
+    const [usersRes, streamsRes, followersRes] = await Promise.all([
 
       this.getUsersById(ids).then((users) => {
         _.forEach(users, (user) => {
@@ -251,7 +243,6 @@ module.exports = {
 
     return result;
   },
-
 
   async getClipInfo(id, quality) {
     const response = await apiLimiter.twi800(() => {

@@ -155,14 +155,8 @@ const self = {
     // Add an event listener to the 'connection' event
     io.on('connection', (socket) => {
       if (!Services) Services = require('./services');
-
-      console.log('connection______________________');
-      console.log(_.map(self.userSockets, 'request.user._id'));
-      //console.log(self.userSockets);
-
       Services.emit('socket:connect', socket);
       if (socket.request.user) {
-        console.log('addOnlineUser______________________');
         self.addOnlineUser(socket);
         logger.debug(`WS client connected to namespace ${io.name || 'root'}! User: ${socket.request.user.username}`);
       } else {
@@ -206,8 +200,6 @@ const self = {
     //self.removeOnlineUser(socket);
     //console.log(_.map(self.userSockets, 'request.user._id'));
     self.userSockets.push(socket);
-    console.log(_.map(self.userSockets, 'request.user._id'));
-    console.log(_.map(self.userSockets, 'id'));
   },
 
   /**

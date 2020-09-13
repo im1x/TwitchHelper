@@ -11,7 +11,6 @@
 
 <script>
   import { mapActions, mapGetters } from "vuex";
-  import Service from "../../core/service";
 
   const urlPrefix = 'obs';
 
@@ -50,10 +49,6 @@
     },
 
     created() {
-      //this.$service = new Service(urlPrefix, this);
-
-      // Get the latest value of counter
-      //this.getValue();
     },
 
   };

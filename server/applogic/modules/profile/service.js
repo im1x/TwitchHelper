@@ -22,21 +22,21 @@ module.exports = {
 
 		modelPropFilter: "code username fullName email avatar passwordLess provider profile socialLinks roles apiKey lastLogin locale status createdAt updatedAt"
 	},
-	
-	actions: {
-		// return my profile with all properties
-		get: {
-			cache: false, // can't be cached, because it is unique for every account
-			handler(ctx) {
-				return User.findById(User.schema.methods.decodeID(ctx.user.code)).exec().then( (doc) => {
-					return this.toJSON(doc);
-				})
-				.then((json) => {
-					return this.populateModels(json);
-				});
-			}
-		}
-	},
+
+  actions: {
+    // return my profile with all properties
+    get: {
+      cache: false, // can't be cached, because it is unique for every account
+      handler(ctx) {
+        return User.findById(User.schema.methods.decodeID(ctx.user.code)).exec().then( (doc) => {
+          return this.toJSON(doc);
+        })
+          .then((json) => {
+            return this.populateModels(json);
+          });
+      },
+    },
+  },
 
 	methods: {
 	},
@@ -81,7 +81,7 @@ module.exports = {
 				google: String
 				github: String
 			}
-		`,		
+		`,
 
 		mutation: `
 		`,
@@ -116,7 +116,7 @@ fragment personFields on Person {
   avatar
   lastLogin
   locale
-  
+
   posts(sort: "-createdAt") {
     code
     title

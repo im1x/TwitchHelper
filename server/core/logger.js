@@ -10,12 +10,6 @@ const config = require('../config');
 const transports = [];
 
 const alignColorsAndTime = winston.format.combine(
-/*  winston.format.colorize({
-    all: true,
-  }),*/
-/*  winston.format.label({
-    label: '[LOGGER]',
-  }),*/
   winston.format.timestamp({
     format: 'HH:mm:ss:SSS DD.MM.YY',
   }),

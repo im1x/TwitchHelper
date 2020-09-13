@@ -87,4 +87,4 @@ const self = module.exports = {
     serviceRecommendations.notifyModelChanges(ctxRecommendations, 'changedAutoRecommendations', isAutoRecommendationsAndNotAutoClean);
   },
 
-}
+};

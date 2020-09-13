@@ -43,7 +43,6 @@
             this.topLine = this.formattingText(_.find(res, { '_id': 'top'}));
             this.downLine = this.formattingText(_.find(res, { '_id': 'down'}));
           }).then(()=> {
-          //this.addListeners();
           setTimeout(this.addListeners, 500);
         });
       },
@@ -93,7 +92,6 @@
       },
 
       calculateSpeed(line) {
-        console.log('------------calculate----------');
         if (line === 'top') {
           this.topDuration = this.lastTopWidth / this.topLine.speed;
         } else if (line === 'down') {
@@ -121,8 +119,6 @@
      */
     sockets: {
       [`/${urlPrefix}/changed`](res) {
-        console.log('-------------');
-        console.log(res.data);
         if (res.data._id === 'top') {
           let isNewSpeed =  (res.data.speed !== this.topLine.speed);
 
@@ -149,7 +145,6 @@
 
     created() {
       this.$service = new Service(urlPrefix, this);
-
       this.updateAllData();
     },
   };

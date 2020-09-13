@@ -32,16 +32,6 @@ module.exports = {
   },
 
   setVideoSource(url) {
-/*    obs.sendCallback('GetSourceSettings', {
-      sourceName: obsConfig.scenes.main.elements.videoPlayer,
-    }, (error, data) => {
-      console.log('+++++++++++++++++++++');
-      console.log(error);
-      console.log(data);
-      console.log('+++++++++++++++++++++');
-    });*/
-
-
     obs.sendCallback('SetSourceSettings', {
       sourceName: obsConfig.scenes.main.elements.videoPlayer,
       sourceSettings: { input: url },
@@ -53,7 +43,6 @@ module.exports = {
     });
 
     this.disableAllVideoSourcesExceptOne(obsConfig.scenes.main.elements.videoPlayer);
-    //console.log(temp);
 
   },
 
@@ -62,24 +51,19 @@ module.exports = {
       sourceName: obsConfig.scenes.main.elements.youTube,
       sourceSettings: { url: `${baseConfig.app.url}app/static/youtubeplayer/?videoId=${id}` },
     }, (error, data) => {
-      console.log('+++++++++++++++++++++');
       console.log(error);
       console.log(data);
-      console.log('+++++++++++++++++++++');
     });
     this.disableAllVideoSourcesExceptOne(obsConfig.scenes.main.elements.youTube);
   },
 
   setSlideshowSource(filesJson, slidetime) {
-    console.log(`+++++++++++ ${util.inspect(filesJson, true, 4, true)}`);
     obs.sendCallback('SetSourceSettings', {
       sourceName: obsConfig.scenes.main.elements.slideshow,
       sourceSettings: { files: filesJson, slide_time: slidetime },
     }, (error, data) => {
-      console.log('+++++++++++++++++++++');
       console.log(error);
       console.log(data);
-      console.log('+++++++++++++++++++++');
     });
     this.disableAllVideoSourcesExceptOne(obsConfig.scenes.main.elements.slideshow);
   },
@@ -90,7 +74,6 @@ module.exports = {
       obsConfig.scenes.main.elements.youTube,
       obsConfig.scenes.main.elements.slideshow,
     ];
-    //_.pull(videoSourcesList, videoSource);
     _.forEach(videoSourcesList, (currentVideoSource) => {
       const isVisible = currentVideoSource === videoSource;
 
@@ -98,17 +81,11 @@ module.exports = {
         item: currentVideoSource,
         visible: isVisible,
       }, (error, data) => {
-        console.log('+++++++++++++++++++++');
         console.log(error);
         console.log(data);
-        console.log('+++++++++++++++++++++');
       });
     });
   },
-
-
-
-
 
   setContext(context) {
     const Context = require('../../core/context');

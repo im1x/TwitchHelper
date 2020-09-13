@@ -26,10 +26,10 @@ module.exports = {
     // Required permission for actions
     permission: C.PERM_LOGGEDIN,
 
-    role: 'public',
+    //role: 'public',
 
     // DB collection
-    collection: Marquee,
+    //collection: Marquee,
   },
 
   // Actions of service
