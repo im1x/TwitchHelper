@@ -40,7 +40,11 @@ module.exports = {
     find: {
       //cache: true,
       handler(ctx) {
-        return this.getStreamersAndCount(ctx);
+        const ctxJson = ctx;
+        if (ctx.params.filter) {
+          ctxJson.params.filter = JSON.parse(ctxJson.params.filter);
+        }
+        return this.getStreamersAndCount(ctxJson);
       },
     },
 
@@ -225,7 +229,7 @@ module.exports = {
     async getStreamersAndCount(ctx) {
       let filter = {};
       if (ctx.params.filter) {
-        filter = JSON.parse(ctx.params.filter);
+        filter = ctx.params.filter;
       }
       const query = dbQuery.getStreamers(filter);
       const count = await dbQuery.getStreamersCount(filter);
