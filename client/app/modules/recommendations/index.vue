@@ -164,7 +164,11 @@
           this.list[this.getIndexForEdit]._id = this.current._id;
           this.list[this.getIndexForEdit].icons = Array.from(this.current.icons);
           this.list[this.getIndexForEdit].stream = this.current.stream;
-          this.list[this.getIndexForEdit].title = this.current.title.replace(/(\r\n|\n|\r)/gm, "");
+          if (this.current.title) {
+            this.list[this.getIndexForEdit].title = this.current.title.replace(/(\r\n|\n|\r)/gm, "");
+          } else {
+            this.list[this.getIndexForEdit].title = this.current.title;
+          }
         } else {
           if (this.position === 0) {
             this.list.push(this.current);
