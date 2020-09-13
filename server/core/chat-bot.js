@@ -6,7 +6,7 @@ const botConfig = require('../config/chat-bot');
 const dbQuery = require('./dbQuery');
 const schedule = require('./schedule');
 const logger = require('./logger');
-const twitchApiHelper = require('./twitch-api-helper');
+const twitchApiHelper = require('./Helpers/twitch-api-helper');
 
 const config = {
   connection: {

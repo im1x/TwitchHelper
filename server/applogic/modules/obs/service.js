@@ -3,7 +3,7 @@
 const logger = require('../../../core/logger');
 const C = require('../../../core/constants');
 const store = require('./memstore');
-const obs = require('../../../core/obs/obs-control');
+const obs = require('../../../core/obs-control');
 
 module.exports = {
   settings: {

@@ -7,7 +7,7 @@ const config = require('../config');
 const logger = require('./logger');
 const dbQuery = require('./dbQuery');
 const recommendations = require('./recommendations');
-const twitchHelper = require('./twitch-api-helper');
+const twitchHelper = require('./Helpers/twitch-api-helper');
 const serviceStreamers = require('./services').get('streamers');
 const Context = require('./context');
 

@@ -3,7 +3,7 @@
 const logger 		= require('../../../core/logger');
 const C 	 		= require('../../../core/constants');
 
-const twitchHelper = require('../../../core/twitch-api-helper');
+const twitchHelper = require('../../../core/Helpers/twitch-api-helper');
 const dbQuery = require('../../../core/dbQuery');
 
 module.exports = {

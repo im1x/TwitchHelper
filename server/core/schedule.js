@@ -4,11 +4,11 @@ const moment = require('moment');
 const _ = require('lodash');
 const dbQuery = require('./dbQuery');
 const logger = require('./logger');
-const obsControl = require('./obs/obs-control');
-const twitchApiHelper = require('./twitch-api-helper');
-const youTubeApiHelper = require('./youtube-api-helper');
-const ffmpegHelper = require('./ffmpeg-helper');
-const fsHelper = require('./fs-helper');
+const obsControl = require('./obs-control');
+const twitchApiHelper = require('./Helpers/twitch-api-helper');
+const youTubeApiHelper = require('./Helpers/youtube-api-helper');
+const ffmpegHelper = require('./Helpers/ffmpeg-helper');
+const fsHelper = require('./Helpers/fs-helper');
 const obsConfig = require('../config/obs');
 
 let serviceQueue = null;

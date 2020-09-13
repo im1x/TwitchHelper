@@ -1,8 +1,8 @@
 'use strict';
 
 const axios = require('axios');
-const youTubeConfig = require('../config/youTube');
-const logger = require('./logger');
+const youTubeConfig = require('../../config/youTube');
+const logger = require('../logger');
 
 module.exports = {
   async getVideoInfo(videoId) {

@@ -3,10 +3,10 @@
 const axios = require('axios');
 const m3u8Parser = require('m3u8-parser');
 const _ = require('lodash');
-const apiLimiter = require('./api-limiter');
-const dbQuery = require('./dbQuery');
+const apiLimiter = require('../api-limiter');
+const dbQuery = require('../dbQuery');
 
-const logger = require('./logger');
+const logger = require('../logger');
 
 let twitchConfig = null;
 

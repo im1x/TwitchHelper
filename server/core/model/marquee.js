@@ -1,10 +1,10 @@
 'use strict';
 
-const config = require('../../../../config');
-const logger = require('../../../../core/logger');
+const config = require('../../config');
+const logger = require('../logger');
 
-const db = require('../../../../core/mongo');
-const mongoose 		= require('../../../../core/mongoose');
+const db = require('../mongo');
+const mongoose 		= require('../mongoose');
 
 const Schema 			= mongoose.Schema;
 

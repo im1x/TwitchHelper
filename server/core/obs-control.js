@@ -3,9 +3,9 @@
 const OBSWebSocket = require('obs-websocket-js');
 const _ = require('lodash');
 const util = require('util');
-const obsConfig = require('../../config/obs');
-const baseConfig = require('../../config/base');
-const logger = require('../logger');
+const obsConfig = require('../config/obs');
+const baseConfig = require('../config/base');
+const logger = require('./logger');
 
 const obs = new OBSWebSocket();
 
@@ -88,7 +88,7 @@ module.exports = {
   },
 
   setContext(context) {
-    const Context = require('../../core/context');
+    const Context = require('./context');
     ctx = new Context(context.service);
   },
 };

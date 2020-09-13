@@ -4,7 +4,7 @@ const logger 		= require('../../../core/logger');
 const C 	 		= require('../../../core/constants');
 
 const store 		= require('./memstore');
-let Marquee 		= require('./models/marquee');
+let Marquee 		= require('../../../core/model/marquee');
 
 module.exports = {
   settings: {
