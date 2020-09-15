@@ -1,4 +1,4 @@
-import { ADD_MESSAGE, ADD_NOTIFICATION, SET_USER, SEARCH, OBS_STATUS } from './types';
+import { ADD_MESSAGE, ADD_NOTIFICATION, SET_USER, OBS_STATUS } from './types';
 
 const state = {
 	user: null,
@@ -6,7 +6,6 @@ const state = {
 		{ id: 1, text: "Something happened!", time: 1, user: null }
 	],
 	messages: [],
-	searchText: "",
   obsStatus: false
 };
 
@@ -23,10 +22,6 @@ const mutations = {
 
 	[SET_USER] (state, user) {
 		state.user = user;
-	},
-
-	[SEARCH] (state, text) {
-		state.searchText = text;
 	},
 
   [OBS_STATUS] (state, status) {

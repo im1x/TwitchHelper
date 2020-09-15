@@ -10,10 +10,6 @@ export function messages(state) {
 	return state.messages;
 }
 
-export function searchText(state) {
-	return state.searchText;
-}
-
 export function obsStatus(state) {
   return state.obsStatus;
 }

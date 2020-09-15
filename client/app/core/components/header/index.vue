@@ -6,7 +6,7 @@
 		.menu-toggle.left(@click="toggleSidebar()")
 			i.fa.fa-bars
 
-		search-box.left
+		status-box.left
 
 		user-box.right
 
@@ -14,13 +14,13 @@
 
 <script>
 	import Logo from "./logo";
-	import SearchBox from "./status-box";
+	import StatusBox from "./status-box";
 	import UserBox from "./user-box";
 
 	export default {
 		components: {
 			Logo,
-			SearchBox,
+			StatusBox,
 			UserBox
 		},
 

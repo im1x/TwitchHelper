@@ -29,13 +29,13 @@ const withPrefix = (prefix, meta, routes) =>
 
 let router = new Router({
   routes: [
-    { path: "/", component: Home },
+    { path: "/style", component: Home },
     { path: "/qwe", component: Qwe },
     { path: "/obs", component: Obs, meta: {needRole: "admin" } },
     { path: "/marquee", component: Marquee },
     { path: "/streamerscheck", component: StreamersCheck },
     { path: "/streamers", component: Streamers },
-    { path: "/queue", component: Queue },
+    { path: "/", component: Queue },
     { path: "/recommendations", component: Recommendations },
     { path: '/login',
       redirect: to => {

@@ -1,12 +1,12 @@
 <template lang="pug">
 	ul.dropdown-menu-nat.user-menu(:class="{ 'visible': visible }")
-		router-link(tag="li", to="/profile")
+		//router-link(tag="li", to="/profile")
 			a
 				.icon
 					i.fa.fa-user
 				| {{ "MyAccount" | i18n }}
 
-		router-link(tag="li", to="/settings")
+		//router-link(tag="li", to="/settings")
 			a
 				.icon
 					i.fa.fa-cog

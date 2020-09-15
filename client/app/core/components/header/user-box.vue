@@ -8,7 +8,7 @@
 
 		user-dropdown(:visible="expandedUserMenu")
 
-		.notification-box.right
+		//.notification-box.right
 			ul.icons
 				li(@click="toggleNotifications()", :class=" { active: notifications.length > 0 }")
 					i.far.fa-bell
@@ -28,22 +28,22 @@
 
 <script>
 	import UserDropdown from "./dropdowns/user";
-	import NotificationsDropdown from "./dropdowns/notifications";
-	import MessagesDropdown from "./dropdowns/messages";
+	//import NotificationsDropdown from "./dropdowns/notifications";
+	//import MessagesDropdown from "./dropdowns/messages";
 
 	import { mapActions, mapGetters } from "vuex";
 
 	export default {
 		computed: mapGetters("session", [
 			"me",
-			"notifications",
-			"messages"
+			//"notifications",
+			//"messages"
 		]),
 
 		components: {
 			UserDropdown,
-			NotificationsDropdown,
-			MessagesDropdown
+			//NotificationsDropdown,
+			//MessagesDropdown
 		},
 
 		data() {

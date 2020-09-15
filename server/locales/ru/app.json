@@ -5,7 +5,7 @@
 	"Posts": "Posts",
 	"Increment": "Increment",
 	"Decrement": "Decrement",
-	"Logout": "Logout",
+	"Logout": "Выйти",
 
 	"Save": "Сохранить",
 	"Cancel": "Отмена",
@@ -85,7 +85,7 @@
 
 	"Demo": "Demo",
 
-	"General": "General",
+	"General": "Общее",
 	"Profile": "Profile",
 	"MyAccount": "My account",
 	"Settings": "Settings",
