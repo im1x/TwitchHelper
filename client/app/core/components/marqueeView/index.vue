@@ -107,7 +107,7 @@
 
         formatObject.value = _.replace(formatObject.value, new RegExp('<p><br></p>','g'), '');
         formatObject.value = _.replace(formatObject.value, new RegExp('(<p[^>]*>)','g'), '');
-        formatObject.value = _.replace(formatObject.value, new RegExp('(<\/p>)','g'), '<img src="../app/images/for_content/star.png">');
+        formatObject.value = _.replace(formatObject.value, new RegExp('(<\/p>)','g'), '<img src="../app/images/for_content/separator.png">');
         formatObject.value = _.replace(formatObject.value, new RegExp('(<br[^>]*>)','g'), '');
 
         return formatObject;
