@@ -142,9 +142,13 @@ module.exports = {
   async getStreamersForAutoAdd(limit, exclude, isTimeFilter) {
     const { autoadd } = await SettingsCol.findOne({}, { _id: 0, autoadd: 1 });
     let timeFilter = new Date(new Date().setHours(new Date().getHours() - autoadd.delay));
+    let sort = { score: -1 };
 
     if (!isTimeFilter) {
       timeFilter = Date.now();
+      if (exclude.length !== 0) {
+        sort = { last_show: 1 };
+      }
     }
     const streamersForAutoAdd = await StreamersCol.find({
       allowQueue: true,
@@ -156,7 +160,7 @@ module.exports = {
     }, {
       _id: 0,
       display_name: 1,
-    }).sort({ score: -1 }).limit(limit);
+    }).sort(sort).limit(limit);
 
     return streamersForAutoAdd;
   },
