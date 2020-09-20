@@ -39,7 +39,7 @@ module.exports = {
 
   async getHlsUrlByChannel(channel, quality) {
     const responseToken = await apiLimiter.twi800(() => {
-      return axios.get(`https://api.twitch.tv/api/channels/${channel.toLowerCase()}/access_token`, {
+      return axios.get(`https://api.twitch.tv/api/channels/${channel.toLowerCase()}/access_token?platform="_"`, {
         headers: {
           'Client-ID': twitchConfig.twitchPrivateClientId,
         },
