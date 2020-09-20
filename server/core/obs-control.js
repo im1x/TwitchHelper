@@ -21,7 +21,9 @@ module.exports = {
       logger.info('OBS connected');
       ctx.broadcast('setStatus', true);
     }).catch((error) => {
-      console.error(error);
+      if (error) {
+        console.log(error);
+      }
     });
   },
 
@@ -36,10 +38,10 @@ module.exports = {
       sourceName: obsConfig.scenes.main.elements.videoPlayer,
       sourceSettings: { input: url },
     }, (error, data) => {
-      console.log('+++++++++++++++++++++');
-      console.log(error);
-      console.log(data);
-      console.log('+++++++++++++++++++++');
+      if (error) {
+        console.log(error);
+        console.log(data);
+      }
     });
 
     this.disableAllVideoSourcesExceptOne(obsConfig.scenes.main.elements.videoPlayer);
@@ -62,8 +64,10 @@ module.exports = {
       sourceName: obsConfig.scenes.main.elements.slideshow,
       sourceSettings: { files: filesJson, slide_time: slidetime },
     }, (error, data) => {
-      console.log(error);
-      console.log(data);
+      if (error) {
+        console.log(error);
+        console.log(data);
+      }
     });
     this.disableAllVideoSourcesExceptOne(obsConfig.scenes.main.elements.slideshow);
   },
@@ -81,8 +85,10 @@ module.exports = {
         item: currentVideoSource,
         visible: isVisible,
       }, (error, data) => {
-        console.log(error);
-        console.log(data);
+        if (error) {
+          console.log(error);
+          console.log(data);
+        }
       });
     });
   },
