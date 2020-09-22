@@ -18,7 +18,7 @@ const init		= require('./core/init');
 const db 			= require('./core/mongo')();
 const app 		= require('./core/express')(db);
 const agenda 		= require('./core/agenda');
-const twitchApiHelper 		= require('./core/Helpers/twitch-api-helper');
+const twitchApiHelper 		= require('./core/helpers/twitch-api-helper');
 
 require('./libs/gracefulExit');
 

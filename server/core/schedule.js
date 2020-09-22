@@ -5,10 +5,10 @@ const _ = require('lodash');
 const dbQuery = require('./dbQuery');
 const logger = require('./logger');
 const obsControl = require('./obs-control');
-const twitchApiHelper = require('./Helpers/twitch-api-helper');
-const youTubeApiHelper = require('./Helpers/youtube-api-helper');
-const ffmpegHelper = require('./Helpers/ffmpeg-helper');
-const fsHelper = require('./Helpers/fs-helper');
+const twitchApiHelper = require('./helpers/twitch-api-helper');
+const youTubeApiHelper = require('./helpers/youtube-api-helper');
+const ffmpegHelper = require('./helpers/ffmpeg-helper');
+const fsHelper = require('./helpers/fs-helper');
 const obsConfig = require('../config/obs');
 
 let serviceQueue = null;
@@ -232,6 +232,23 @@ const self = module.exports = {
         };
         this.addTask(task);
       });
+    }
+  },
+
+  async checkCurrentStreamOnline() {
+    const task = tasks[0];
+    if (task && task.status === 'run' && task.type === 'stream') {
+      const streamers = await dbQuery.getStreamers({ display_name: task.stream }).collation({ locale: 'en', strength: 2 });
+      if (streamers.length !== 0) {
+        if (!streamers[0].isOnline) {
+          this.skipTask();
+        }
+        return;
+      }
+      const streamersFromApi = await twitchApiHelper.getStreamsByName(task.stream);
+      if (streamersFromApi.length === 0) {
+        this.skipTask();
+      }
     }
   },
 

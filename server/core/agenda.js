@@ -7,7 +7,8 @@ const config = require('../config');
 const logger = require('./logger');
 const dbQuery = require('./dbQuery');
 const recommendations = require('./recommendations');
-const twitchHelper = require('./Helpers/twitch-api-helper');
+const schedule = require('./schedule');
+const twitchHelper = require('./helpers/twitch-api-helper');
 const serviceStreamers = require('./services').get('streamers');
 const Context = require('./context');
 
@@ -37,6 +38,7 @@ agenda.define('refreshAllStreamersStatus', async (job) => {
     );
     await dbQuery.updateStreamers(streamers);
     serviceStreamers.notifyModelChanges(ctxStreamers, 'refreshAllStreamersStatus');
+    schedule.checkCurrentStreamOnline();
     console.timeEnd('refreshAllStreamersStatus');
   } catch (error) {
     logger.error('Job running exception!');

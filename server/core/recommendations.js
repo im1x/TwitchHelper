@@ -3,7 +3,7 @@
 const _ = require('lodash');
 const logger = require('./logger');
 const dbQuery = require('./dbQuery');
-const twitchApiHelper = require('./Helpers/twitch-api-helper');
+const twitchApiHelper = require('./helpers/twitch-api-helper');
 
 let serviceRecommendations = null;
 let ctxRecommendations = null;

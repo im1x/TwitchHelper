@@ -6,7 +6,7 @@ const botConfig = require('../config/chat-bot');
 const dbQuery = require('./dbQuery');
 const schedule = require('./schedule');
 const logger = require('./logger');
-const twitchApiHelper = require('./Helpers/twitch-api-helper');
+const twitchApiHelper = require('./helpers/twitch-api-helper');
 
 const config = {
   connection: {
@@ -193,14 +193,15 @@ module.exports = {
     let finalMessage = '';
 
     const streamers = await dbQuery.getStreamers({ display_name: task.stream }).collation({locale: 'en', strength: 2 });
-    const linksArray = _.split(streamers[0].links, '\n');
-    linksArray.unshift(`https://twitch.tv/${streamers[0].display_name}`);
-
-    linksArray.forEach((element, i) => {
-      linksArray[i] = `${_.padEnd(linksArray[i].concat(' '), 47, '-')}✅`;
-    });
 
     if (streamers.length !== 0 && streamers[0].links) {
+      const linksArray = _.split(streamers[0].links, '\n');
+      linksArray.unshift(`https://twitch.tv/${streamers[0].display_name}`);
+
+      linksArray.forEach((element, i) => {
+        linksArray[i] = `${_.padEnd(linksArray[i].concat(' '), 45, '-')}✅`;
+      });
+
       finalMessage = `${_.padEnd(task.title.concat(' 👈'), 32, '-')} ${_.join(linksArray, ' ')}`;
     } else {
       finalMessage = `${task.title} https://twitch.tv/${task.title}`;
