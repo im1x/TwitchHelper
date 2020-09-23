@@ -221,7 +221,7 @@ const ConfigStorage = cfg.ConfigStorage;
 
             context.memo('button.emoji', function () {
                 var button = ui.button({
-                    contents: '<i class="fa fa-smile-o emoji-picker-container emoji-picker"></i>',
+                    contents: '<i class="fas fa-smile emoji-picker-container emoji-picker"></i>',
                     click: function () {
                         if(document.emojiSource === undefined)
                             document.emojiSource = '';

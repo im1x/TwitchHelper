@@ -83,228 +83,228 @@
   text-decoration: inherit
 }
 
-.note-icon-align-center:before {
-  content: "\f101"
+.note-icon-align::before {
+  content: ""
 }
 
-.note-icon-align-indent:before {
-  content: "\f102"
+.note-icon-align-center::before {
+  content: ""
 }
 
-.note-icon-align-justify:before {
-  content: "\f103"
+.note-icon-align-indent::before {
+  content: ""
 }
 
-.note-icon-align-left:before {
-  content: "\f104"
+.note-icon-align-justify::before {
+  content: ""
 }
 
-.note-icon-align-outdent:before {
-  content: "\f105"
+.note-icon-align-left::before {
+  content: ""
 }
 
-.note-icon-align-right:before {
-  content: "\f106"
+.note-icon-align-outdent::before {
+  content: ""
 }
 
-.note-icon-align:before {
-  content: "\f107"
+.note-icon-align-right::before {
+  content: ""
 }
 
-.note-icon-arrow-circle-down:before {
-  content: "\f108"
+.note-icon-arrow-circle-down::before {
+  content: ""
 }
 
-.note-icon-arrow-circle-left:before {
-  content: "\f109"
+.note-icon-arrow-circle-left::before {
+  content: ""
 }
 
-.note-icon-arrow-circle-right:before {
-  content: "\f10a"
+.note-icon-arrow-circle-right::before {
+  content: ""
 }
 
-.note-icon-arrow-circle-up:before {
-  content: "\f10b"
+.note-icon-arrow-circle-up::before {
+  content: ""
 }
 
-.note-icon-arrows-alt:before {
-  content: "\f10c"
+.note-icon-arrows-alt::before {
+  content: ""
 }
 
-.note-icon-arrows-h:before {
-  content: "\f10d"
+.note-icon-arrows-h::before {
+  content: ""
 }
 
-.note-icon-arrows-v:before {
-  content: "\f10e"
+.note-icon-arrows-v::before {
+  content: ""
 }
 
-.note-icon-bold:before {
-  content: "\f10f"
+.note-icon-bold::before {
+  content: ""
 }
 
-.note-icon-caret:before {
-  content: "\f110"
+.note-icon-caret::before {
+  content: ""
 }
 
-.note-icon-chain-broken:before {
-  content: "\f111"
+.note-icon-chain-broken::before {
+  content: ""
 }
 
-.note-icon-circle:before {
-  content: "\f112"
+.note-icon-circle::before {
+  content: ""
 }
 
-.note-icon-close:before {
-  content: "\f113"
+.note-icon-close::before {
+  content: ""
 }
 
-.note-icon-code:before {
-  content: "\f114"
+.note-icon-code::before {
+  content: ""
 }
 
-.note-icon-col-after:before {
-  content: "\f115"
+.note-icon-col-after::before {
+  content: ""
 }
 
-.note-icon-col-before:before {
-  content: "\f116"
+.note-icon-col-before::before {
+  content: ""
 }
 
-.note-icon-col-remove:before {
-  content: "\f117"
+.note-icon-col-remove::before {
+  content: ""
 }
 
-.note-icon-eraser:before {
-  content: "\f118"
+.note-icon-eraser::before {
+  content: ""
 }
 
-.note-icon-float-left:before {
-  content: "\f119"
+.note-icon-float-left::before {
+  content: ""
 }
 
-.note-icon-float-none:before {
-  content: "\f11a"
+.note-icon-float-none::before {
+  content: ""
 }
 
-.note-icon-float-right:before {
-  content: "\f11b"
+.note-icon-float-right::before {
+  content: ""
 }
 
-.note-icon-font:before {
-  content: "\f11c"
+.note-icon-font::before {
+  content: ""
 }
 
-.note-icon-frame:before {
-  content: "\f11d"
+.note-icon-frame::before {
+  content: ""
 }
 
-.note-icon-italic:before {
-  content: "\f11e"
+.note-icon-italic::before {
+  content: ""
 }
 
-.note-icon-link:before {
-  content: "\f11f"
+.note-icon-link::before {
+  content: ""
 }
 
-.note-icon-magic:before {
-  content: "\f120"
+.note-icon-magic::before {
+  content: ""
 }
 
-.note-icon-menu-check:before {
-  content: "\f121"
+.note-icon-menu-check::before {
+  content: ""
 }
 
-.note-icon-minus:before {
-  content: "\f122"
+.note-icon-minus::before {
+  content: ""
 }
 
-.note-icon-orderedlist:before {
-  content: "\f123"
+.note-icon-orderedlist::before {
+  content: ""
 }
 
-.note-icon-pencil:before {
-  content: "\f124"
+.note-icon-pencil::before {
+  content: ""
 }
 
-.note-icon-picture:before {
-  content: "\f125"
+.note-icon-picture::before {
+  content: ""
 }
 
-.note-icon-question:before {
-  content: "\f126"
+.note-icon-question::before {
+  content: ""
 }
 
-.note-icon-redo:before {
-  content: "\f127"
+.note-icon-redo::before {
+  content: ""
 }
 
-.note-icon-rollback:before {
-  content: "\f128"
+.note-icon-rollback::before {
+  content: ""
 }
 
-.note-icon-row-above:before {
-  content: "\f129"
+.note-icon-row-above::before {
+  content: ""
 }
 
-.note-icon-row-below:before {
-  content: "\f12a"
+.note-icon-row-below::before {
+  content: ""
 }
 
-.note-icon-row-remove:before {
-  content: "\f12b"
+.note-icon-row-remove::before {
+  content: ""
 }
 
-.note-icon-special-character:before {
-  content: "\f12c"
+.note-icon-special-character::before {
+  content: ""
 }
 
-.note-icon-square:before {
-  content: "\f12d"
+.note-icon-square::before {
+  content: ""
 }
 
-.note-icon-strikethrough:before {
-  content: "\f12e"
+.note-icon-strikethrough::before {
+  content: ""
 }
 
-.note-icon-subscript:before {
-  content: "\f12f"
+.note-icon-subscript::before {
+  content: ""
 }
 
-.note-icon-summernote:before {
-  content: "\f130"
+.note-icon-summernote::before {
+  content: ""
 }
 
-.note-icon-superscript:before {
-  content: "\f131"
+.note-icon-superscript::before {
+  content: ""
 }
 
-.note-icon-table:before {
-  content: "\f132"
+.note-icon-table::before {
+  content: ""
 }
 
-.note-icon-text-height:before {
-  content: "\f133"
+.note-icon-text-height::before {
+  content: ""
 }
 
-.note-icon-trash:before {
-  content: "\f134"
+.note-icon-trash::before {
+  content: ""
 }
 
-.note-icon-underline:before {
-  content: "\f135"
+.note-icon-underline::before {
+  content: ""
 }
 
-.note-icon-undo:before {
-  content: "\f136"
+.note-icon-undo::before {
+  content: ""
 }
 
-.note-icon-unorderedlist:before {
-  content: "\f137"
+.note-icon-unorderedlist::before {
+  content: ""
 }
 
-.note-icon-video:before {
-  content: "\f138"
+.note-icon-video::before {
+  content: ""
 }
 
 .note-editor {
@@ -944,6 +944,17 @@
   background-color: rgba(0, 150, 207, 0.7);
 }
 
+.dropdown-template li a {
+  color: #fff;
+  display: block;
+  width: 100%;
+  text-decoration: none;
+}
+
+.dropdown-template li a:hover {
+  background-color: rgba(0, 150, 207, 0.7);
+}
+
 .btn-light {
   color: #fff;
   background-color: rgba(0,23,31,0.7);
@@ -956,7 +967,7 @@
   border-color: #d3d9df;
 }
 
-.btn-light:hover {
+.btn-light:hover, .btn-light:focus {
   color: #fff;
   background-color: rgba(0, 118, 175, 0.7);
   border-color: #d3d9df;
@@ -966,12 +977,6 @@
   color: #fff;
   background-color: rgba(0,23,31,0.7);
 }
-
-/*.form-group {
-  margin-right: 0;
-  margin-left: 0;
-  border: 1px solid #007BFF;
-}*/
 
 .close {
   color: #f00;
