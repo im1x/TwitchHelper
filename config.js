@@ -60,51 +60,16 @@ module.exports = {
   logging: {
 
     console: {
-      // level: "debug"
+      // level: 'debug',
     },
 
     file: {
-      enabled: false,
-      // path: path.join(global.rootPath, "logs"),
-      // level: "info",
+      enabled: true,
+      // path: path.join(global.rootPath, 'logs'),
+      // level: 'info',
       // json: false,
       // exceptionsSeparateFile: true
     },
-
-    graylog: {
-      enabled: false
-      // servers: [ { host: "192.168.0.100", port: 12201 } ]
-    },
-
-    papertrail: {
-      enabled: false,
-      host: null,
-      port: null,
-      level: 'debug',
-      program: 'vem'
-    },
-
-    logentries: {
-      enabled: false,
-      token: null
-    },
-
-    loggly: {
-      enabled: false,
-      token: null,
-      subdomain: null
-    },
-
-    logsene: {
-      enabled: false,
-      token: null
-    },
-
-    logzio: {
-      enabled: false,
-      token: null
-    }
-
   }
 
 };

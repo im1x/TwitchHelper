@@ -146,40 +146,6 @@ module.exports = {
       exceptionFile: true,
     },
 
-    graylog: {
-      enabled: false,
-      // servers: [ { host: "192.168.0.174", port: 12201 } ]
-    },
-
-    papertrail: {
-      enabled: false,
-      host: null,
-      port: null,
-      level: 'debug',
-      program: 'vem',
-    },
-
-    logentries: {
-      enabled: false,
-      token: null,
-    },
-
-    loggly: {
-      enabled: false,
-      token: null,
-      subdomain: null,
-    },
-
-    logsene: {
-      enabled: false,
-      token: null,
-    },
-
-    logzio: {
-      enabled: false,
-      token: null,
-    },
-
   },
 
   agendaTimer: 'one minute',
