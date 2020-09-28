@@ -124,7 +124,7 @@ module.exports = {
      *
      *	via REST:
      *		GET /streamers/tags
-     *		post /streamers/tags
+     *		POST /streamers/tags
      *
      */
     tags: {

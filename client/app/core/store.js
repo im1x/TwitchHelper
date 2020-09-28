@@ -7,7 +7,7 @@ import session from "../modules/session/store";
 //import counter from "../modules/counter/store";
 import profile from "../modules/profile/store";
 import qwe from "../modules/qwe/store";
-import obs from "../modules/obs/store";
+//import obs from "../modules/obs/store";
 //import marquee from "../modules/marquee/store";
 
 Vue.use(Vuex);
@@ -20,7 +20,7 @@ export default new Vuex.Store({
 		posts,*/
 		profile,
     qwe,
-    obs/*,
+    /*obs,
     marquee*/
 	}
 });

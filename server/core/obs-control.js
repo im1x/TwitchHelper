@@ -9,6 +9,8 @@ const logger = require('./logger');
 
 const obs = new OBSWebSocket();
 
+let connectionStatus = false;
+
 let ctx;
 
 if (obsConfig.connect.autoconnect) {
@@ -19,6 +21,7 @@ module.exports = {
   connect() {
     obs.connect({ address: obsConfig.connect.address }).then(() => {
       logger.info('OBS connected');
+      this.connectionStatus = true;
       ctx.broadcast('setStatus', true);
     }).catch((error) => {
       if (error) {
@@ -30,7 +33,12 @@ module.exports = {
   disconnect() {
     obs.disconnect();
     logger.info('OBS disconnected');
+    this.connectionStatus = false;
     ctx.broadcast('setStatus', false);
+  },
+
+  getConnectionStatus() {
+    return this.connectionStatus;
   },
 
   setVideoSource(url) {

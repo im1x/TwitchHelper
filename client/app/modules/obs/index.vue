@@ -10,45 +10,32 @@
 </template>
 
 <script>
-  import { mapActions, mapGetters } from "vuex";
+  import Service from '../../core/service';
 
   const urlPrefix = 'obs';
 
   export default {
     /**
-     * Computed getters
-     */
-     computed: mapGetters(urlPrefix, [
-       //"count"
-     ]),
-
-    /**
      * Page methods
      */
     methods: {
       /**
-       * Actions from store
-       */
-      ...mapActions(urlPrefix, [
-        "connectObs",
-        "disconnectObs",
-      ]),
-
-      /**
        * Connect to Obs
        */
       connect() {
-        this.connectObs();
+        this.$service.rest('connectObs');
       },
+
       /**
        * Disconnect to Obs
        */
       disconnect() {
-        this.disconnectObs();
+        this.$service.rest('disconnectObs');
       },
     },
 
     created() {
+      this.$service = new Service(urlPrefix, this);
     },
 
   };

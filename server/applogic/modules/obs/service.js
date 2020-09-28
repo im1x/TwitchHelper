@@ -32,19 +32,17 @@ module.exports = {
      * 	Connect obs.
      *
      *	via REST:
-     *		GET /obs
-     *		GET /obs/connectObs?channel=text
+     *		GET /obs/connectObs
+     *		POST /obs/connectObs
      *
      *	via Websocket:
      *		/obs/connectObs
-     *
-     *	via GraphQL:
-     *		query { obs }
      */
     connectObs: {
       permission: C.PERM_OWNER,
       handler(ctx) {
-        this.obsConnect();
+        obs.connect();
+        return { connectionStatus: obs.getConnectionStatus() };
       },
     },
 
@@ -52,38 +50,39 @@ module.exports = {
      * 	Disconnect obs.
      *
      *	via REST:
-     *		GET /obs
-     *		GET /obs/disconnectObs?channel=text
+     *		GET /obs/disconnectObs
+     *		POST /obs/disconnectObs
      *
      *	via Websocket:
      *		/obs/disconnectObs
-     *
-     *	via GraphQL:
-     *		query { obs }
      */
     disconnectObs: {
       permission: C.PERM_OWNER,
       handler(ctx) {
-        this.obsDisconnect();
+        obs.disconnect();
+        return { connectionStatus: obs.getConnectionStatus() };
+      },
+    },
+
+    /**
+     * 	Get obs connection status.
+     *
+     *	via REST:
+     *		GET /obs/connectionStatus
+     *		POST /obs/connectionStatus
+     *
+     *	via Websocket:
+     *		/obs/disconnectObs
+     */
+    connectionStatus: {
+      handler(ctx) {
+        return { connectionStatus: obs.getConnectionStatus() };
       },
     },
 
   },
 
   methods: {
-    /**
-     * Connect obs.
-     */
-    obsConnect() {
-      obs.connect();
-    },
-
-    /**
-     * Disconnect obs.
-     */
-    obsDisconnect() {
-      obs.disconnect();
-    },
   },
 
   /**
