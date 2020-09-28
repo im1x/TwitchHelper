@@ -221,6 +221,10 @@ const self = module.exports = {
         streamers = await dbQuery.getStreamersForAutoAdd(countNeed, exclude, false);
       }
 
+      if (streamers.length === 0) {
+        logger.warn('Not found any streamers for auto add, even ignoring time');
+      }
+
       streamers.forEach((streamer) => {
         const task = {
           type: 'stream',

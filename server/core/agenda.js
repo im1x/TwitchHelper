@@ -38,7 +38,10 @@ agenda.define('refreshAllStreamersStatus', async (job) => {
     );
     await dbQuery.updateStreamers(streamers);
     serviceStreamers.notifyModelChanges(ctxStreamers, 'refreshAllStreamersStatus');
+    // skip streamer if going offline during show
     schedule.checkCurrentStreamOnline();
+    // if all streamers offline we need trigger it for auto add streamers
+    schedule.addTaskIfNeed();
     console.timeEnd('refreshAllStreamersStatus');
   } catch (error) {
     logger.error('Job running exception!');
