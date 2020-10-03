@@ -199,10 +199,10 @@ module.exports = {
       linksArray.unshift(`https://twitch.tv/${streamers[0].display_name}`);
 
       linksArray.forEach((element, i) => {
-        linksArray[i] = `${_.padEnd(linksArray[i].concat(' '), 45, '-')}✅`;
+        linksArray[i] = `${_.padEnd(linksArray[i].concat(' '), 42, '-')}✅`;
       });
 
-      finalMessage = `${_.padEnd(task.title.concat(' 👈'), 32, '-')} ${_.join(linksArray, ' ')}`;
+      finalMessage = `${_.padEnd(task.title.concat(' 👈'), 27, '-')} ${_.join(linksArray, ' ')}`;
     } else {
       finalMessage = `${task.title} https://twitch.tv/${task.title}`;
     }
