@@ -13,8 +13,8 @@
 
 	"UsernameOrEmail": "Логин или почтовый ящик:",
 	"YourUsernameOrEmailAddress": "Your username or e-mail address",
-	"Password": "Password",
-	"PasswordSC": "Password:",
+	"Password": "Пароль",
+	"PasswordSC": "Пароль:",
 	"PasswordlessLoginHint": "If the password is empty, we will send an e-mail with the magic link (passwordless login)",
 	"ForgotYourPassword": "Forgot your password?",
 	"or": "or",
