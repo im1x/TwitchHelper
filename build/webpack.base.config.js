@@ -5,7 +5,7 @@ const webpack = require('webpack');
 const VueLoaderPlugin = require('vue-loader/lib/plugin');
 
 module.exports = {
-  devtool: '#inline-source-map',
+  devtool: 'inline-source-map',
 
   entry: {
     app: ['./client/app/main.js'],
@@ -41,7 +41,7 @@ module.exports = {
     rules: [
       {
         test: /\.css$/,
-        loaders: ['style-loader', 'css-loader'],
+        use: ['style-loader', 'css-loader'],
       },
       // ES6/7 syntax and JSX transpiling out of the box
       {
@@ -111,6 +111,10 @@ module.exports = {
 
   performance: {
     hints: false,
+  },
+
+  infrastructureLogging: {
+    level: 'warn',
   },
 
   plugins: [

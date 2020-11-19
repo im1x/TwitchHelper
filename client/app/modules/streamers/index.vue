@@ -108,9 +108,9 @@
           i.icon.fa.fa-mars.man(v-if="row.sex === 'm'")
           i.icon.fa.fa-venus.woman(v-else)
 
-      vxe-table-column(field="allowRecommend" :title="_('RecommendationsDot')" width="65" :edit-render="{name: 'ElSwitch', type: 'visible'}")
+      vxe-table-column(field="allowRecommend" :title="_('RecommendationsDot')" width="65" :cell-render="{name: 'ElSwitch'}")
 
-      vxe-table-column(field="allowQueue" :title="_('QueueDot')" width="65" :edit-render="{name: 'ElSwitch', type: 'visible'}")
+      vxe-table-column(field="allowQueue" :title="_('QueueDot')" width="65" :cell-render="{name: 'ElSwitch'}")
 
       vxe-table-column(field="tags" :title="_('Tags')" min-width="115"
         :edit-render="{name: 'ElSelect', options: tagsList, props: {clearable: true, multiple: true, placeholder: _('Choose') }}"

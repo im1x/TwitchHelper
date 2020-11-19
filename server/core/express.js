@@ -287,11 +287,8 @@ function initWebpack(app) {
     const compiler = webpack(wpConfig);
     let devMiddleware = require('webpack-dev-middleware'); // eslint-disable-line
     app.use(devMiddleware(compiler, {
-      noInfo: true,
       publicPath: wpConfig.output.publicPath,
       headers: { 'Access-Control-Allow-Origin': '*' },
-      // stats: 'errors-only'
-      stats: { colors: true },
     }));
 
     let hotMiddleware = require('webpack-hot-middleware'); // eslint-disable-line

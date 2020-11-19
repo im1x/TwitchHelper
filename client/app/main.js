@@ -22,10 +22,9 @@ import VXETablePluginElement from 'vxe-table-plugin-element';
 
 Vue.use(Filters);
 
-Vue.use(VXETable);
-VXETable.setup({
-  i18n: (key, value) => XEUtils.get(EnLocat, key)
-});
+Vue.use(VXETable, {
+  i18n: (key, args) => XEUtils.template(XEUtils.get(EnLocat, key), args, { tmplRE: /\{([.\w[\]\s]+)\}/g })
+})
 VXETable.use(VXETablePluginElement);
 
 Vue.use(new VueSocketIO({
