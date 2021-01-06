@@ -26,8 +26,9 @@
       show-overflow
       ref="xTable1"
       :data="tableData"
-      :context-menu="{body: {options: bodyMenus}}"
-      @context-menu-click="contextMenuClickEvent"
+      :menu-config="{body: {options: bodyMenus}}"
+      :sort-config="{remote: true}"
+      @menu-click="contextMenuClickEvent"
       @filter-change="filterChange"
       @sort-change="sortChange"
       @checkbox-change="selectChange"
@@ -43,9 +44,9 @@
         template(v-slot="{ row }")
           a(:href="`https://www.twitch.tv/${row.display_name}`" target="_blank") {{ row.display_name }}
 
-      vxe-table-column(field="followers_count" :title="_('Followers')" remote-sort=true formatter="formatNumberGroup" sortable)
+      vxe-table-column(field="followers_count" :title="_('Followers')" formatter="formatNumberGroup" sortable)
 
-      vxe-table-column(field="view_count" :title="_('Views')" remote-sort=true formatter="formatNumberGroup" sortable)
+      vxe-table-column(field="view_count" :title="_('Views')" formatter="formatNumberGroup" sortable)
 
       vxe-table-column(field="broadcaster_type" :title="_('BroadcasterType')"
         :filters="[{label: _('Partner'), value: 'partner'}, {label: _('Affiliate'), value: 'affiliate'}, {label: _('Nothing'), value: ''}]")

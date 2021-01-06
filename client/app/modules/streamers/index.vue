@@ -31,9 +31,10 @@
       max-height="500px"
       ref="xTable1"
       :data="tableData"
-      :context-menu="{body: {options: bodyMenus}}"
+      :menu-config="{body: {options: bodyMenus}}"
       :edit-config="{trigger: 'dblclick', mode: 'cell'}"
-      @context-menu-click="contextMenuClickEvent"
+      :sort-config="{remote: true}"
+      @menu-click="contextMenuClickEvent"
       @filter-change="filterChange"
       @sort-change="sortChange"
       @checkbox-change="selectChange"
@@ -118,9 +119,9 @@
 
       vxe-table-column(field="last_stream" :title="_('Stream')" min-width="90" :formatter="formatDateAgo")
 
-      vxe-table-column(field="followers_count" :title="_('Followers')" min-width="75" remote-sort=true formatter="formatNumberGroup" sortable)
+      vxe-table-column(field="followers_count" :title="_('Followers')" min-width="75" formatter="formatNumberGroup" sortable)
 
-      vxe-table-column(field="view_count" :title="_('Views')" min-width="70" remote-sort=true formatter="formatNumberGroup" sortable)
+      vxe-table-column(field="view_count" :title="_('Views')" min-width="70" formatter="formatNumberGroup" sortable)
 
       vxe-table-column(field="broadcaster_type" :title="_('BroadcasterType')" width="88"
         :filters="[{label: _('Partner'), value: 'partner'}, {label: _('Affiliate'), value: 'affiliate'}, {label: _('Nothing'), value: ''}]")

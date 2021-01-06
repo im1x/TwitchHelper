@@ -12,12 +12,12 @@ $table-border-color: #00a8e8;
 $table-background-color: #104357;
 $table-background-color-transparent: rgba(0, 150, 207, 0.7);
 
-
-
 /*table color*/
 $vxe-table-header-background-color: $table-background-color;
 $vxe-table-border-color: #d5d5d5;
 $vxe-table-background-color: none;
+$vxe-table-body-background-color: $vxe-table-background-color;
+$vxe-table-footer-background-color: $vxe-table-background-color;
 
 $vxe-table-row-hover-background-color: none;
 
@@ -29,6 +29,9 @@ $vxe-input-border-color: $table-border-color;
 
 /*select hover background*/
 $vxe-select-option-hover-background-color: $table-background-color-transparent;
+
+/*pager*/
+$vxe-pager-background-color: transparent;
 
 @import 'vxe-table/styles/default.scss';
 
@@ -76,6 +79,7 @@ $vxe-select-option-hover-background-color: $table-background-color-transparent;
     }
   }
 }
+
 .vxe-table {
   .vxe-table--expanded {
     .vxe-table--expand-icon {

@@ -17,7 +17,7 @@ import 'bootstrap';
 
 import XEUtils from 'xe-utils'
 import VXETable from 'vxe-table';
-import EnLocat from 'vxe-table/lib/locale/lang/en.min';
+import EnLocat from 'vxe-table/lib/locale/lang/en-US';
 import VXETablePluginElement from 'vxe-table-plugin-element';
 
 Vue.use(Filters);
