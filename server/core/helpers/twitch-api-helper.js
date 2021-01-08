@@ -278,6 +278,67 @@ module.exports = {
     return result;
   },
 
+  async getLastVideoIdAndNicknameByStreamerId(userId) {
+    const responseVideo = await apiLimiter.twi800(() => {
+      return axios.get('https://api.twitch.tv/helix/videos', {
+        headers: headersCfg,
+        params: {
+          user_id: userId,
+          first: 1,
+        },
+      }).catch((error) => {
+        logger.error(error);
+      });
+    });
+    if (responseVideo) {
+      return { lastVideoId: responseVideo.data.data[0].id, nickname: responseVideo.data.data[0].user_name };
+    }
+    return '';
+  },
+
+  async getHlsUrlByVodId(vodId) {
+    const responseToken = await apiLimiter.twi800(() => {
+      return axios.get(`https://api.twitch.tv/api/vods/${vodId}/access_token`, {
+        headers: {
+          'Client-ID': twitchConfig.twitchPrivateClientId,
+        },
+      }).catch((error) => {
+          logger.error(error);
+          throw error;
+      });
+    });
+
+    const responseM3u8 = await apiLimiter.twi800(() => {
+      return axios.get(`https://usher.ttvnw.net/vod/${vodId}.m3u8`, {
+        params: {
+          nauth: responseToken.data.token,
+          nauthsig: responseToken.data.sig,
+          allow_source: true,
+          player: 'twitchweb',
+          allow_spectre: true,
+          allow_audio_only: true,
+        },
+      }).catch((error) => {
+        if (error.response.status === 403) {
+          logger.info('VOD only for subscribers');
+        } else {
+          logger.error(error);
+          throw error;
+        }
+      });
+    });
+
+    if (responseM3u8) {
+      const parser = new m3u8Parser.Parser();
+      parser.push(responseM3u8.data);
+      parser.end();
+      const parsedM3u8 = parser.manifest;
+      return parsedM3u8.playlists[0].uri;
+    }
+
+    return '';
+  },
+
   async splitterDelayer(func, param, size, delay) {
     let timeoutPromise;
     if (delay) {

@@ -32,6 +32,10 @@ const StreamersSchema = new Schema({
     type: Boolean,
     default: true,
   },
+  allowMonitoring: {
+    type: Boolean,
+    default: false,
+  },
   display_name: {
     type: String,
   },

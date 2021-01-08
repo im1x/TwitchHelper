@@ -9,6 +9,7 @@ const dbQuery = require('./dbQuery');
 const recommendations = require('./recommendations');
 const schedule = require('./schedule');
 const twitchHelper = require('./helpers/twitch-api-helper');
+const events = require('./events');
 const serviceStreamers = require('./services').get('streamers');
 const Context = require('./context');
 
@@ -36,6 +37,7 @@ agenda.define('refreshAllStreamersStatus', async (job) => {
     const streamers = await twitchHelper.splitterDelayer(
       twitchHelper.getStreamsStatusById.bind(twitchHelper), streamersIds, 100,
     );
+    await events.checkForUpdatesStreamersStatus(streamers);
     await dbQuery.updateStreamers(streamers);
     serviceStreamers.notifyModelChanges(ctxStreamers, 'refreshAllStreamersStatus');
     // skip streamer if going offline during show

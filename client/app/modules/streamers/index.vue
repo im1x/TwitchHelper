@@ -113,6 +113,8 @@
 
       vxe-table-column(field="allowQueue" :title="_('QueueDot')" width="65" :cell-render="{name: 'ElSwitch'}")
 
+      vxe-table-column(field="allowMonitoring" :title="_('MonitoringDot')" width="65" :cell-render="{name: 'ElSwitch'}")
+
       vxe-table-column(field="tags" :title="_('Tags')" min-width="115"
         :edit-render="{name: 'ElSelect', options: tagsList, props: {clearable: true, multiple: true, placeholder: _('Choose') }}"
         :filters="[{data: []}]" :filter-render="{name: 'ElSelect', options: tagsList, props: {multiple: true, placeholder: _('Choose') }}")
