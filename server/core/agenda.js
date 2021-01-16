@@ -37,8 +37,11 @@ agenda.define('refreshAllStreamersStatus', async (job) => {
     const streamers = await twitchHelper.splitterDelayer(
       twitchHelper.getStreamsStatusById.bind(twitchHelper), streamersIds, 100,
     );
+    logger.error('------------- 11 START checkForUpdatesStreamersStatus -------------');
     await events.checkForUpdatesStreamersStatus(streamers);
+    logger.error('------------- 12 START dbQuery.updateStreamers -------------');
     await dbQuery.updateStreamers(streamers);
+    logger.error('------------- 13 END -------------');
     serviceStreamers.notifyModelChanges(ctxStreamers, 'refreshAllStreamersStatus');
     // skip streamer if going offline during show
     schedule.checkCurrentStreamOnline();

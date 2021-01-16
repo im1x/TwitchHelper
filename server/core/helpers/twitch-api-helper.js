@@ -3,10 +3,19 @@
 const axios = require('axios');
 const m3u8Parser = require('m3u8-parser');
 const _ = require('lodash');
+const rax = require('retry-axios');
+const util = require('util');
 const apiLimiter = require('../api-limiter');
 const dbQuery = require('../dbQuery');
 
+
 const logger = require('../logger');
+
+const axiosRetry = axios.create();
+axiosRetry.defaults.raxConfig = {
+  instance: axiosRetry,
+};
+const interceptorId = rax.attach(axiosRetry);
 
 let twitchConfig = null;
 
@@ -278,9 +287,9 @@ module.exports = {
     return result;
   },
 
-  async getLastVideoIdAndNicknameByStreamerId(userId) {
+  async getLastVideoIdByStreamerId(userId) {
     const responseVideo = await apiLimiter.twi800(() => {
-      return axios.get('https://api.twitch.tv/helix/videos', {
+      return axiosRetry.get('https://api.twitch.tv/helix/videos', {
         headers: headersCfg,
         params: {
           user_id: userId,
@@ -291,28 +300,47 @@ module.exports = {
       });
     });
     if (responseVideo) {
-      return { lastVideoId: responseVideo.data.data[0].id, nickname: responseVideo.data.data[0].user_name };
+      return responseVideo.data.data[0].id;
     }
     return '';
   },
 
   async getHlsUrlByVodId(vodId) {
-    const responseToken = await apiLimiter.twi800(() => {
-      return axios.get(`https://api.twitch.tv/api/vods/${vodId}/access_token`, {
+/*    const responseToken = await apiLimiter.twi800(() => {
+      return axiosRetry.get(`https://api.twitch.tv/api/vods/${vodId}/access_token`, {
         headers: {
           'Client-ID': twitchConfig.twitchPrivateClientId,
         },
       }).catch((error) => {
-          logger.error(error);
-          throw error;
+        logger.error(error);
+        throw error;
+      });
+    });*/
+
+    const responseToken = await apiLimiter.twi800(() => {
+      return axiosRetry({
+        url: 'https://gql.twitch.tv/gql',
+        method: 'post',
+        headers: {
+          'Client-ID': twitchConfig.twitchPrivateClientId,
+        },
+        data: {"operationName":"PlaybackAccessToken_Template","query":"query PlaybackAccessToken_Template($login: String!, $isLive: Boolean!, $vodID: ID!, $isVod: Boolean!, $playerType: String!) {  streamPlaybackAccessToken(channelName: $login, params: {platform: \"web\", playerBackend: \"mediaplayer\", playerType: $playerType}) @include(if: $isLive) {    value    signature    __typename  }  videoPlaybackAccessToken(id: $vodID, params: {platform: \"web\", playerBackend: \"mediaplayer\", playerType: $playerType}) @include(if: $isVod) {    value    signature    __typename  }}","variables":{"isLive":false,"login":"","isVod":true,"vodID": vodId+"","playerType":"site"}},
+      }).catch((error) => {
+        logger.error(error);
+        throw error;
       });
     });
 
+    const accessToken = responseToken.data.data.videoPlaybackAccessToken;
+    logger.info(util.inspect(accessToken, false, null, true));
+
     const responseM3u8 = await apiLimiter.twi800(() => {
-      return axios.get(`https://usher.ttvnw.net/vod/${vodId}.m3u8`, {
+      return axiosRetry.get(`https://usher.ttvnw.net/vod/${vodId}.m3u8`, {
         params: {
-          nauth: responseToken.data.token,
-          nauthsig: responseToken.data.sig,
+          //nauth: responseToken.data.token,
+          //nauthsig: responseToken.data.sig,
+          nauth: accessToken.value,
+          nauthsig: accessToken.signature,
           allow_source: true,
           player: 'twitchweb',
           allow_spectre: true,

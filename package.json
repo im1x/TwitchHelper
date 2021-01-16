@@ -94,6 +94,7 @@
     "pug-plain-loader": "^1.1.0",
     "raw-loader": "^4.0.2",
     "require-webpack-compat": "^3.0.0",
+    "retry-axios": "^2.4.0",
     "serve-favicon": "^2.5.0",
     "socket.io": "^2.4.0",
     "stylus": "^0.54.8",

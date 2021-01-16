@@ -15,11 +15,12 @@ module.exports = {
     });
 
     if (startStream.length > 0) {
-      this.emitStartStream(_.map(startStream, '_id'));
+      logger.error(`------------- start emitStartStream ${startStream.length}-------------`);
+      this.emitStartStream(startStream);
     }
   },
 
-  emitStartStream(ids) {
-    twitchStatusHelper.getLastVodHlsUrlByStreamId(ids);
+  emitStartStream(streamers) {
+    twitchStatusHelper.getLastVodHlsUrlByStreamers(streamers);
   },
 };

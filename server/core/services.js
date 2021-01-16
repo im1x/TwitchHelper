@@ -133,7 +133,7 @@ class Services extends EventEmitter {
             const ctx = Context.CreateFromREST(service, action, app, req, res);
             logger.debug(`Request via REST '${service.namespace}/${action.name}' (ID: ${ctx.id}) ${util.inspect(ctx.params, false, null, true) }`);
             // eslint-disable-next-line no-template-curly-in-string
-            console.time(`REST request ${action.name}`);
+            console.time(`REST request ${action.name} ${req.id}`);
             self.emit('request', ctx);
 
             const cacheKey = service.getCacheKey(action.name, ctx.params);
@@ -162,7 +162,7 @@ class Services extends EventEmitter {
 
               .then(() => {
                 self.emit('response', ctx);
-                console.timeEnd(`REST request ${action.name}`);
+                console.timeEnd(`REST request ${action.name} ${req.id}`);
                 // logger.debug("Response time:", ctx.responseTime(), "ms");
               });
           };
@@ -173,7 +173,7 @@ class Services extends EventEmitter {
                 const ctx = Context.CreateFromREST(service, action, app, req, res);
                 logger.debug(`Request via REST '${service.namespace}/${action.name}' (ID: ${ctx.id}) ${util.inspect(ctx.params, false, null, true) }`);
                 // eslint-disable-next-line no-template-curly-in-string
-                console.time(`REST request ${action.name}`);
+                console.time(`REST request ${action.name} ${req.id}`);
                 self.emit('request', ctx);
 
                 Promise.resolve()
@@ -201,7 +201,7 @@ class Services extends EventEmitter {
 
                   .then(() => {
                     self.emit('response', ctx);
-                    console.timeEnd(`REST request ${action.name}`);
+                    console.timeEnd(`REST request ${action.name} ${req.id}`);
                     // logger.debug("Response time:", ctx.responseTime(), "ms");
                   });
               },
