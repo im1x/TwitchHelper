@@ -15,7 +15,7 @@ module.exports = {
     });
 
     if (startStream.length > 0) {
-      logger.error(`------------- start emitStartStream ${startStream.length}-------------`);
+      logger.info(`------------- start emitStartStream ${startStream.length}-------------`);
       this.emitStartStream(startStream);
     }
   },

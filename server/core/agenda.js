@@ -3,6 +3,7 @@
 const moment = require('moment');
 const chalk = require('chalk');
 const Agenda = require('agenda');
+const util = require('util');
 const config = require('../config');
 const logger = require('./logger');
 const dbQuery = require('./dbQuery');
@@ -37,16 +38,18 @@ agenda.define('refreshAllStreamersStatus', async (job) => {
     const streamers = await twitchHelper.splitterDelayer(
       twitchHelper.getStreamsStatusById.bind(twitchHelper), streamersIds, 100,
     );
-    logger.error('------------- 11 START checkForUpdatesStreamersStatus -------------');
-    await events.checkForUpdatesStreamersStatus(streamers);
-    logger.error('------------- 12 START dbQuery.updateStreamers -------------');
-    await dbQuery.updateStreamers(streamers);
-    logger.error('------------- 13 END -------------');
-    serviceStreamers.notifyModelChanges(ctxStreamers, 'refreshAllStreamersStatus');
-    // skip streamer if going offline during show
-    schedule.checkCurrentStreamOnline();
-    // if all streamers offline we need trigger it for auto add streamers
-    schedule.addTaskIfNeed();
+    if (streamers.length !== 0) {
+      logger.info('------------- 11 START checkForUpdatesStreamersStatus -------------');
+      await events.checkForUpdatesStreamersStatus(streamers);
+      logger.info('------------- 12 START dbQuery.updateStreamers -------------');
+      await dbQuery.updateStreamers(streamers);
+      logger.info('------------- 13 END -------------');
+      serviceStreamers.notifyModelChanges(ctxStreamers, 'refreshAllStreamersStatus');
+      // skip streamer if going offline during show
+      schedule.checkCurrentStreamOnline();
+      // if all streamers offline we need trigger it for auto add streamers
+      schedule.addTaskIfNeed();
+    }
     console.timeEnd('refreshAllStreamersStatus');
   } catch (error) {
     logger.error('Job running exception!');

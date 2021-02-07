@@ -39,7 +39,7 @@ module.exports = {
         'Authorization': `OAuth ${twitchConfig.accessToken}`,
       },
     }).catch((error) => {
-      logger.error(error);
+      logger.error(`Request: isTokenValid Error: ${error}`);
       throw error;
     });
 
@@ -53,7 +53,7 @@ module.exports = {
           'Client-ID': twitchConfig.twitchPrivateClientId,
         },
       }).catch((error) => {
-        logger.error(error);
+        logger.error(`Request: getHlsUrlByChannel-responseToken Error: ${error}`);
         throw error;
       });
     });
@@ -66,7 +66,7 @@ module.exports = {
           allow_source: true,
         },
       }).catch((error) => {
-        logger.error(error);
+        logger.error(`Request: getHlsUrlByChannel-responseM3u8 Error: ${error}`);
         throw error;
       });
     });
@@ -117,8 +117,7 @@ module.exports = {
         headers: headersCfg,
         params: parameters,
       }).catch((error) => {
-        logger.error('getUsers');
-        logger.error(error);
+        logger.error(`Request: getUsers Error: ${error}`);
       });
     });
 
@@ -148,7 +147,7 @@ module.exports = {
         headers: headersCfg,
         params: parameters,
       }).catch((error) => {
-        logger.error(error);
+        logger.error(`Request: getStreams Error: ${error}`);
       });
     });
     if (responseStreams) {
@@ -160,20 +159,22 @@ module.exports = {
   async getStreamsStatusById(ids) {
     return this.getStreamsById(ids).then((streams) => {
       const streamsResult = [];
-      _.forEach(ids, (id) => {
-        let current;
-        current = _.find(streams, { user_id: id + '' });
-        if (current) {
-          current.isOnline = true;
-          current.last_stream = new Date();
-        } else {
-          current = {};
-          current.isOnline = false;
-          current.viewer_count = 0;
-        }
-        current._id = id;
-        streamsResult.push(current);
-      });
+      if (streams) {
+        _.forEach(ids, (id) => {
+          let current;
+          current = _.find(streams, { user_id: id + '' });
+          if (current) {
+            current.isOnline = true;
+            current.last_stream = new Date();
+          } else {
+            current = {};
+            current.isOnline = false;
+            current.viewer_count = 0;
+          }
+          current._id = id;
+          streamsResult.push(current);
+        });
+      }
       return streamsResult;
     });
   },
@@ -187,7 +188,7 @@ module.exports = {
           first: 1,
         },
       }).catch((error) => {
-        logger.error(error);
+        logger.error(`Request: getFollowersCountById Error: ${error}`);
       });
     });
     if (responseFollowers) {
@@ -262,7 +263,7 @@ module.exports = {
         },
       })
         .catch((error) => {
-          logger.error(error);
+          logger.error(`Request: getClipInfo Error: ${error}`);
           throw error;
         });
     });
@@ -296,7 +297,7 @@ module.exports = {
           first: 1,
         },
       }).catch((error) => {
-        logger.error(error);
+        logger.error(`Request: getLastVideoIdByStreamerId Error: ${error}`);
       });
     });
     if (responseVideo) {
@@ -326,8 +327,7 @@ module.exports = {
         },
         data: {"operationName":"PlaybackAccessToken_Template","query":"query PlaybackAccessToken_Template($login: String!, $isLive: Boolean!, $vodID: ID!, $isVod: Boolean!, $playerType: String!) {  streamPlaybackAccessToken(channelName: $login, params: {platform: \"web\", playerBackend: \"mediaplayer\", playerType: $playerType}) @include(if: $isLive) {    value    signature    __typename  }  videoPlaybackAccessToken(id: $vodID, params: {platform: \"web\", playerBackend: \"mediaplayer\", playerType: $playerType}) @include(if: $isVod) {    value    signature    __typename  }}","variables":{"isLive":false,"login":"","isVod":true,"vodID": vodId+"","playerType":"site"}},
       }).catch((error) => {
-        logger.error(error);
-        throw error;
+        logger.error(`Request: getHlsUrlByVodId-gql Error: ${error}`);
       });
     });
 
@@ -350,8 +350,7 @@ module.exports = {
         if (error.response.status === 403) {
           logger.info('VOD only for subscribers');
         } else {
-          logger.error(error);
-          throw error;
+          logger.error(`Request: getHlsUrlByVodId-usher Error: ${error}`);
         }
       });
     });
