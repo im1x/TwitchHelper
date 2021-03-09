@@ -39,11 +39,11 @@ agenda.define('refreshAllStreamersStatus', async (job) => {
       twitchHelper.getStreamsStatusById.bind(twitchHelper), streamersIds, 100,
     );
     if (streamers.length !== 0) {
-      logger.info('------------- 11 START checkForUpdatesStreamersStatus -------------');
-      await events.checkForUpdatesStreamersStatus(streamers);
-      logger.info('------------- 12 START dbQuery.updateStreamers -------------');
+      //logger.info('------------- 11 START checkForUpdatesStreamersStatus -------------');
+      //await events.checkForUpdatesStreamersStatus(streamers);
+      //logger.info('------------- 12 START dbQuery.updateStreamers -------------');
       await dbQuery.updateStreamers(streamers);
-      logger.info('------------- 13 END -------------');
+      //logger.info('------------- 13 END -------------');
       serviceStreamers.notifyModelChanges(ctxStreamers, 'refreshAllStreamersStatus');
       // skip streamer if going offline during show
       schedule.checkCurrentStreamOnline();
