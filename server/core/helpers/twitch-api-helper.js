@@ -47,23 +47,18 @@ module.exports = {
   },
 
   async getHlsUrlByChannel(channel, quality) {
-    const responseToken = await apiLimiter.twi800(() => {
-      return axios.get(`https://api.twitch.tv/api/channels/${channel.toLowerCase()}/access_token?platform="_"`, {
-        headers: {
-          'Client-ID': twitchConfig.twitchPrivateClientId,
-        },
-      }).catch((error) => {
-        logger.error(`Request: getHlsUrlByChannel-responseToken Error: ${error}`);
-        throw error;
-      });
-    });
+
+    const accessToken = await this.getPlaybackAccessToken(true, channel.toLowerCase());
 
     const responseM3u8 = await apiLimiter.twi800(() => {
-      return axios.get(`http://usher.twitch.tv/api/channel/hls/${channel.toLowerCase()}.m3u8`, {
+      return axiosRetry.get(`http://usher.twitch.tv/api/channel/hls/${channel.toLowerCase()}.m3u8`, {
         params: {
-          token: responseToken.data.token,
-          sig: responseToken.data.sig,
+          token: accessToken.value,
+          sig: accessToken.signature,
           allow_source: true,
+          player: 'twitchweb',
+          allow_spectre: true,
+          allow_audio_only: true,
         },
       }).catch((error) => {
         logger.error(`Request: getHlsUrlByChannel-responseM3u8 Error: ${error}`);
@@ -306,18 +301,7 @@ module.exports = {
     return '';
   },
 
-  async getHlsUrlByVodId(vodId) {
-/*    const responseToken = await apiLimiter.twi800(() => {
-      return axiosRetry.get(`https://api.twitch.tv/api/vods/${vodId}/access_token`, {
-        headers: {
-          'Client-ID': twitchConfig.twitchPrivateClientId,
-        },
-      }).catch((error) => {
-        logger.error(error);
-        throw error;
-      });
-    });*/
-
+  async getPlaybackAccessToken(isLive, channelOrVodId) {
     const responseToken = await apiLimiter.twi800(() => {
       return axiosRetry({
         url: 'https://gql.twitch.tv/gql',
@@ -325,20 +309,21 @@ module.exports = {
         headers: {
           'Client-ID': twitchConfig.twitchPrivateClientId,
         },
-        data: {"operationName":"PlaybackAccessToken_Template","query":"query PlaybackAccessToken_Template($login: String!, $isLive: Boolean!, $vodID: ID!, $isVod: Boolean!, $playerType: String!) {  streamPlaybackAccessToken(channelName: $login, params: {platform: \"web\", playerBackend: \"mediaplayer\", playerType: $playerType}) @include(if: $isLive) {    value    signature    __typename  }  videoPlaybackAccessToken(id: $vodID, params: {platform: \"web\", playerBackend: \"mediaplayer\", playerType: $playerType}) @include(if: $isVod) {    value    signature    __typename  }}","variables":{"isLive":false,"login":"","isVod":true,"vodID": vodId+"","playerType":"site"}},
+        data: {"operationName":"PlaybackAccessToken_Template","query":"query PlaybackAccessToken_Template($login: String!, $isLive: Boolean!, $vodID: ID!, $isVod: Boolean!, $playerType: String!) {  streamPlaybackAccessToken(channelName: $login, params: {platform: \"web\", playerBackend: \"mediaplayer\", playerType: $playerType}) @include(if: $isLive) {    value    signature    __typename  }  videoPlaybackAccessToken(id: $vodID, params: {platform: \"web\", playerBackend: \"mediaplayer\", playerType: $playerType}) @include(if: $isVod) {    value    signature    __typename  }}","variables":{"isLive":isLive,"login": isLive ? channelOrVodId+"" : "","isVod":!isLive,"vodID": isLive ? "" : vodId+"","playerType":"site"}},
       }).catch((error) => {
-        logger.error(`Request: getHlsUrlByVodId-gql Error: ${error}`);
+        logger.error(`Request: getPlaybackAccessToken-gql Error: ${error}`);
       });
     });
+    return isLive ? responseToken.data.data.streamPlaybackAccessToken : responseToken.data.data.videoPlaybackAccessToken;
+  },
 
-    const accessToken = responseToken.data.data.videoPlaybackAccessToken;
-    logger.info(util.inspect(accessToken, false, null, true));
+  async getHlsUrlByVodId(vodId) {
+
+    const accessToken = await this.getPlaybackAccessToken(false, vodId);
 
     const responseM3u8 = await apiLimiter.twi800(() => {
       return axiosRetry.get(`https://usher.ttvnw.net/vod/${vodId}.m3u8`, {
         params: {
-          //nauth: responseToken.data.token,
-          //nauthsig: responseToken.data.sig,
           nauth: accessToken.value,
           nauthsig: accessToken.signature,
           allow_source: true,

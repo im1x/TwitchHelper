@@ -3,41 +3,47 @@
     .menu
       .title {{ "General" | i18n }}
       ul
-        router-link(tag="li", to="/")
-          a(:title="_('Queue')")
-            span.icon
-              i.fa.fa-stream
-            span.label {{ "Queue" | i18n }}
+        router-link(to="/")
+          li
+            a(:title="_('Queue')")
+              span.icon
+                i.fa.fa-stream
+              span.label {{ "Queue" | i18n }}
 
-        router-link(tag="li", to="/recommendations")
-          a(:title="_('Recommendations')")
-            span.icon
-              i.fa.fa-list-alt
-            span.label {{ "Recommendations" | i18n }}
+        router-link(to="/recommendations")
+          li
+            a(:title="_('Recommendations')")
+              span.icon
+                i.fa.fa-list-alt
+              span.label {{ "Recommendations" | i18n }}
 
-        router-link(tag="li", to="/marquee")
-          a(:title="_('MarqueeText')")
-            span.icon
-              i.fa.fa-arrow-left
-            span.label {{ "MarqueeText" | i18n }}
+        router-link(to="/marquee")
+          li
+            a(:title="_('MarqueeText')")
+              span.icon
+                i.fa.fa-arrow-left
+              span.label {{ "MarqueeText" | i18n }}
 
-        router-link(tag="li", to="/streamers")
-          a(:title="_('Streamers')")
-            span.icon
-              i.fa.fa-tasks
-            span.label {{ "Streamers" | i18n }}
+        router-link(to="/streamers")
+          li
+            a(:title="_('Streamers')")
+              span.icon
+                i.fa.fa-tasks
+              span.label {{ "Streamers" | i18n }}
 
-        router-link(tag="li", to="/streamerscheck")
-          a(:title="_('StreamersForCheck')")
-            span.icon
-              i.fa.fa-list
-            span.label {{ "StreamersForCheck" | i18n }}
+        router-link(to="/streamerscheck")
+          li
+            a(:title="_('StreamersForCheck')")
+              span.icon
+                i.fa.fa-list
+              span.label {{ "StreamersForCheck" | i18n }}
 
-        router-link(tag="li", to="/obs")
-          a(:title="_('ObsControl')")
-            span.icon
-              i.fa.fa-cogs
-            span.label {{ "ObsControl" | i18n }}
+        router-link(to="/obs")
+          li
+            a(:title="_('ObsControl')")
+              span.icon
+                i.fa.fa-cogs
+              span.label {{ "ObsControl" | i18n }}
 
       //.title {{ "Profile" | i18n }}
       //ul

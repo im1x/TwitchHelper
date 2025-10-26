@@ -47,7 +47,7 @@ module.exports = {
   test: false,
 
   db: {
-    uri: process.env.MONGO_URI || `mongodb://localhost/${pkg.config.dbName}-dev`,
+    uri: process.env.MONGO_URI || `mongodb://127.0.0.1:27017/${pkg.config.dbName}-dev`,
     options: {
       user: '',
       pass: '',

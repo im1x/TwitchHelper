@@ -29,6 +29,7 @@ module.exports = {
 
   // Actions of service
   actions: {
+
     /**
      * 	Get the value of the qwe.
      *

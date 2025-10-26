@@ -44,7 +44,7 @@ module.exports = {
   setVideoSource(url) {
     obs.sendCallback('SetSourceSettings', {
       sourceName: obsConfig.scenes.main.elements.videoPlayer,
-      sourceSettings: { input: url },
+      sourceSettings: { input: `http://localhost:7891/api/proxy/ad?url=${url}` },
     }, (error, data) => {
       if (error) {
         console.log(error);
@@ -53,7 +53,6 @@ module.exports = {
     });
 
     this.disableAllVideoSourcesExceptOne(obsConfig.scenes.main.elements.videoPlayer);
-
   },
 
   setYouTubeSource(id) {

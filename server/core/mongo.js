@@ -18,7 +18,7 @@ module.exports = function () {
     logger.info(`Connecting to Mongo ${config.db.uri}...`);
     db = mongoose.connect(config.db.uri, config.db.options, (err) => {
       if (err) {
-        logger.error('Could not connect to MongoDB!');
+        logger.error('Could not connect to MongoDB! 1');
         return logger.error(err);
       }
 
@@ -34,7 +34,7 @@ module.exports = function () {
         return;
       }
 
-      logger.error('Could not connect to MongoDB!');
+      logger.error('Could not connect to MongoDB! 2');
       return logger.error(err);
     });
 

@@ -44,7 +44,7 @@ module.exports = function (app, db) {
   services.registerRoutes(app, db);
 
   // Handle Graphql request
-  require("./graphql")(app, db);
+  //require("./graphql")(app, db);
 
   // Handle errors
   require('./errors')(app, db);

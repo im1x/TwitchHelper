@@ -1,29 +1,25 @@
-# twitch_helper-web
+# Twitch Streaming Automation System (Archived)
 
-## Project setup
-```
-npm install
-```
+> ⚠️ **Note: This is an archived, legacy project**  
+> This repository contains outdated code that is no longer maintained or supported. It's preserved for historical reference only.
 
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
+A system for automated and semi-automated Twitch streaming that manages broadcast content through OBS (Open Broadcaster Software) remote control.
 
-### Compiles and minifies for production
-```
-npm run build
-```
+## Overview
 
-### Run your tests
-```
-npm run test
-```
+This service was designed to create informational Twitch streams with dynamic content including:
 
-### Lints and fixes files
-```
-npm run lint
-```
+- Display of other Twitch streams, videos, clips, or photo slideshows
+- Lists of popular/interesting news items
+- Two scrolling news tickers with admin-curated content
+- Real-time monitoring of Twitch channel statuses from the database
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+## Tech Stack
+
+- **Backend**: Node.js
+- **Frontend**: Vue.js
+- **Database**: MongoDB
+
+## Disclaimer
+
+This project was developed years ago and represents outdated approaches and dependencies. The code is provided as-is without any maintenance or support.

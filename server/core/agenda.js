@@ -21,6 +21,7 @@ const agenda = new Agenda({
   db: {
     address: config.db.uri,
     collection: 'agendaJobs',
+    options: { useUnifiedTopology: true },
   },
   processEvery: config.agendaTimer || 'one minute',
 });
