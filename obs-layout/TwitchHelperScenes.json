@@ -1,0 +1,915 @@
+{
+  "AuxAudioDevice1": {
+    "balance": 0.5,
+    "deinterlace_field_order": 0,
+    "deinterlace_mode": 0,
+    "enabled": true,
+    "flags": 0,
+    "hotkeys": {
+      "libobs.mute": [],
+      "libobs.push-to-mute": [],
+      "libobs.push-to-talk": [],
+      "libobs.unmute": []
+    },
+    "id": "wasapi_input_capture",
+    "mixers": 255,
+    "monitoring_type": 0,
+    "muted": false,
+    "name": "Mic/Aux",
+    "prev_ver": 419430408,
+    "private_settings": {},
+    "push-to-mute": false,
+    "push-to-mute-delay": 0,
+    "push-to-talk": false,
+    "push-to-talk-delay": 0,
+    "settings": {
+      "device_id": "{0.0.1.00000000}.{f1240fb3-9ca9-4acd-a649-80b02f08c208}",
+      "use_device_timing": false
+    },
+    "sync": 0,
+    "versioned_id": "wasapi_input_capture",
+    "volume": 1.0
+  },
+  "DesktopAudioDevice1": {
+    "balance": 0.5,
+    "deinterlace_field_order": 0,
+    "deinterlace_mode": 0,
+    "enabled": true,
+    "flags": 0,
+    "hotkeys": {
+      "libobs.mute": [],
+      "libobs.push-to-mute": [],
+      "libobs.push-to-talk": [],
+      "libobs.unmute": []
+    },
+    "id": "wasapi_output_capture",
+    "mixers": 255,
+    "monitoring_type": 2,
+    "muted": true,
+    "name": "Устройство воспроизведения",
+    "prev_ver": 419430408,
+    "private_settings": {},
+    "push-to-mute": false,
+    "push-to-mute-delay": 0,
+    "push-to-talk": false,
+    "push-to-talk-delay": 0,
+    "settings": {
+      "device_id": "default"
+    },
+    "sync": 0,
+    "versioned_id": "wasapi_output_capture",
+    "volume": 0.0
+  },
+  "current_program_scene": "main",
+  "current_scene": "main",
+  "current_transition": "Затухание",
+  "groups": [],
+  "modules": {
+    "auto-scene-switcher": {
+      "active": false,
+      "interval": 300,
+      "non_matching_scene": "",
+      "switch_if_not_matching": false,
+      "switches": []
+    },
+    "captions": {
+      "enabled": false,
+      "lang_id": 1049,
+      "provider": "mssapi",
+      "source": ""
+    },
+    "output-timer": {
+      "autoStartRecordTimer": false,
+      "autoStartStreamTimer": false,
+      "pauseRecordTimer": false,
+      "recordTimerHours": 0,
+      "recordTimerMinutes": 0,
+      "recordTimerSeconds": 30,
+      "streamTimerHours": 0,
+      "streamTimerMinutes": 0,
+      "streamTimerSeconds": 30
+    },
+    "scripts-tool": []
+  },
+  "name": "TwitchHelperScenes",
+  "preview_locked": false,
+  "quick_transitions": [
+    {
+      "duration": 300,
+      "fade_to_black": false,
+      "hotkeys": [],
+      "id": 1,
+      "name": "Обрезка"
+    },
+    {
+      "duration": 300,
+      "fade_to_black": false,
+      "hotkeys": [],
+      "id": 2,
+      "name": "Затухание"
+    }
+  ],
+  "saved_projectors": [],
+  "scaling_enabled": false,
+  "scaling_level": 0,
+  "scaling_off_x": 0.0,
+  "scaling_off_y": 0.0,
+  "scene_order": [
+    {
+      "name": "main"
+    },
+    {
+      "name": "technicalScreen"
+    }
+  ],
+  "sources": [
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "libobs.mute": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "libobs.unmute": []
+      },
+      "id": "browser_source",
+      "mixers": 255,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "Браузер 2",
+      "prev_ver": 419430408,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "url": "https://media.giphy.com/media/jtd6dzbJuEGYnP9QWv/giphy.gif"
+      },
+      "sync": 0,
+      "versioned_id": "browser_source",
+      "volume": 1.0
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "libobs.mute": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "libobs.unmute": []
+      },
+      "id": "browser_source",
+      "mixers": 255,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "Браузер",
+      "prev_ver": 419430408,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "height": 70,
+        "restart_when_active": true,
+        "url": "http://localhost:7891/#/pub/marqueelinesgsap",
+        "width": 905
+      },
+      "sync": 0,
+      "versioned_id": "browser_source",
+      "volume": 1.0
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "libobs.mute": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "libobs.unmute": []
+      },
+      "id": "browser_source",
+      "mixers": 255,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "Info",
+      "prev_ver": 419430408,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "fps": 60,
+        "fps_custom": false,
+        "height": 135,
+        "restart_when_active": true,
+        "url": "http://localhost:7891/#/pub/info",
+        "width": 1450
+      },
+      "sync": 0,
+      "versioned_id": "browser_source",
+      "volume": 1.0
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {},
+      "id": "color_source",
+      "mixers": 0,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "background",
+      "prev_ver": 419430408,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {},
+      "sync": 0,
+      "versioned_id": "color_source",
+      "volume": 1.0
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {},
+      "id": "image_source",
+      "mixers": 0,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "picture",
+      "prev_ver": 419430408,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "file": "DdI6RxVX0AAkc9h.jpg"
+      },
+      "sync": 0,
+      "versioned_id": "image_source",
+      "volume": 1.0
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {},
+      "id": "color_source",
+      "mixers": 0,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "Фоновый цвет",
+      "prev_ver": 419430408,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "color": 4288610237,
+        "height": 720,
+        "width": 1280
+      },
+      "sync": 0,
+      "versioned_id": "color_source",
+      "volume": 1.0
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": [],
+        "libobs.hide_scene_item.Info": [],
+        "libobs.hide_scene_item.Marquee": [],
+        "libobs.hide_scene_item.Recommendations": [],
+        "libobs.hide_scene_item.Slideshow": [],
+        "libobs.hide_scene_item.VideoPlayer": [],
+        "libobs.hide_scene_item.YouTube": [],
+        "libobs.hide_scene_item.Браузер": [],
+        "libobs.hide_scene_item.Браузер 2": [],
+        "libobs.hide_scene_item.Фоновый цвет": [],
+        "libobs.show_scene_item.Info": [],
+        "libobs.show_scene_item.Marquee": [],
+        "libobs.show_scene_item.Recommendations": [],
+        "libobs.show_scene_item.Slideshow": [],
+        "libobs.show_scene_item.VideoPlayer": [],
+        "libobs.show_scene_item.YouTube": [],
+        "libobs.show_scene_item.Браузер": [],
+        "libobs.show_scene_item.Браузер 2": [],
+        "libobs.show_scene_item.Фоновый цвет": []
+      },
+      "id": "scene",
+      "mixers": 0,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "main",
+      "prev_ver": 419430408,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "custom_size": false,
+        "id_counter": 23,
+        "items": [
+          {
+            "align": 5,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_align": 0,
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "id": 11,
+            "locked": false,
+            "name": "Фоновый цвет",
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "private_settings": {},
+            "rot": 0.0,
+            "scale": {
+              "x": 1.5,
+              "y": 1.5
+            },
+            "scale_filter": "disable",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_align": 0,
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "id": 20,
+            "locked": false,
+            "name": "Info",
+            "pos": {
+              "x": 0.0,
+              "y": 835.0
+            },
+            "private_settings": {
+              "color": "#550ebfe9",
+              "color-preset": 1
+            },
+            "rot": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "scale_filter": "disable",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_align": 0,
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "id": 19,
+            "locked": false,
+            "name": "Recommendations",
+            "pos": {
+              "x": 1484.0,
+              "y": 6.08331298828125
+            },
+            "private_settings": {
+              "color": "#55ffd700",
+              "color-preset": 1
+            },
+            "rot": 0.0,
+            "scale": {
+              "x": 0.99090909957885742,
+              "y": 0.99166667461395264
+            },
+            "scale_filter": "disable",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_align": 0,
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "id": 9,
+            "locked": false,
+            "name": "Marquee",
+            "pos": {
+              "x": -486.0,
+              "y": 970.0
+            },
+            "private_settings": {
+              "color": "",
+              "color-preset": 4
+            },
+            "rot": 0.0,
+            "scale": {
+              "x": 1.5,
+              "y": 1.5
+            },
+            "scale_filter": "disable",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "bounds": {
+              "x": 1484.0,
+              "y": 835.0
+            },
+            "bounds_align": 0,
+            "bounds_type": 2,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "id": 18,
+            "locked": false,
+            "name": "Slideshow",
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "private_settings": {
+              "color": "#55ec6d38",
+              "color-preset": 1
+            },
+            "rot": 0.0,
+            "scale": {
+              "x": 0.79062497615814209,
+              "y": 0.7907407283782959
+            },
+            "scale_filter": "disable",
+            "visible": false
+          },
+          {
+            "align": 5,
+            "bounds": {
+              "x": 1484.0,
+              "y": 835.0
+            },
+            "bounds_align": 0,
+            "bounds_type": 2,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "id": 7,
+            "locked": false,
+            "name": "VideoPlayer",
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "private_settings": {
+              "color": "#559147ff",
+              "color-preset": 1
+            },
+            "rot": 0.0,
+            "scale": {
+              "x": 0.79062497615814209,
+              "y": 0.7907407283782959
+            },
+            "scale_filter": "disable",
+            "visible": false
+          },
+          {
+            "align": 5,
+            "bounds": {
+              "x": 1484.0,
+              "y": 835.0
+            },
+            "bounds_align": 0,
+            "bounds_type": 2,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "id": 16,
+            "locked": false,
+            "name": "YouTube",
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "private_settings": {
+              "color": "#55ff0000",
+              "color-preset": 1
+            },
+            "rot": 0.0,
+            "scale": {
+              "x": 0.79062497615814209,
+              "y": 0.7907407283782959
+            },
+            "scale_filter": "disable",
+            "visible": false
+          },
+          {
+            "align": 5,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_align": 0,
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "id": 22,
+            "locked": false,
+            "name": "Браузер",
+            "pos": {
+              "x": -24.0,
+              "y": 870.0
+            },
+            "private_settings": {},
+            "rot": 0.0,
+            "scale": {
+              "x": 1.5104972124099731,
+              "y": 1.5099999904632568
+            },
+            "scale_filter": "disable",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_align": 0,
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "id": 23,
+            "locked": false,
+            "name": "Браузер 2",
+            "pos": {
+              "x": 700.0,
+              "y": 296.0
+            },
+            "private_settings": {},
+            "rot": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "scale_filter": "disable",
+            "visible": true
+          }
+        ]
+      },
+      "sync": 0,
+      "versioned_id": "scene",
+      "volume": 1.0
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "MediaSource.Pause": [],
+        "MediaSource.Play": [],
+        "MediaSource.Restart": [],
+        "MediaSource.Stop": [],
+        "libobs.mute": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "libobs.unmute": []
+      },
+      "id": "ffmpeg_source",
+      "mixers": 255,
+      "monitoring_type": 2,
+      "muted": false,
+      "name": "VideoPlayer",
+      "prev_ver": 419430408,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "buffering_mb": 6,
+        "hw_decode": true,
+        "input": "",
+        "input_format": "",
+        "is_local_file": false,
+        "local_file": "",
+        "restart_on_activate": true,
+        "seekable": false,
+        "settings.input": "1111111111"
+      },
+      "sync": 0,
+      "versioned_id": "ffmpeg_source",
+      "volume": 0.033038843423128128
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "libobs.mute": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "libobs.unmute": []
+      },
+      "id": "browser_source",
+      "mixers": 0,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "Marquee",
+      "prev_ver": 419430408,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "css": "body {\n    background-color: rgba(0, 0, 0, 0);\n    margin: 0px auto;\n    overflow: hidden;\n    }",
+        "fps": 60,
+        "fps_custom": false,
+        "height": 100,
+        "restart_when_active": true,
+        "url": "http://localhost:7891/#/pub/marqueeLines",
+        "width": 1920
+      },
+      "sync": 0,
+      "versioned_id": "browser_source",
+      "volume": 1.0
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": [],
+        "libobs.hide_scene_item.background": [],
+        "libobs.hide_scene_item.picture": [],
+        "libobs.show_scene_item.background": [],
+        "libobs.show_scene_item.picture": []
+      },
+      "id": "scene",
+      "mixers": 0,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "technicalScreen",
+      "prev_ver": 419430408,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "custom_size": false,
+        "id_counter": 4,
+        "items": [
+          {
+            "align": 5,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_align": 0,
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "id": 1,
+            "locked": false,
+            "name": "picture",
+            "pos": {
+              "x": 1152.0,
+              "y": 0.0
+            },
+            "private_settings": {},
+            "rot": 0.0,
+            "scale": {
+              "x": 0.90035170316696167,
+              "y": 0.89999997615814209
+            },
+            "scale_filter": "disable",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "bounds_align": 0,
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "id": 2,
+            "locked": false,
+            "name": "background",
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "private_settings": {},
+            "rot": 0.0,
+            "scale": {
+              "x": 2.8924999237060547,
+              "y": 2.8924999237060547
+            },
+            "scale_filter": "disable",
+            "visible": true
+          }
+        ]
+      },
+      "sync": 0,
+      "versioned_id": "scene",
+      "volume": 1.0
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "libobs.mute": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "libobs.unmute": []
+      },
+      "id": "browser_source",
+      "mixers": 255,
+      "monitoring_type": 2,
+      "muted": false,
+      "name": "YouTube",
+      "prev_ver": 419430408,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "css": "",
+        "height": 720,
+        "input": "http://localhost:4000/app/static/youtubeplayer/?videoId=undefined",
+        "is_local_file": false,
+        "local_file": "",
+        "reroute_audio": true,
+        "shutdown": true,
+        "url": "http://localhost:4000/app/static/youtubeplayer/?videoId=bQ1AHmZ892g",
+        "width": 1280
+      },
+      "sync": 0,
+      "versioned_id": "browser_source",
+      "volume": 0.65034103393554688
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "SlideShow.NextSlide": [],
+        "SlideShow.PlayPause": [],
+        "SlideShow.PreviousSlide": [],
+        "SlideShow.Restart": [],
+        "SlideShow.Stop": []
+      },
+      "id": "slideshow",
+      "mixers": 0,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "Slideshow",
+      "prev_ver": 419430408,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "files": [
+          {
+            "hidden": false,
+            "selected": false,
+            "value": ""
+          }
+        ],
+        "hide": false,
+        "loop": false,
+        "playback_behavior": "pause_unpause",
+        "slide_time": 12000,
+        "transition": "fade",
+        "transition_speed": 700,
+        "use_custom_size": "16:9"
+      },
+      "sync": 0,
+      "versioned_id": "slideshow",
+      "volume": 1.0
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "libobs.mute": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "libobs.unmute": []
+      },
+      "id": "browser_source",
+      "mixers": 255,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "Recommendations",
+      "prev_ver": 419430408,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "height": 970,
+        "restart_when_active": true,
+        "url": "http://localhost:7891/#/pub/recommendationsList",
+        "width": 440
+      },
+      "sync": 0,
+      "versioned_id": "browser_source",
+      "volume": 1.0
+    }
+  ],
+  "transition_duration": 500,
+  "transitions": []
+}

@@ -1,0 +1,9 @@
+{
+  "settings": {
+    "bwtest": false,
+    "key": "",
+    "server": "",
+    "service": ""
+  },
+  "type": "rtmp_common"
+}
